@@ -1,0 +1,33 @@
+name: Check page
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: public/index.html is at least 100 KB (guards against a truncated write)
+        run: |
+          size=$(stat -c %s public/index.html)
+          echo "public/index.html is $size bytes"
+          if [ "$size" -lt 102400 ]; then
+            echo "::error file=public/index.html::Only $size bytes, under 100 KB. The write was probably truncated."
+            exit 1
+          fi
+
+      - name: Inline script parses (node --check)
+        run: |
+          node scripts/extract-script.mjs public/index.html > "$RUNNER_TEMP/page.js"
+          node --check "$RUNNER_TEMP/page.js"
+
+      - name: Hosting edits are present (PAGE_URL, AI footer line)
+        run: node scripts/hosting-edits.mjs --check public/index.html

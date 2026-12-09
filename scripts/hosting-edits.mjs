@@ -13,8 +13,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 export const PAGE_URL = "https://markets-monitor.recameron34.workers.dev";
 const AI_LINE =
   "Compiled with AI assistance (Claude) from cited public sources. Informational only, not investment advice.";
-const OLD_SIGNIN = "You need to be signed in to Claude in that browser.";
-const NEW_SIGNIN = "It asks for your work email and an emailed code about once a month.";
+// The page is public off claude.ai, so the "sign in to Claude" sentence goes.
+const OLD_SIGNIN = " You need to be signed in to Claude in that browser.";
+const NEW_SIGNIN = "";
 
 const EDITS = [
   {

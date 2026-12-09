@@ -5,8 +5,8 @@
   "name": "markets-monitor",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public" },
-  // https://markets-monitor.recameron34.workers.dev, behind Cloudflare Access.
+  // Public at https://markets-monitor.recameron34.workers.dev
   "workers_dev": true,
-  // No per-version preview URLs, so no copies of the brief outside Access.
+  // No per-version preview URLs: the one address above is the only copy.
   "preview_urls": false
 }

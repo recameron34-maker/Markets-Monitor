@@ -10,26 +10,27 @@ Compiled with AI assistance (Claude) from cited public sources. Informational on
 
 | | |
 |---|---|
-| Production | https://marketsmonitor.pages.dev (sign-in required) |
-| Hosting | Cloudflare Pages project `marketsmonitor`, free plan |
+| Production | https://markets-monitor.recameron34.workers.dev (sign-in required) |
+| Hosting | Cloudflare Worker `markets-monitor` serving static assets, free plan |
 | Access control | Cloudflare Zero Trust Access, free plan |
 | Source | this repository (private) |
 
 ## How it deploys
 
-The Cloudflare Pages project is connected to this repository through Cloudflare's Git integration:
+The Worker is connected to this repository through Cloudflare's Git integration (Workers Builds):
 
 - production branch: `main`
 - build command: none
-- output directory: `public`
+- deploy command: `npx wrangler deploy` (the default)
+- `wrangler.jsonc` tells it to serve the `public/` folder, and its `name` must match the Worker's name
 
-Every push to `main` deploys to production, usually within a minute or two. A push to any other branch makes a preview deployment at `https://<hash>.marketsmonitor.pages.dev`, which is behind the same sign-in.
+Every push to `main` deploys to production, usually within a minute or two. Preview URLs are turned off (`"preview_urls": false`), so pushes to other branches do not publish a copy anywhere.
 
-To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `marketsmonitor`, then Deployments, and choose Rollback on an earlier deployment. You can also `git revert` the bad commit and push.
+To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `markets-monitor`, then Deployments, and deploy an earlier version. You can also `git revert` the bad commit and push.
 
 ## Who can open it
 
-A self-hosted Access application covers `marketsmonitor.pages.dev` and `*.marketsmonitor.pages.dev`. Its policy allows anyone whose email ends in the firm's domain, plus one personal address. People sign in with a one-time PIN: they enter their email and Cloudflare emails them a code. No identity provider is needed. A sign-in lasts one month per browser.
+A self-hosted Access application covers `markets-monitor.recameron34.workers.dev`. Its policy allows anyone whose email ends in the firm's domain, plus one personal address. People sign in with a one-time PIN: they enter their email and Cloudflare emails them a code. No identity provider is needed. A sign-in lasts one month per browser.
 
 To add or remove people, open Cloudflare Zero Trust, go to Access, then Applications, then Markets Monitor, and edit its policy. The free plan covers up to 50 users.
 
@@ -74,6 +75,7 @@ To preview locally, run `python3 -m http.server -d public 8000` and open http://
 - `public/index.html`: the whole app
 - `scripts/hosting-edits.mjs`: applies or checks the off-Claude hosting edits
 - `scripts/extract-script.mjs`: prints the inline script, for `node --check`
+- `wrangler.jsonc`: tells the Cloudflare Worker to serve `public/`
 - `.github/workflows/check.yml`: the push check
 
-No secrets are stored in this repository. The Cloudflare project and Access settings live in the Cloudflare dashboard.
+No secrets are stored in this repository. The Worker's Git connection and the Access settings live in the Cloudflare dashboard.

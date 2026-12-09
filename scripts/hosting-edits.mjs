@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Applies the small edits that make the Markets Monitor page (built as a Claude
-// artifact) correct at its Cloudflare Pages address. Safe to run any number of
+// artifact) correct at its Cloudflare Workers address. Safe to run any number of
 // times: an edit that is already in place is skipped.
 //
 //   node scripts/hosting-edits.mjs <in.html> [out.html]   apply the edits (out defaults to in)
@@ -10,7 +10,7 @@
 // committing it to public/index.html, so the edits survive every update.
 import { readFileSync, writeFileSync } from "node:fs";
 
-export const PAGE_URL = "https://marketsmonitor.pages.dev";
+export const PAGE_URL = "https://markets-monitor.recameron34.workers.dev";
 const AI_LINE =
   "Compiled with AI assistance (Claude) from cited public sources. Informational only, not investment advice.";
 const OLD_SIGNIN = "You need to be signed in to Claude in that browser.";

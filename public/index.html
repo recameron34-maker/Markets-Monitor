@@ -2722,7 +2722,7 @@ function copySummary(){
  try{navigator.clipboard.writeText(txt).then(()=>toast("Summary copied. Paste it into a text or email."),fallback)}catch(e){fallback()}
 }
 $("#copy").onclick=copySummary;
-const PAGE_URL="https://marketsmonitor.pages.dev";
+const PAGE_URL="https://markets-monitor.recameron34.workers.dev";
 let installEvt=null;try{window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e})}catch(e){}
 function homeSteps(){const ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
  const st=ios?["Open the link in Safari (tap Copy link, then paste it into Safari if you are in another app).","Tap the Share button, the square with an arrow.","Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>."]

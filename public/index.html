@@ -2657,7 +2657,9 @@ let firstRender=true;
 const COL={pub:"var(--pub)",pm:"var(--pm)",oil:"var(--oil)",ai:"var(--ai)",dc:"var(--dc)"};
 const TODAY={date:"2026-12-09",asOf:"12:57 pm CT",head:"The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing",
  lede:"The Labor Department finalized its rule opening 401(k) plans to private equity, private credit and other alternatives on Dec 8; it is due in the Federal Register Dec 10 and takes effect 65 days later. Stocks were flat into the Fed's 1 pm CT decision, where futures price about a 95% chance of a quarter-point hike, and Nvidia's delayed 10-Q is due today. In oil, Brent was $91.10 at 14:10 GMT as EIA data showed builds in crude and fuels and a Houthi strike hit Riyadh's Kingdom Tower. Data-center builders keep raising private money: Edged US lined up $1.7 billion and Giga Energy $465 million."};
-const first=t=>t.split(/(?<=\.)\s+/)[0];
+const first=t=>{const p=String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘(])/);let s=p[0],i=1;while(i<p.length&&/(?:\b[A-Z]\.|\b(?:Mr|Ms|Mrs|Dr|St|No|vs|Inc|Corp|Co|Ltd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.)$/.test(s))s+=" "+p[i++];return s};
+/* Story slides stand alone: drop "Since this morning," and ", so the 11:30 am brief’s …" asides */
+const standalone=t=>{let s=first(t).replace(/^Since (?:this morning|the morning(?: brief)?|the (?:last|previous|prior) brief|[^,]{0,24}\bbrief)\s*,\s*/i,"");s=s.replace(/[,;]\s+(?:so|which means|making)\b[^.;]*\bbrief\b[^.;]*(?=\.?$)/i,"");if(!/[.!?]$/.test(s))s+=".";return s.charAt(0).toUpperCase()+s.slice(1)};
 function calData(){const map=new Map();DRIVERS.forEach(d=>d.briefs[0].watch.items.forEach(w=>{const k=w.d?w.d+"|"+w.h:"|"+w.h+"|"+w.t;if(map.has(k))map.get(k).drv.push(d);else map.set(k,{...w,drv:[d]})}));const all=[...map.values()];return {dated:all.filter(x=>x.d).sort((x,y)=>x.d.localeCompare(y.d)),open:all.filter(x=>!x.d)}}
 const tagsOf=x=>`<div class="tags">${x.drv.map(d=>`<span class="tag" style="--c:${COL[d.key]}">${esc(d.name)}</span>`).join("")}</div>`;
 function blocksHTML(cur){
@@ -2750,11 +2752,13 @@ const reduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function buildSlides(){
  const s=[{bg:"#0a0a0a",ghost:"Today",k:fd(TODAY.date,{weekday:"long",month:"long",day:"numeric"}),title:"Today's brief",p:TODAY.head+".",art:"all"}];
  DRIVERS.forEach(d=>{const b=d.briefs[0];
-  s.push({bg:COL[d.key],sa:ST_ACC[d.key],ghost:d.name,k:d.long,title:b.head,p:first(b.lede),meter:{D:d,b},art:d.key});
+  s.push({bg:COL[d.key],sa:ST_ACC[d.key],ghost:d.name,k:d.long,title:b.head,p:standalone(b.lede),meter:{D:d,b},art:d.key});
   b.tiles.forEach((t,j)=>s.push({bg:COL[d.key],sa:ST_ACC[d.key],ghost:d.name,k:`${d.name} · ${t.k}`,big:t.big,unit:t.unit,p:t.sub,art:d.key,sm:1,crop:ST_CROP[j%ST_CROP.length],tag:t.k}));});
- const up=calData().dated.filter(x=>relDay(x.d)[1]!=="past").slice(0,4);
+ const seen=new Set(),up=calData().dated.filter(x=>relDay(x.d)[1]!=="past").filter(x=>{const k=x.d+"|"+String(x.h).toLowerCase().split(/\W+/)[0];if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);
  if(up.length)s.push({bg:"#0a0a0a",ghost:"Next",k:"Coming up",title:"On the calendar",list:up});
  s.push({bg:"#0a0a0a",ghost:"End",k:"End of brief",title:"Read the detail",links:true});
+ const words=x=>String(x||"").split(/\s+/).filter(Boolean).length;
+ s.forEach(x=>{const n=words(x.k)+words(x.title)+words(x.big)+words(x.p)+(x.list?x.list.reduce((a,y)=>a+words(y.h)+2,0):0);x.dur=Math.max(5000,Math.min(16000,1500+n*300))});
  return s;
 }
 function stTimer(ms){clearTimeout(ST.timer);ST.left=ms;ST.start=Date.now();if(!reduce()&&ST.i<ST.slides.length-1)ST.timer=setTimeout(()=>stShow(ST.i+1),ms)}
@@ -2762,7 +2766,7 @@ function stPause(){if(ST.paused)return;ST.paused=true;clearTimeout(ST.timer);ST.
 function stResume(){if(!ST.paused)return;ST.paused=false;$("#story").classList.remove("paused");stTimer(ST.left)}
 function stShow(i){
  const S=ST.slides;ST.i=Math.max(0,Math.min(i,S.length-1));const sl=S[ST.i];
- const el=$("#story");el.style.setProperty("--sbg",sl.bg);el.style.setProperty("--dur",DUR+"ms");
+ const el=$("#story");el.style.setProperty("--sbg",sl.bg);el.style.setProperty("--dur",(sl.dur||DUR)+"ms");
  $("#st-bars").innerHTML=S.map((_,k)=>`<span class="${k<ST.i?"done":k===ST.i?"cur run":""}"><i></i></span>`).join("");
  $("#st-count").textContent=`${String(ST.i+1).padStart(2,"0")} / ${S.length}`;
  el.style.setProperty("--sa",sl.sa||"#ffffff");
@@ -2778,7 +2782,7 @@ function stShow(i){
  $("#st-body").querySelectorAll("[data-close]").forEach(x=>x.addEventListener("click",()=>stClose(false)));
  const c=$("#st-body .st-copy");if(c)c.onclick=copySummary;
  stFit();
- ST.paused=false;el.classList.remove("paused");stTimer(DUR);
+ ST.paused=false;el.classList.remove("paused");stTimer(sl.dur||DUR);
 }
 function stNext(){ST.i<ST.slides.length-1?stShow(ST.i+1):stClose()}
 function stOpen(){ST.slides=buildSlides();$("#story").hidden=false;document.documentElement.style.overflow="hidden";stShow(0);$("#st-x").focus()}

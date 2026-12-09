@@ -24,7 +24,7 @@ if [ "$size" -lt 102400 ]; then
   echo "public/index.html is only $size bytes, under 100 KB" >&2
   false
 fi
-tmp=$(mktemp)
+tmp=$(mktemp --suffix=.js)
 node scripts/extract-script.mjs public/index.html > "$tmp"
 node --check "$tmp"
 rm -f "$tmp"

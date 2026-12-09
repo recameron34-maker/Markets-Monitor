@@ -1,10 +1,13 @@
-// Cloudflare Worker that serves the static page in public/.
-// Workers Builds runs `npx wrangler deploy` on every push to main.
+// Cloudflare Worker that serves public/index.html.
+// Deploy with `npx wrangler deploy` (scripts/publish.sh does this).
 // "name" must match the Worker's name in the Cloudflare dashboard.
 {
   "name": "markets-monitor",
+  "account_id": "ad76d0573c1de1ace12f0254b7103907",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" },
+  // Bundle the page into the script as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   // Public at https://markets-monitor.recameron34.workers.dev
   "workers_dev": true,
   // No per-version preview URLs: the one address above is the only copy.

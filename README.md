@@ -11,35 +11,44 @@ Compiled with AI assistance (Claude) from cited public sources. Informational on
 | | |
 |---|---|
 | Production | https://markets-monitor.recameron34.workers.dev (public, no sign-in) |
-| Hosting | Cloudflare Worker `markets-monitor` serving static assets, free plan |
-| Source | this repository (private) |
+| Hosting | Cloudflare Worker `markets-monitor`, free plan |
+| Source of the content | the claude.ai artifact "Markets Monitor", updated by a scheduled Claude task |
+| Source of the site | this repository |
 
 ## How it deploys
 
-The Worker is connected to this repository through Cloudflare's Git integration (Workers Builds):
+`src/worker.js` is a few lines that return `public/index.html`, which wrangler bundles into the Worker as text (see `rules` in `wrangler.jsonc`). Deploying is one command:
 
-- production branch: `main`
-- build command: none
-- deploy command: `npx wrangler deploy` (the default)
-- `wrangler.jsonc` tells it to serve the `public/` folder, and its `name` must match the Worker's name
+```bash
+npx wrangler deploy
+```
 
-Every push to `main` deploys to production, usually within a minute or two. Preview URLs are turned off (`"preview_urls": false`), so pushes to other branches do not publish a copy anywhere.
+It needs a Cloudflare API token in `CLOUDFLARE_API_TOKEN`. The Worker's `name` in `wrangler.jsonc` must match the Worker in the dashboard. Preview URLs are off (`"preview_urls": false`), so the address above is the only copy.
 
-To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `markets-monitor`, then Deployments, and deploy an earlier version. You can also `git revert` the bad commit and push.
+To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `markets-monitor`, then Deployments, and deploy an earlier version. Or `git revert` the bad commit and run `scripts/publish.sh` on the page you want.
 
 ## How it updates
 
-A Claude scheduled task, "Markets Monitor brief (morning + midday)", runs at 6:47 am and 12:47 pm Central. It researches the news, updates the data objects in its copy of the page, and then commits that copy here:
+The content comes from the claude.ai artifact "Markets Monitor". A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to that artifact.
+
+A second scheduled task, "Markets Monitor site sync", runs about an hour after each brief, at 7:52 am and 1:52 pm Central. It saves the artifact's current page and runs:
 
 ```bash
-node scripts/hosting-edits.mjs path/to/edited-index.html public/index.html
-node scripts/extract-script.mjs public/index.html > /tmp/page.js && node --check /tmp/page.js
-git add public/index.html
-git commit -m "Brief Dec 9 midday"
-git push origin main
+scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <version>"
 ```
 
-`scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai. It sets `PAGE_URL` to the production URL, which the page uses for Copy link and Share. It adds the AI-assistance line to the footer, and it drops the Add to Home Screen note's sentence telling readers to sign in to Claude. It is idempotent, so it is safe to run on a copy that already has the edits. Without it, a commit of the claude.ai copy would undo those edits.
+`scripts/publish.sh`:
+
+1. applies the hosting edits (`scripts/hosting-edits.mjs`),
+2. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present,
+3. stops if the page has not changed,
+4. otherwise commits `public/index.html` to `main`, pushes, and deploys the Worker.
+
+If a check fails it restores `public/index.html` and publishes nothing, so the site keeps the last good brief.
+
+`scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai. It sets `PAGE_URL` to the production URL, which the page uses for Copy link and Share. It adds the AI-assistance line to the footer, and it drops the Add to Home Screen note's sentence telling readers to sign in to Claude. It is idempotent, so it is safe to run on a copy that already has the edits.
+
+Changes to the page's design or behavior belong in the artifact, not here: the next sync copies the artifact over `public/index.html`.
 
 ## Checks
 
@@ -49,17 +58,11 @@ git push origin main
 - the inline `<script>` does not parse (`node --check`), or
 - the hosting edits above are missing.
 
-A failed check does not stop Cloudflare from deploying. It marks the commit red and GitHub emails the repository owner. If that happens, roll back as described above.
+`scripts/publish.sh` runs the same checks before it deploys, so a page that fails them never goes live. The GitHub check is a second record of that.
 
 ## Editing by hand
 
-Change only the data objects, never the styles or rendering code, then run the same three checks locally:
-
-```bash
-test "$(stat -c %s public/index.html)" -ge 102400
-node scripts/extract-script.mjs public/index.html > /tmp/page.js && node --check /tmp/page.js
-node scripts/hosting-edits.mjs --check public/index.html
-```
+Edit the artifact on claude.ai, not `public/index.html`: the next sync copies the artifact over this file. To publish an edit right away instead of waiting for the sync, save the artifact's page and run `scripts/publish.sh` on it.
 
 To preview locally, run `python3 -m http.server -d public 8000` and open http://localhost:8000/#today.
 
@@ -68,7 +71,9 @@ To preview locally, run `python3 -m http.server -d public 8000` and open http://
 - `public/index.html`: the whole app
 - `scripts/hosting-edits.mjs`: applies or checks the off-Claude hosting edits
 - `scripts/extract-script.mjs`: prints the inline script, for `node --check`
-- `wrangler.jsonc`: tells the Cloudflare Worker to serve `public/`
+- `src/worker.js`: the Worker, which serves the page
+- `wrangler.jsonc`: the Worker's Cloudflare settings
+- `scripts/publish.sh`: checks, commits and deploys a saved copy of the artifact
 - `.github/workflows/check.yml`: the push check
 
-No secrets are stored in this repository. The Worker's Git connection lives in the Cloudflare dashboard.
+No secrets are stored in this repository.

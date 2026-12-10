@@ -1,23 +1,23 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Markets Monitor</title>
 <!--hosting-head-->
-<meta name="description" content="The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta name="description" content="The Fed hikes and signals two more in 2027 as Nvidia flags strain at data-center partners. A twice-daily read on private markets, data centers, AI, oil and public markets.">
 <meta name="theme-color" content="#25282a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Markets Monitor">
-<meta property="og:title" content="Markets Monitor · Dec 9">
-<meta property="og:description" content="The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta property="og:title" content="Markets Monitor · Dec 10">
+<meta property="og:description" content="The Fed hikes and signals two more in 2027 as Nvidia flags strain at data-center partners. A twice-daily read on private markets, data centers, AI, oil and public markets.">
 <meta property="og:url" content="https://markets-monitor.recameron34.workers.dev/">
 <meta property="og:image" content="https://markets-monitor.recameron34.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Markets Monitor: a twice-daily markets brief">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Markets Monitor · Dec 9">
-<meta name="twitter:description" content="The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta name="twitter:title" content="Markets Monitor · Dec 10">
+<meta name="twitter:description" content="The Fed hikes and signals two more in 2027 as Nvidia flags strain at data-center partners. A twice-daily read on private markets, data centers, AI, oil and public markets.">
 <meta name="twitter:image" content="https://markets-monitor.recameron34.workers.dev/og.png">
 <!--/hosting-head-->
 <meta name="claude:search" content="Markets Monitor is a twice-daily market brief that tracks private markets (private equity and private credit), the data-center build-out, AI, oil and the Iran war, and public markets read for their impact on private markets. Readers switch between an overview and one tab per driver, each with a short summary, key figures, ranked stories or charts, collapsible detail sections and sources. Clean, sentence-case newspaper-style layout with a dated price ticker and light and dark themes.">
@@ -1036,7 +1036,30 @@ const SRC={
  m9_stw:{t:"Stocktwits (lower-tier source), Dec 3",u:"https://stocktwits.com/news-articles/markets/equity/ant-stock-surges-over-9-to-fresh-record-high-up-47-from-ipo-price/cN55xbZR9AS"},
  m9_blk:{t:"Blockonomi (lower-tier source), Nov 27",u:"https://blockonomi.com/anthropic-ant-stock-surges-10-98-ahead-of-major-303-million-share-unlock-on-december-15/"},
  m9_giga:{t:"Giga Energy release, Dec 9",u:"https://www.gigaenergy.com/news/giga-energy-raises-465m"},
- m9_edged:{t:"Yahoo Finance (Edged US release), Dec 8",u:"https://uk.finance.yahoo.com/news/edged-us-secures-1-7-124600421.html"}
+ m9_edged:{t:"Yahoo Finance (Edged US release), Dec 8",u:"https://uk.finance.yahoo.com/news/edged-us-secures-1-7-124600421.html"},
+ /* Dec 10 morning */
+ m10_vlsi:{t:"VLSI (FOMC statement and projections summary; lower-tier source), Dec 9",u:"https://www.vlsi.kr/en/fomc-december-2026-en/"},
+ m10_stl:{t:"STL.News closing report (lower-tier source), Dec 9",u:"https://www.stl.news/stock-market-closing-report-december-9-2026/"},
+ m10_yhclose:{t:"Yahoo Finance live (Dec 9 session), Dec 9",u:"https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-9-dow-sp-500-nasdaq-091741216.html"},
+ m10_reufut:{t:"WHTC / Reuters (futures at 5:07 am ET), Dec 10",u:"https://whtc.com/2026/12/10/wall-st-futures-drop-as-nvidia-warning-hawkish-fed-sap-sentiment/"},
+ m10_yhfut:{t:"Yahoo Finance live (4:45 am PT), Dec 10",u:"https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-slide-ahead-of-cpi-report-jensen-huangs-congressional-hearing-124534215.html"},
+ m10_avgo:{t:"TradingView / CNBC TV18 (Broadcom results), Dec 9",u:"https://www.tradingview.com/news/cnbctv:37d576f8e094b:0/"},
+ m10_nvda10q:{t:"Let's Data Science (Nvidia 10-Q; CNBC report), Dec 9",u:"https://letsdatascience.com/news/nvidia-files-delayed-10-q-disclosing-probes-and-control-weak-7f4bbc18"},
+ m10_tipnscale:{t:"TipRanks (Nvidia 10-Q risk factors; lower-tier source), Dec 10",u:"https://www.tipranks.com/news/why-are-neocloud-stocks-falling-on-nvidias-fresh-risk-warnings"},
+ m10_nscale:{t:"Yahoo Finance (Nscale pause; Bloomberg report), Dec 10",u:"https://finance.yahoo.com/technology/ai/articles/elon-musk-issues-grave-warning-110812873.html"},
+ m10_hawley:{t:"TechCrunch, Dec 9",u:"https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican"},
+ m10_strisker:{t:"Strisker data-center daily notes (local reports; lower-tier source), Dec 9",u:"https://writing.strisker.com/data-centers-daily-notes-december-09-2026/"},
+ m10_pantheon:{t:"GlobeNewswire (Pantheon release), Dec 8",u:"https://www.globenewswire.com/news-release/2026/12/08/3417120/0/en/pantheon-raises-10-1bn-in-largest-infrastructure-secondaries-fundraise-to-date.html"},
+ m10_fidium:{t:"StockAnalysis (Verizon–Fidium deal), Dec 7",u:"https://stockanalysis.com/news/verizon-buys-fidium-array-spectrum-8b/"},
+ m10_triton:{t:"Tech Funding News, Dec 7",u:"https://techfundingnews.com/triton-closes-1-35b-smaller-mid-cap-fund-iii/"},
+ m10_gtcr:{t:"HedgeCo (GTCR announcement; lower-tier source), Dec 1",u:"https://hedgeco.net/news/12/2026/gtcr-closes-fund-xv-at-about-15-7-billion-well-above-its-13-5-billion-target-after-a-seven-month-raise.html"},
+ m10_bcred:{t:"Euronext / Reuters (BCRED), Dec 4",u:"https://live.euronext.com/en/financial-news/blackstones-75-billion-private-credit-fund-sees-redemption-requests-dip-new-sales"},
+ m10_nation:{t:"Nation Thailand (settles, EIA), Dec 9",u:"https://www.nationthailand.com/news/world/40074465"},
+ m10_lib:{t:"The Library market report (settles, EIA details), Dec 9",u:"https://thelibraryestate.com/futures-options-market-report-oil-settles-lower-as-u-s-stock-builds-beat-forecasts-on-fed-hike-day-dec-9-2026/"},
+ m10_brec:{t:"Business Recorder / Reuters (16:49 GMT Dec 9), Dec 10",u:"https://www.brecorder.com/news/40452903/oil-prices-drift-lower"},
+ m10_iux:{t:"IUX24 (05:01 UTC; lower-tier source), Dec 10",u:"https://www.iux24.com/news/oil-prices-hold-steady-amid-supply-growth-pressures-and-stronger-dollar-20261210/"},
+ m10_aj:{t:"Al Jazeera live, Dec 10",u:"https://www.aljazeera.com/news/liveblog/2026/12/10/iran-war-live-rubio-says-economic-pressure-against-iran-will-continue"},
+ m10_khaleej:{t:"Khaleej Times live (headlines), Dec 10",u:"https://www.khaleejtimes.com/world/mena/worldmenaus-israel-iran-saudi-arabia-yemen-war-live-updates-december-10-2026"}
 };
 
 /* ================= Running series ================= */
@@ -1056,7 +1079,8 @@ const SERIES={
   {d:"2026-12-04",v:91.63,k:"settle",s:"ms4b",n:"February contract, down $1.31 (−1.4%); about −4% on the week"},
   {d:"2026-12-07",v:89.89,k:"settle",s:"reu7",n:"February contract, down $1.74 (−1.9%); rose early, then turned lower"},
   {d:"2026-12-08",v:90.75,k:"settle",s:"dtn8",n:"February contract, up $0.86 (+0.96%); range $89.14–90.94"},
-  {d:"2026-12-09",v:91.10,k:"intraday",s:"m9_reu",n:"14:10 GMT, up 35 cents; earlier $90.53 at 01:09 GMT (Reuters)"}],
+  {d:"2026-12-09",v:89.70,k:"settle",s:"m10_lib",n:"February contract, down $1.05 (−1.16%); lowest close in more than two weeks"},
+  {d:"2026-12-10",v:89.77,k:"intraday",s:"m10_iux",n:"05:01 UTC, up 7 cents (lower-tier source)"}],
  wti:[
   {d:"2026-11-13",v:88.56,k:"settle",s:"nation13"},
   {d:"2026-11-18",v:83.26,k:"settle",s:"nation18"},
@@ -1070,7 +1094,8 @@ const SERIES={
   {d:"2026-12-04",v:83.15,k:"settle",s:"ms4b",n:"January contract, down $1.21 (−1.43%); up 0.2% on the week"},
   {d:"2026-12-07",v:81.59,k:"settle",s:"reu7",n:"January contract, down $1.56 (−1.88%)"},
   {d:"2026-12-08",v:82.29,k:"settle",s:"dtn8",n:"January contract, up $0.70 (+0.86%); range $80.80–82.65"},
-  {d:"2026-12-09",v:82.95,k:"intraday",s:"m9_reu",n:"14:10 GMT, up 66 cents"}],
+  {d:"2026-12-09",v:82.01,k:"settle",s:"m10_lib",n:"January contract, down 28 cents (−0.34%)"},
+  {d:"2026-12-10",v:81.91,k:"intraday",s:"m10_iux",n:"05:01 UTC, down 10 cents (lower-tier source)"}],
  spr:[
   {d:"2026-03-20",v:415.4,k:"settle",s:"sprblog",n:"Peak, held Mar 6–20"},
   {d:"2026-07-10",v:316.5,k:"settle",s:"spg"},
@@ -1080,7 +1105,7 @@ const SERIES={
   {d:"2026-11-13",v:276.4,k:"settle",s:"eia1113"},
   {d:"2026-11-20",v:273.5,k:"settle",s:"sprpage"},
   {d:"2026-11-27",v:270.5,k:"settle",s:"lb2",n:"270.458M bbl, down about 3.0M; lowest since August 1982"},
-  {d:"2026-12-04",v:267.1,k:"settle",s:"m9_enb",n:"DOE SPR inventory table via a lower-tier site; down about 3.4M. Lowest in EIA's weekly records"}]
+  {d:"2026-12-04",v:267.1,k:"settle",s:"m9_enb",n:"DOE SPR inventory table via a lower-tier site; down about 3.4M. EIA's Dec 9 report confirms a new low (The Library)"}]
 };
 const SPR_CAP=714;
 const DRIVER_ORDER=["pm","dc","ai","oil","pub"];
@@ -1089,6 +1114,50 @@ const DRIVER_ORDER=["pm","dc","ai","oil","pub"];
 const DRIVERS=[
 {key:"pub",hash:"public-markets",name:"Public markets",long:"Public markets, read for private markets",dialCap:"Backdrop for private markets, our read",states:["Headwind","Mixed","Tailwind"],cols:["var(--rise)","var(--steady)","var(--ease)"],
  briefs:[{
+ date:"2026-12-10",asOf:"7:10 am CT",state:0,
+ head:"The Fed hikes to 4–4.25% and pencils in two more for 2027; futures slide before CPI",
+ lede:"The Fed raised its target range a quarter point to 4.00–4.25% on Dec 9 in a 12–0 vote, and the median projection now puts rates at 4.6% at end-2027, implying two more hikes. Stocks closed flat Wednesday (S&P 500 +0.01%, Nasdaq +0.16%), but Nasdaq 100 futures were down 1.11% at 5:07 am ET Thursday as Nvidia's filing flagged financing strain at data-center partners and Adobe fell 5.2% on its 2027 outlook. Broadcom rose after raising its fiscal 2027 AI chip forecast to $125 billion. November CPI comes at 7:30 am CT, and the 10-year yield was about 4.94% early Thursday, down from 4.97% before the Fed.",
+ chips:["Fed hikes to 4–4.25% · Dec 9","CPI · Dec 10","Huang before House Intelligence · Dec 10"],
+ tiles:[
+  {k:"Fed funds target range",big:"4.00–4.25%",sub:"Raised 25 bp Dec 9, 12–0; median dot 4.6% for end-2027, up from 4.1% (FOMC summary via a lower-tier site).",to:"pub-top",tone:"amber"},
+  {k:"Nasdaq 100 futures",big:"−1.1%",sub:"5:07 am ET Thu, before CPI; Dow E-minis −0.8%, S&P −0.7% (Reuters).",to:"pub-top",tone:"claim"},
+  {k:"10-year Treasury yield",big:"4.94%",sub:"Early Thursday, down about 7 bp (Yahoo Finance quote). 4.97% before the Fed.",to:"pub-numbers",tone:"neutral"},
+  {k:"Broadcom FY2027 AI chip guide",big:"$125B",sub:"Raised from $115B; shares up more than 4.5% after hours Dec 9 (CNBC TV18).",to:"pub-sectors",tone:"data"}],
+ top:{
+  take:"Ranked by importance and by relevance to private markets: what moves financing costs, valuations, exits and the sectors PE firms own.",
+  items:[
+   {cat:"Rates",imp:"High",d:"Dec 9",h:"The Fed hikes a quarter point and signals two more increases in 2027",t:"The FOMC raised the federal funds range to 4.00–4.25% in a unanimous 12–0 vote, after two hawkish dissents in October. The median end-2027 projection rose to 4.6% from 4.1%, implying two more quarter-point hikes; Chair Kevin Warsh said inflation is still too high. Morgan Stanley, Barclays and UBS now forecast at least two hikes next year (Reuters). Stocks ended flat: the S&P 500 closed at 7,258.07 (+0.01%) and the Nasdaq rose 0.16%.",why:"A higher path for base rates keeps floating-rate buyout debt expensive into 2027, pressures interest coverage at leveraged portfolio companies and argues for conservative exit-multiple assumptions in new underwriting.",sec:["All leveraged buyouts","Real estate","Financial services"],s:["m10_vlsi","m10_reufut","m10_stl"]},
+   {cat:"Equities",imp:"High",d:"Dec 10",h:"Futures slide before CPI as Nvidia flags financing strain at data-center partners",t:"At 5:07 am ET, Dow E-minis were down 0.79%, S&P 500 E-minis 0.68% and Nasdaq 100 E-minis 1.11%. Nvidia's delayed 10-Q warned that neocloud partners face delays raising capital and securing land and power; CoreWeave and Nebius fell 2.6% premarket. Adobe fell 5.2% because the midpoint of its 2027 revenue forecast missed estimates. November CPI is due at 8:30 am ET; Yahoo's calendar shows economists expecting headline flat on the month and core +0.2%.",why:"AI-infrastructure financing is now a stated risk at the sector's bellwether, which bears on private data-center developers, GPU-backed lending and the valuation of AI-exposed portfolio companies.",sec:["Digital infrastructure","Technology","Software"],s:["m10_reufut","m10_yhfut","m10_tipnscale"]},
+   {cat:"Sector",imp:"High",d:"Dec 9",h:"Broadcom beats and lifts its AI forecast; shares jump after hours",t:"Fiscal Q4 revenue rose 97% to $35.44 billion against $34.88 billion expected, and AI chip sales rose 245% to $22.3 billion. Broadcom raised its fiscal 2027 AI chip revenue forecast to $125 billion from $115 billion, guided Q1 revenue to $38.7 billion, authorized a $20 billion buyback and raised its dividend 11%. Shares rose more than 4.5% after hours; they had been down 9% this year at Wednesday's close.",why:"Custom-chip demand from the largest AI buyers is still accelerating, which supports the demand case behind private data-center, power and fiber investments even as financing for smaller builders tightens.",sec:["Digital infrastructure","Technology"],s:["m10_avgo"]},
+   {cat:"Sector",imp:"Medium",d:"Dec 9–10",h:"Software stays under pressure: Adobe's outlook disappoints and Microsoft falls",t:"Adobe reported quarterly revenue of $6.87 billion and guided fiscal 2027 sales to $27.9–28.1 billion; the shares fell 5.2% premarket Thursday on the midpoint. Microsoft fell more than 3% Wednesday. Reuters earlier reported the S&P 500 Software & Services index down 25.5% this year on AI-disruption fears.",why:"Software is one of private equity's largest sectors. Weak public guidance feeds private marks, refinancing terms and exit options.",sec:["Software","Tech-enabled services"],s:["m10_stl","m10_reufut","m10_yhclose","pub_soft"]},
+   {cat:"Exits",imp:"Medium",d:"Dec 2026",h:"IPO window narrows into year-end; data-center listings slip to 2027",t:"No IPOs were scheduled this week. SB Energy, Aggreko, Wella and Tailored Brands are on file and could still launch, while DayOne Data Centers and Nscale are reportedly targeting early 2027, citing concerns about the AI build-out. The Renaissance IPO Index was up 2.1% year to date as of Dec 3, against 9.1% for the S&P 500.",why:"Fewer IPO exits keep pressure on distributions and push sponsors toward sales, dividend recaps and continuation vehicles. Tailored Brands, the Men's Wearhouse parent, is PE-owned.",sec:["Consumer and retail","Digital infrastructure","Energy transition"],s:["pub_renipo","pub_pewire"]},
+   {cat:"Leveraged finance",imp:"Medium",d:"Week to Dec 4",h:"Leveraged finance is open, but buyout financings are scarce",t:"Octus tracked $34.3 billion of leveraged loans and high-yield bonds announced or priced across 42 deals in the week to Dec 4. A $625 million loan for TJC-backed Potters Industries, funding its acquisition by Macquarie Asset Management, was one of the only LBO deals in the market. No newer weekly tally was found.",why:"Syndicated markets are open for refinancings, which supports portfolio companies, but the thin LBO pipeline mirrors the slow new-deal environment, and a higher rate path raises all-in coupons.",sec:["Industrials","All leveraged buyouts"],s:["pub_octus"]}],
+  src:["m10_vlsi","m10_reufut","m10_stl","m10_yhfut","m10_tipnscale","m10_avgo","m10_yhclose","pub_soft","pub_renipo","pub_pewire","pub_octus"]},
+ sectors:{
+  take:"Public-market signals for the sectors private equity owns most. Pressure means the public read-through is negative for private marks or exits.",
+  items:[
+   {s:"Software",sig:"Pressure",t:"Adobe −5.2% premarket on its 2027 outlook (Reuters); Microsoft down more than 3% Wednesday (Yahoo Finance); S&P Software & Services down 25.5% this year.",why:"Expect markdowns, harder refinancings and longer holds for software portfolios.",src:["m10_reufut","m10_yhclose","pub_soft"]},
+   {s:"Digital infrastructure",sig:"Mixed",t:"Broadcom raised its AI chip forecast to $125B, but Nvidia's 10-Q flagged partners' funding, land and power delays, and CoreWeave and Nebius fell 2.6% premarket.",why:"Demand from the largest buyers is intact; financing for smaller, non-investment-grade builders is the pressure point.",src:["m10_avgo","m10_reufut","m10_tipnscale"]},
+   {s:"Consumer and retail",sig:"Mixed",t:"Lululemon fell 6% in extended trading Dec 9 after a sales decline and trimmed guidance (Yahoo Finance). Tailored Brands and Wella remain on file to list.",why:"Uneven consumer prints make retail exits selective; quality assets can still clear.",src:["m10_yhclose","pub_renipo"]},
+   {s:"Energy and industrials",sig:"Mixed",t:"WTI settled at $82.01 Dec 9, down 0.34%, after large US crude and fuel builds; Brent hit a two-week-low close.",why:"Softer crude eases input costs for industrial portfolios but caps energy-sector upside.",src:["m10_lib","m10_nation"]}]},
+ nums:{
+  take:"The public-market numbers that matter most for private markets after the Fed.",
+  stats:[
+   {v:"4.00–4.25%",l:"Federal funds target range after the Dec 9 hike",s:"FOMC via VLSI (lower-tier)"},
+   {v:"4.6%",l:"Median FOMC projection for end-2027, up from 4.1%",s:"FOMC via VLSI (lower-tier)"},
+   {v:"4.94%",l:"10-year Treasury yield, early Dec 10",s:"Yahoo Finance quote"},
+   {v:"7,258",l:"S&P 500 close, Dec 9 (+0.01%)",s:"STL.News (lower-tier)"},
+   {v:"−1.11%",l:"Nasdaq 100 futures, 5:07 am ET Dec 10",s:"Reuters"},
+   {v:"$34.3B",l:"Leveraged loans + high yield, week to Dec 4",s:"Octus · 42 deals"}],
+  src:["m10_vlsi","m10_yhfut","m10_stl","m10_reufut","pub_octus"]},
+ watch:{take:"CPI this morning and Huang's House session today; then the Anthropic lockup and the January Fed meeting.",
+  items:[
+   {d:"2026-12-10",h:"November CPI",t:"8:30 am ET; economists expect headline flat on the month and core +0.2% (Yahoo Finance calendar)."},
+   {d:"2026-12-10",h:"Huang before House Intelligence",t:"Closed-door session; Nvidia's 10-Q lists losing Huang as CEO among its risk factors (Yahoo Finance)."},
+   {d:"2026-12-15",h:"Anthropic lockup release",t:"Up to 303M shares, the first of several tranches through Feb 2 (Blockonomi)."},
+   {d:"2027-01-27",h:"Next Fed decision",t:"Jan 26–27 meeting; the median projection implies two hikes in 2027."},
+   {d:null,h:"Year-end IPO launches",t:"SB Energy, Aggreko, Wella and Tailored Brands are on file and could still launch before Christmas."}]}
+ },{
  date:"2026-12-09",asOf:"12:57 pm CT",state:0,
  head:"Flat into the Fed: a hike is priced, the 10-year sits near 5%, and Nvidia's filing is due",
  lede:"Stocks were little changed into the Fed's 1 pm CT decision, where futures price about a 95% chance of a quarter-point hike and about 67% odds of another in January (CME FedWatch via TipRanks). The 10-year Treasury yield was 4.97% early Wednesday after a rebound Tuesday, when the Nasdaq rose 0.84% and the S&P 500 0.48% (Schwab). Nvidia's delayed 10-Q is due today after the stock fell below $130 Tuesday; a miss would bring a Nasdaq deficiency notice. Broadcom and Adobe report after the close, and November CPI comes Thursday.",
@@ -1175,6 +1244,49 @@ const DRIVERS=[
  }]},
 {key:"pm",hash:"private-markets",name:"Private markets",long:"Private equity and private credit",dialCap:"Deal and liquidity backdrop, our read",states:["Tighter","Steady","Looser"],cols:["var(--rise)","var(--steady)","var(--ease)"],
  briefs:[{
+ date:"2026-12-10",asOf:"7:10 am CT",state:1,
+ head:"Pantheon closes a record $10.1B infrastructure secondaries fund as Searchlight and BCI sell Fidium to Verizon",
+ lede:"Pantheon closed Global Infrastructure Fund V at $10.1 billion on Dec 8, the largest infrastructure secondaries fundraise to date and 91% larger than its 2024 predecessor, with about 70% already deployed. Searchlight Capital and BCI agreed to sell fiber provider Fidium to Verizon for about $6.5 billion; they took the company, then Consolidated Communications, private in 2023 at an enterprise value of about $3.1 billion. The Labor Department's final 401(k) alternatives rule is due in the Federal Register today, starting a 65-day countdown. The Fed's Dec 9 hike and its projection of two more in 2027 keep buyout financing costs high.",
+ chips:["Pantheon $10.1B close · Dec 8","Fidium to Verizon $6.5B · Dec 7","401(k) rule in Federal Register · Dec 10"],
+ tiles:[
+  {k:"Pantheon infrastructure secondaries fund",big:"$10.1B",sub:"Final close Dec 8; 125 investors, about 70% deployed; predecessor $5.3B (company release).",to:"pm-top",tone:"data"},
+  {k:"Fidium sale to Verizon",big:"$6.5B",sub:"Searchlight and BCI exit; about 9.5× Verizon's post-synergy 2027 EBITDA estimate. Close expected early 2028.",to:"pm-top",tone:"data"},
+  {k:"401(k) alternatives rule",big:"Final",sub:"Issued Dec 8; due in the Federal Register Dec 10; effective 65 days later (PitchBook; 24/7 Wall St.).",to:"pm-top",tone:"amber"},
+  {k:"BCRED redemption requests, Q4",big:"≈9%",sub:"Down from about 10%; the fund buys back its usual 5% (Reuters, Dec 4).",to:"pm-credit",tone:"claim"}],
+ top:{
+  take:"Ranked by likely impact for private equity investors. The 401(k) rule still leads; a record secondaries close and a large strategic exit follow.",
+  items:[
+   {cat:"Regulation",imp:"High",d:"Dec 8",h:"Labor Department finalizes the 401(k) alternatives rule; Federal Register publication due today",t:"The final rule gives 401(k) plan sponsors a legal safe harbor when they add alternatives, including private equity, private credit, real estate, infrastructure and digital assets, if they weigh six factors: fees, performance, liquidity, valuation, benchmarks and complexity. 24/7 Wall St. reports Federal Register publication on Dec 10 and an effective date 65 days later; a senior Labor official said managers are considering 5% to 15% private-markets sleeves inside target-date funds.",why:"Opens a defined-contribution channel for private equity, most likely through target-date funds and managed accounts. Adoption should be gradual: sponsors still face fee and liquidity scrutiny, and no court has tested the safe harbor yet.",s:["m9_pbk","m9_247"]},
+   {cat:"Secondaries",imp:"High",d:"Dec 8",h:"Pantheon closes a record $10.1B infrastructure secondaries fund",t:"Pantheon Global Infrastructure Fund V and associated vehicles closed with $10.1 billion of commitments, the largest infrastructure secondaries fundraise to date and 91% larger than the $5.3 billion predecessor. It drew 125 investors from 28 countries, 76 of them new, with Asia-Pacific the largest source of capital, and had about $7 billion (70%) deployed by Nov 30 across LP-led and GP-led deals.",why:"Dedicated secondaries capital keeps scaling into infrastructure, deepening the buyer base for LP stake sales and GP-led continuation vehicles. Heavy deployment before the close points to ample deal flow and supports pricing.",s:["m10_pantheon"]},
+   {cat:"Exits",imp:"High",d:"Dec 7",h:"Searchlight and BCI agree to sell Fidium to Verizon for about $6.5B",t:"Verizon is buying fiber provider Fidium for about $6.5 billion, plus $1.5 billion for Array Digital Infrastructure's C-band spectrum. Verizon puts the price at about 9.5 times its post-synergy 2027 EBITDA estimate. Searchlight Capital and British Columbia Investment Management took the company, then Consolidated Communications, private in 2023 at an enterprise value of about $3.1 billion including debt. Closing is expected in early 2028.",why:"A large strategic exit for a sponsor-owned digital-infrastructure asset, in a year when IPOs are scarce. The long timeline to close means distributions arrive in 2028, not now.",s:["m10_fidium"]},
+   {cat:"Secondaries",imp:"Medium",d:"Dec 3",h:"€1.1B single-asset CV for Bluefors, led by Blackstone Strategic Partners and Coller EQT",t:"DevCo Partners raised an oversubscribed €1.1 billion (about $1.19 billion) single-asset continuation vehicle to stay majority owner of Bluefors, the Finnish maker of cooling systems for quantum computers. Finland's Keva and the Herlin family reinvested alongside new investors.",why:"Another trophy-asset CV in a record year: Evercore counted $121B of secondaries volume in H1 2026, with single-asset CVs the dominant deal type.",s:["pm_bluefors","pm_tfn","pm_evercore"]},
+   {cat:"Fundraising",imp:"Medium",d:"Nov 30–Dec 7",h:"Fund closes: Triton hits its €1.35B hard cap; GTCR closes Fund XV near $15.7B",t:"Triton closed its third smaller mid-cap fund at its €1.35 billion hard cap, above a €1 billion target and 65% larger than its predecessor, for European control buyouts in business services, industrial tech and healthcare. GTCR announced a close of about $15.7 billion for Fund XV against a $13.5 billion target after a seven-month raise. PitchBook data put US PE fundraising at $222B through Q3, pacing down 10.3%.",why:"Established managers with strong track records are still closing above target while overall fundraising shrinks, so capital keeps concentrating in fewer, larger GPs.",s:["m10_triton","m10_gtcr","pm_foley"]},
+   {cat:"Deals",imp:"Medium",d:"Dec 9",h:"KKR and Blackstone lead the race for a majority stake in Tepco's non-nuclear businesses",t:"Reuters, citing three people familiar with the matter, says Tepco plans to move its transmission, retail, renewable and thermal-power businesses into a new holding company, with outside investors able to take a majority stake and the Japanese government holding a golden share. Japan Industrial Partners and SoftBank are still in the process; no winner has been named.",why:"A potential mega-deal in regulated power and grid assets, the infrastructure that data-center demand is straining.",s:["m9_tepco"]}],
+  src:["m9_pbk","m9_247","m10_pantheon","m10_fidium","pm_bluefors","pm_tfn","pm_evercore","m10_triton","m10_gtcr","pm_foley","m9_tepco"]},
+ credit:{
+  take:"Two items clear the bar: redemption requests at Blackstone's flagship private credit fund eased but still exceed its 5% limit, and fundraising keeps outpacing new lending.",
+  items:[
+   {cat:"Private credit",imp:"High",d:"Dec 4",h:"BCRED redemption requests ease to about 9% but still exceed the 5% it will buy back",t:"Blackstone Private Credit Fund, about $74.5 billion in assets, received fourth-quarter redemption requests for about 9% of shares, down from about 10% the prior quarter, and will repurchase its customary 5%. It took in about $650 million in the quarter through Dec 3, including reinvested dividends. Evercore's Glenn Schorr says monthly sales, not redemptions, are now the bigger issue.",why:"Wealth-channel demand for semi-liquid private funds is the main test as the 401(k) rule takes effect; slower sales would also slow lending to sponsor-backed companies.",s:["m10_bcred"]},
+   {cat:"Private credit",imp:"Medium",d:"Dec 2",h:"Money in, loans down: fundraising up 25% while originations fall 26%",t:"S&P Global Ratings found private credit fundraising rose 25% year over year through Q3 2026, even as new originations fell 26% from 2025.",why:"More capital chasing fewer loans points to tighter spreads and looser terms for sponsors, which helps buyout financing but thins lender returns.",s:["pm_spratings"]}],
+  src:["m10_bcred","pm_spratings"]},
+ nums:{
+  take:"Where the cycle stands: secondaries capital at records, primary fundraising shrinking, a large backlog of unsold companies.",
+  stats:[
+   {v:"$10.1B",l:"Pantheon Global Infrastructure Fund V, largest infrastructure secondaries raise",s:"Company release, Dec 8"},
+   {v:"$121B",l:"Secondaries volume, H1 2026 (a record)",s:"Evercore via Bloomberg Law"},
+   {v:"$222B",l:"US PE capital raised, YTD Q3 2026",s:"PitchBook via Foley"},
+   {v:"$3.8T",l:"Unsold companies in PE portfolios",s:"Bain via Forbes, Dec 8"},
+   {v:"≈9%",l:"BCRED Q4 redemption requests vs a 5% buyback",s:"Reuters, Dec 4"},
+   {v:"4.00–4.25%",l:"Fed funds range after the Dec 9 hike; 4.6% median for end-2027",s:"FOMC via VLSI (lower-tier)"}],
+  src:["m10_pantheon","pm_evercore","pm_foley","m9_forbes","m10_bcred","m10_vlsi"]},
+ watch:{take:"The 401(k) rule's countdown starts with today's Federal Register publication; watch for target-date product launches and any legal challenge.",
+  items:[
+   {d:"2026-12-10",h:"401(k) rule in the Federal Register",t:"Publication starts the 65-day countdown to the effective date (24/7 Wall St.)."},
+   {d:"2027-01-27",h:"Next Fed decision",t:"The median projection implies two more hikes in 2027, a cost headwind for floating-rate buyout debt."},
+   {d:null,h:"Tepco partner selection",t:"KKR and Blackstone lead; Japan Industrial Partners and SoftBank still in (Reuters)."},
+   {d:null,h:"Full-year 2026 tallies",t:"Year-end fundraising and secondaries reports from PitchBook, Evercore and others, usually out in January."},
+   {d:null,h:"Private credit flows",t:"Q4 tender results and monthly sales at the largest semi-liquid funds and BDCs."}]}
+ },{
  date:"2026-12-09",asOf:"12:57 pm CT",state:1,
  head:"The 401(k) rule is final: the Labor Department opens plans to private equity",
  lede:"The Labor Department finalized its rule giving 401(k) fiduciaries a safe harbor for adding private equity, private credit and other alternatives on Dec 8, so the 11:30 am brief's “at the White House” status is out of date. 24/7 Wall St. reports it is due in the Federal Register on Dec 10 and takes effect 65 days later, around mid-February 2027. Reuters reports KKR and Blackstone lead the race for a majority stake in Tepco's non-nuclear businesses, and Forbes details a cash crunch pushing sponsors toward dividend recaps and continuation funds. Earlier items stand: DevCo's €1.1 billion Bluefors CV and US fundraising on track for its weakest year since 2020.",
@@ -1260,6 +1372,77 @@ const DRIVERS=[
  }]},
 {key:"oil",hash:"oil",name:"Oil",long:"Oil and the Iran war",dialCap:"Risk vs. prior brief",states:["Easing","Steady","Rising"],cols:["var(--ease)","var(--steady)","var(--rise)"],
  briefs:[{
+ date:"2026-12-10",asOf:"7:10 am CT",state:1,
+ head:"Brent settles at a two-week low after bigger-than-expected US stock builds",
+ lede:"February Brent settled at $89.70 on Dec 9, down $1.05 (−1.16%) and its lowest close in more than two weeks, and January WTI at $82.01, down 28 cents, after EIA reported builds in crude (+2.4M bbl), gasoline (+4.4M) and distillates (+5.9M), all above forecasts. The SPR fell to a record-low 267.1M bbl as US crude output hit a record 14.215M bpd, and Morgan Stanley cut its Q1 2027 Brent forecast to $95 from $100. Early Thursday Brent was about $89.77 and WTI $81.91 as the dollar firmed after the Fed's hike, per a lower-tier report. No new UKMTO-verified Hormuz incident was found since Dec 7, while Trump says the US is “winning the war” and Iran's army says it is ready to fight; risk steady.",
+ chips:["Brent settle $89.70 · Dec 9","EIA: crude +2.4M · w/e Dec 4","SPR record low 267.1M · Dec 4"],
+ tiles:[
+  {k:"Brent settle (February)",big:"$89.70",sub:"Wed Dec 9, down $1.05 (−1.16%), lowest close in over two weeks. WTI $82.01 (−28¢).",to:"oil-prices",tone:"neutral"},
+  {k:"US crude stocks (EIA)",big:"+2.4M",unit:"bbl",sub:"Week to Dec 4, to 424.6M vs +1.3M expected; gasoline +4.4M, distillates +5.9M.",to:"oil-supply",tone:"neutral"},
+  {k:"SPR",big:"267.1M",unit:"bbl",sub:"Week to Dec 4, a new low in EIA's weekly data; US crude output a record 14.215M bpd.",to:"oil-supply",tone:"neutral"},
+  {k:"Morgan Stanley Q1 2027 Brent",big:"$95",sub:"Cut from $100; says near-term prices understate Middle East supply risk.",to:"oil-views",tone:"amber"}],
+ prices:{
+  take:"Brent gave up an early gain and settled near the bottom of the past two weeks' range, still inside PVM's $87–97 band. Reuters ties the drop to crude and fuel builds well above forecasts; Hormuz risk and the Houthi strike on Riyadh limited the fall. Prices were steady early Thursday as a firmer dollar after the Fed's hike weighed.",
+  band:{lo:87,hi:97,label:"PVM range $87–97"},
+  tiles:[
+   {l:"Brent, February (front month)",meta:"Settle, Wed Dec 9 (The Library; Nation Thailand)",v:"$89.70",c:"−$1.05 · −1.16%",dir:"dn"},
+   {l:"WTI, January",meta:"Settle, Wed Dec 9 (same reports)",v:"$82.01",c:"−$0.28 · −0.34%",dir:"dn"},
+   {l:"Brent, early Thursday",meta:"05:01 UTC Thu Dec 10 (IUX24, lower-tier)",v:"$89.77",c:"+$0.07 · WTI $81.91 (−10¢)",dir:"up"}],
+  flag:"Reuters had Brent $90.12 (−0.69%) and WTI $82.23 at 16:49 GMT before the settle. The Library notes a Brownfield table listing WTI at $82.31 (+2¢), which does not match the reported settle. Thursday's quote comes from a lower-tier site; no tier-one Thursday quote found. RBOB and ULSD settles not verified; no AAA reading after Dec 4 retrieved; no crack-spread or tanker-rate update found.",
+  src:["m10_lib","m10_nation","m10_brec","m10_iux"]},
+ hormuz:{
+  take:"No new UKMTO-verified incident was found since the Dec 7 strikes on the Qatari LNG carrier Umm Slal and a tanker. Goldman says shipping has largely adapted, with November Gulf exports at 88% of their 2025 average, and Reuters says attacks remain a countervailing risk.",
+  flows:[
+   {l:"Kpler, measured",note:"7 days to Dec 1, excl. Iranian cargoes",v:9.0,kind:"data"},
+   {l:"Vortexa, measured",note:"mid-November",v:10.2,kind:"data"},
+   {l:"Pre-war, Kpler basis",note:"Kpler, via The National",v:17.1,kind:"base"},
+   {l:"Pre-war, Feb 2026",note:"Argus",v:19,kind:"base"}],
+  traffic:{n:"147",oct:"217 early Nov",nov:"147 w/e Nov 23",note:"Kpler transits per week, still the latest weekly count found. Kpler clearances 9M bpd in the 7 days to Dec 1, 53% of pre-war (The National, Dec 4). Goldman, Dec 8: November Gulf oil exports at 88% of their 2025 average (Reuters). CENTCOM, Dec 9: about 4,500 vessels have transited under US protection in recent months.",s:"cbs28"},
+  ledger:[
+   {d:"November",what:"Gulf oil exports held at 88% of their 2025 average daily level; shipping firms have largely adapted.",who:"Goldman Sachs, via Reuters",type:"data",status:"Analyst data",tone:"data",s:["m9_reu","m10_brec"]},
+   {d:"Dec 9",what:"About 4,500 commercial vessels have transited Hormuz under US protection in recent months, carrying more than 2B bbl of crude.",who:"CENTCOM, via Gulf News",type:"official",status:"US military statement",tone:"official",s:["m9_gulfpm"]},
+   {d:"Dec 8",what:"Complained to the UN that the strike on its LNG carrier violated international law.",who:"Qatar, via Gulf News",type:"official",status:"Official statement",tone:"official",s:["m9_gulfam"]},
+   {d:"Dec 9",what:"Rejects Qatar's accusation over the Umm Slal strike.",who:"Unnamed Iranian source, via Tasnim and Gulf News",type:"official",status:"Denial",tone:"claim",s:["m9_gulfam"]},
+   {d:"Dec 7",what:"LNG carrier hit by a projectile and on fire about 9 nm northeast of Khasab; all crew safe, no spill. Maritime Executive names it as Nakilat's Q-Max carrier Umm Slal.",who:"UKMTO, via Maritime Executive and Gulf News (16:32 UTC)",type:"data",status:"Verified report",tone:"data",s:["mex7","gulf8"]},
+   {d:"Dec 7",what:"A projectile hit a tanker in the strait; no damage, injuries or pollution reported.",who:"UKMTO, via Reuters and Maritime Executive",type:"data",status:"Verified report",tone:"data",s:["reu7","mex7"]}],
+  src:["m9_reu","m10_brec","m9_gulfpm","m9_gulfam","mex7","gulf8","reu7","cbs28"]},
+ war:{
+  take:"No talks are scheduled. Trump says the US is “in the process of winning the war” and cannot bring troops home while Iran could get a nuclear weapon; Rubio says economic pressure will continue. Iran's army says the US is still reinforcing and Iran is ready for war, and Iran shut offices and businesses to save fuel. Netanyahu called for toppling the Islamic Republic.",
+  pos:[
+   {who:"Iran",p:"Army spokesman Brig. Gen. Amir Akraminia says the US is still reinforcing and moving equipment into the region, and that Iran is prepared for war and could inflict greater damage. Iran shut government offices and businesses to conserve fuel as the war strains energy supplies (Khaleej Times headline).",att:"Akraminia, Dec 10; Khaleej Times, Dec 9–10",s:"m10_aj"},
+   {who:"United States",p:"Trump on Truth Social: the US is “in the process of winning the war” and troops cannot come home because Iran must never get a nuclear weapon. Rubio says economic pressure on Iran will continue (Al Jazeera headline; remarks not found). Treasury sanctioned an Iranian oil shipping network Dec 8.",att:"Trump and Rubio, Dec 10; Treasury, Dec 8",s:"m10_aj"}],
+  tl:[
+   {d:"Dec 10",tag:"Diplomacy",tone:"official",t:"Trump says the US is “in the process of winning the war” with Iran and cannot quit; Rubio says economic pressure will continue.",s:["m10_aj"]},
+   {d:"Dec 10",tag:"Military",tone:"official",t:"Iran's army says US forces are still reinforcing in the region and Iran is ready for war.",s:["m10_aj"]},
+   {d:"Dec 10",tag:"Diplomacy",tone:"report",t:"Netanyahu says Israel must topple Iran's Islamic Republic, on the eve of a government vote (Khaleej Times headline; details not found).",s:["m10_khaleej"]},
+   {d:"Dec 9",tag:"Iran",tone:"report",t:"Iran shuts government offices and businesses to conserve fuel as the war strains energy supplies (Khaleej Times headline).",s:["m10_khaleej"]},
+   {d:"Dec 9",tag:"Military",tone:"official",t:"A Houthi projectile damages Riyadh's Kingdom Tower, injuring 13; the coalition says it intercepted ballistic missiles, drones and a cruise missile.",s:["m9_gulfam","m9_gulfpm"]},
+   {d:"Dec 8",tag:"Sanctions",tone:"official",t:"US Treasury sanctions a shipping network accused of carrying Iranian oil and blocks two vessels.",s:["m9_reu","m10_brec"]}],
+  src:["m10_aj","m10_khaleej","m9_gulfam","m9_gulfpm","m9_reu","m10_brec"]},
+ supply:{
+  take:"EIA confirmed builds well above forecasts in crude, gasoline and distillates for the week to Dec 4, with record US output and refining near 98% of capacity. The SPR fell to a new low in EIA's weekly data. No new OPEC+ decision.",
+  eiaTitle:"EIA weekly change, w/e Dec 4, million bbl",
+  eia:[{l:"Crude",v:2.4},{l:"Gasoline",v:4.4},{l:"Distillate",v:5.9},{l:"Cushing",v:-0.5},{l:"SPR",v:-3.4,hl:true}],
+  eiaNote:"Crude 424.6M bbl vs a Reuters poll of +1.3M; gasoline 223.2M (poll +1.7M); distillates 112.7M (poll +1.9M); Cushing 24.5M (−530K). Refinery utilization 97.7%; crude imports 6.4M bpd (+740K); US output a record 14.215M bpd. SPR 267.1M bbl, a new low; the 3.4M weekly draw is from DOE's table via a lower-tier site (The Library).",
+  opec:{m:"Dec",n:"9",h:"No new OPEC+ decision; Morgan Stanley trims its Q1 2027 Brent view to $95.",t:"Goldman Sachs says November Gulf exports held at 88% of their 2025 average. Morgan Stanley lowered its Q1 2027 Brent forecast to $95 from $100 but warns near-term prices understate supply risk from the Middle East. LSEG's Zhenqiang Seto cites supply growth, a stronger dollar and an unwinding risk premium (lower-tier report).",s:["m10_nation","m10_brec","m10_iux"]},
+  src:["m10_lib","m10_nation","m9_enb","m10_brec"]},
+ views:{
+  take:"Analysts see supply finding a way around the attacks, with Gulf risk still a floor: Morgan Stanley trimmed its Q1 view but says prices understate the risk. No new AAA reading retrieved.",
+  analysts:[
+   {id:"GS",pos:.15,firm:"Goldman Sachs",name:"Commodities research",q:"Sees Brent easing to $78 by end-2027 as markets adapt to the Middle East disruption.",s:"gsbrent"},
+   {id:"KCM",pos:.25,firm:"KCM Trade",name:"Tim Waterer",q:"“Traders appear reluctant to push prices higher while inventory data remains soft.”",s:"m10_iux"},
+   {id:"PF",pos:.33,firm:"PRICE Futures Group",name:"Phil Flynn",q:"“Despite reports that Iran has ramped up attacks in the Strait of Hormuz, oil is lower because it is somehow finding a way.”",s:"m10_brec"},
+   {id:"MS",pos:.6,firm:"Morgan Stanley",name:"Commodity analysts",q:"Cut Q1 2027 Brent to $95 from $100: “Near-term prices understate the risk to supply from the Middle East.”",s:"m10_nation"},
+   {id:"PN",pos:.7,firm:"Phillip Nova",name:"Priyanka Sachdeva",q:"Houthi attacks, shipping threats and new US sanctions “highlight the fragility of the supply recovery.”",s:"m10_brec"}],
+  retail:{v:"$3.50",d:"US regular gasoline, Dec 4 (AAA, $3.4956; no newer reading found)",yoy:"$2.99",yoyd:"a year earlier (AAA)",pts:["No AAA reading after Dec 4 could be retrieved.","EIA: gasoline stocks rose 4.4M bbl to 223.2M in the week to Dec 4.","Fed raised rates 25 bp Dec 9; a firmer dollar weighed on oil early Thursday (lower-tier report).","No tanker-rate update found."],s:["aaa5","m10_lib","m10_iux"]},
+  src:["gsbrent","m10_iux","m10_brec","m10_nation","aaa5","m10_lib"]},
+ watch:{take:"November CPI this morning, then next week's EIA report. Watch whether attacks resume in the strait and Houthi fire on Riyadh.",items:[
+   {d:"2026-12-10",h:"November CPI",t:"8:30 am ET; lower gasoline prices are expected to pull the headline down (Reuters)."},
+   {d:"2026-12-16",h:"Next EIA weekly report",t:"Whether crude and fuel builds and the ~3M bbl weekly SPR draws continue."},
+   {d:"2027-03-31",h:"OPEC+ capacity talks deadline",t:"End-March target to settle members' capacity baselines."},
+   {d:"2027-06-06",h:"OPEC+ ministerial",t:"2027 production levels."},
+   {d:null,h:"Ongoing",t:"Qatar–Iran dispute over Umm Slal; Houthi fire on Riyadh; Iran's fuel shortages; December Gulf loading data; any restart of talks."}]}
+ },{
  date:"2026-12-09",asOf:"12:57 pm CT",state:1,
  head:"EIA shows builds across the board as a Houthi strike hits Riyadh's Kingdom Tower",
  lede:"Since this morning, EIA data showed US crude stocks up 2.4M bbl to 424.6M in the week to Dec 4, with gasoline up 4.4M and distillates up 5.9M, per a lower-tier summary; no tier-one write-up was found yet. Prices held steady: Reuters had February Brent at $91.10 (+35¢) and January WTI at $82.95 (+66¢) at 14:10 GMT, and Goldman says November Gulf exports held at 88% of their 2025 average. A Houthi projectile damaged Riyadh's Kingdom Tower early Wednesday, injuring 13, and Qatar has complained to the UN over the Umm Slal strike, which an Iranian source denies. Risk steady; the Fed decides at 1 pm CT.",
@@ -2166,77 +2349,70 @@ const DRIVERS=[
    {d:"2026-11-30",h:"January Brent contract expires",t:"Front month rolls to February."},
    {d:"2026-12-02",h:"EIA weekly report",t:"Whether the SPR draw continues; first data after Thanksgiving."},
    {d:null,h:"Ongoing",t:"Houthi follow-through on threats to Jeddah and other Saudi Red Sea ports; confirmation of IRGC mine claims; any restart of Qatar/Pakistan-mediated talks."}]}
- },{
- date:"2026-11-28",asOf:"7:20 am CT",state:1,
- head:"Prices dip, traffic thins, blockade clashes continue",
- lede:"Brent settled at $95.44 Friday, down $1.13, but still logged its first weekly gain of November. Kpler says Hormuz transits fell to 147 a week by Nov 23 from 217 at the start of the month. The US disabled another ship running its blockade, Iran claimed a new mine strike and vowed to break the blockade, and Saudi Arabia intercepted a Houthi missile aimed at Riyadh. No new barrels were confirmed lost. OPEC+ meets Sunday.",
- chips:["Pacific Archer disabled · Nov 26","IRGC mine claim · Nov 27","OPEC+ meets · Nov 29"],
- tiles:[
-  {k:"Brent settle",big:"$95.44",sub:"Fri Nov 27, down $1.13 (−1.2%). Up about 3% on the week.",to:"oil-prices",tone:"neutral"},
-  {k:"Hormuz transits",big:"147",unit:"per week",sub:"Kpler, week to Nov 23, down from 217 in early November.",to:"oil-hormuz",tone:"data"},
-  {k:"Mine-strike claims",big:"Unverified",sub:"IRGC says a tanker on an “unauthorized route” hit a mine Nov 27. Not independently confirmed.",to:"oil-hormuz",tone:"claim"},
-  {k:"SPR fill",big:"38.3%",sub:"273.5M bbl, w/e Nov 20. Next EIA read Dec 2.",to:"oil-supply",tone:"neutral"}],
- prices:{
-  take:"Brent touched $98.06 Friday, its highest since Nov 9, then faded to settle at $95.44. It is still inside the $88–97 range PVM calls the new normal. January Brent expires Monday.",
-  band:{lo:88,hi:97,label:"PVM range $88–97"},
-  tiles:[
-   {l:"Brent",meta:"Settle, Fri Nov 27",v:"$95.44",c:"−$1.13 · −1.2%",dir:"dn"},
-   {l:"WTI",meta:"Settle, Fri Nov 27 (short session)",v:"$83.08",c:"−$0.60 vs Nov 25 · −0.7%",dir:"dn"},
-   {l:"Brent, week",meta:"First weekly gain of November",v:"≈+3%",c:"Monday settle $89.37",dir:"up"}],
-  flag:"A Rio Times ticker (lower-tier) shows Brent at $90.84 on Nov 27, likely a different contract month: February Brent traded near $91.90 Friday. WTI traded as high as $85.05 midday before settling at $83.08. Settles here are from Reuters via IBTimes; only one settle source was found for each.",
-  src:["ibt28","ffeeds27","rio27"]},
- hormuz:{
-  take:"Independent tracking shows traffic falling while attacks and blockade enforcement continue. The newest mine claim again comes only from the IRGC.",
-  flows:[
-   {l:"Vortexa, measured",note:"mid-November",v:10.2,kind:"data"},
-   {l:"Vortexa, mid-October",note:"before the drop",v:12,kind:"data"},
-   {l:"Pre-war, Feb 2026",note:"Argus",v:19,kind:"base"}],
-  traffic:{n:"147",oct:"217 early Nov",nov:"147 w/e Nov 23",note:"Kpler transits per week. UKMTO counted 263 in the week to Nov 18; trackers see different ships, so compare each against itself. No newer oil-flow figure found.",s:"cbs28"},
-  ledger:[
-   {d:"Nov 27",what:"A tanker using an “unauthorized route” hit a naval mine; a second tanker turned back.",who:"IRGC",type:"official",status:"Claim, unconfirmed",tone:"claim",s:["aj27","cbs28"]},
-   {d:"Nov 27",what:"Iranian commandos retook two oil tankers the US had seized. No evidence offered; the US has announced no seizure since April.",who:"Iran Navy commander Shahram Irani",type:"official",status:"Claim, unconfirmed",tone:"claim",s:["cbs28"]},
-   {d:"Nov 27",what:"Iran will carry out operations to break the US naval blockade.",who:"Iran Navy commander Shahram Irani",type:"official",status:"Stated intent",tone:"claim",s:["aj27"]},
-   {d:"Nov 26",what:"US aircraft disabled the Palau-flagged M/V Pacific Archer in the Gulf of Oman after it left Bandar Abbas; crew unharmed. 158 ships redirected since July.",who:"CENTCOM",type:"official",status:"US military statement",tone:"official",s:["aj27","cbs28"]},
-   {d:"w/e Nov 23",what:"147 transits, down from 217 at the start of November.",who:"Kpler",type:"data",status:"Independent data",tone:"data",s:["cbs28"]},
-   {d:"November",what:"Hormuz tanker strike tally reaches 17 this month (headline only; article could not be opened).",who:"Splash247",type:"report",status:"Press report",tone:"report",s:["splash"]},
-   {d:"Mid-Nov",what:"Oil flows about 10.2M bpd, down from 12M in mid-October.",who:"Vortexa",type:"data",status:"Independent data",tone:"data",s:["agbi"]}],
-  src:["cbs28","aj27","splash","agbi","ukmto"]},
- war:{
-  take:"Both sides hardened their public stance on the blockade. Qatar says it is still working to restart US–Iran talks; no meeting is scheduled.",
-  pos:[
-   {who:"Iran",p:"Navy will act to break the US blockade and push US forces out of regional waters. Reopening Hormuz still tied to lifting the blockade, sanctions relief and frozen assets.",att:"Navy commander Irani, Nov 27; FM Araghchi, Nov 26",s:"aj27"},
-   {who:"United States",p:"Trump says Iran still has a chance to make a deal but he is unsure it will. Blockade enforcement continues.",att:"Trump, Nov 26",s:"cbs28"}],
-  tl:[
-   {d:"Nov 28",tag:"Military",tone:"official",t:"Saudi Arabia says it shot down a Houthi cruise missile aimed at Riyadh; Houthi-linked media report a Saudi strike on Sanaa.",s:["cbs28"]},
-   {d:"Nov 27",tag:"Military",tone:"official",t:"Kuwait summoned Iran's ambassador over the drone strike that killed two Italians. Iran denies involvement.",s:["cbs28"]},
-   {d:"Nov 27",tag:"Diplomacy",tone:"data",t:"Pakistan and Turkey pledge support to Saudi Arabia against Houthi attacks under a trilateral defense pact; Turkey rules out troops in Yemen.",s:["cbs28"]},
-   {d:"Nov 26",tag:"Military",tone:"official",t:"CENTCOM disables the Pacific Archer for running the blockade, at least the 15th ship disabled since April.",s:["aj27"]},
-   {d:"Nov 23",tag:"Diplomacy",tone:"data",t:"Qatar's prime minister says Doha is narrowing gaps to revive talks; he met Rubio and, per Axios, Vance.",s:["iintl24"]}],
-  src:["cbs28","aj27","iintl24"]},
- supply:{
-  take:"No new EIA data since Nov 25. OPEC+ members have agreed in principle to hold output targets through Q1 2027, per Reuters sources; Sunday makes it official or not.",
-  eiaTitle:"EIA weekly change, w/e Nov 20, million bbl",
-  eia:[{l:"Crude",v:1.1},{l:"Gasoline",v:1.7},{l:"Distillate",v:0.7},{l:"Cushing",v:-0.5},{l:"SPR",v:-2.9,hl:true}],
-  eiaNote:"Unchanged since Wednesday. Crude 418.9M bbl, third straight build; SPR 273.5M bbl. Next report Wed Dec 2.",
-  opec:{m:"Nov",n:"29",h:"OPEC+ ministers meet on 2027 policy (Sunday).",t:"Reuters sources say targets will roll over through Q1 2027, deferring the capacity-baseline fight with Iraq and Kazakhstan. The UAE left in May. Not yet an official decision.",s:["ffeeds27","energynow"]},
-  src:["boe","aa","ffeeds27","energynow"]},
- views:{
-  take:"Traders are pricing risk, but supply has largely held. Pump prices are lower than earlier this month; two trackers disagree on the level.",
-  analysts:[
-   {id:"GS",pos:.15,firm:"Goldman Sachs",name:"Commodities research",q:"Sees Brent easing to $78 by end-2027 as markets adapt to the Middle East disruption.",s:"gsbrent"},
-   {id:"TN",pos:.45,firm:"TradingNews",name:"Market commentary",q:"“It prices risk, but supply has stayed largely intact.” Watches $92.69 below and $96.57 above.",s:"ibt28"},
-   {id:"CC",pos:.86,firm:"Commodity Context",name:"Rory Johnston",q:"Calls the outlook bullish, citing slowing Hormuz flows, low inventories and acute risk to about 15% of global supply.",s:"globe"}],
-  retail:{v:"$3.59",d:"US regular gasoline, Nov 25 (AAA, latest found)",yoy:"$3.07",yoyd:"a year earlier",pts:["GasBuddy data reported by a lower-tier site put Thanksgiving-week gas at $3.44, calling it the highest for that week since 2021. That conflicts with AAA's $3.59, which was a Thanksgiving record.","No newer AAA reading, diesel crack or tanker-rate update found today."],s:["aaa","wisev27"]},
-  src:["gsbrent","ibt28","globe","aaa","wisev27"]},
- watch:{take:"Sunday's OPEC+ decision, then Monday's January Brent expiry.",items:[
-   {d:"2026-11-29",h:"OPEC+ ministerial meeting",t:"Expected rollover of targets through Q1 2027."},
-   {d:"2026-11-30",h:"January Brent contract expires",t:"Front month rolls to February, which traded about $4 lower Friday."},
-   {d:"2026-12-02",h:"EIA weekly report",t:"Watch whether the SPR draw continues."},
-   {d:null,h:"Ongoing",t:"Independent confirmation of the Nov 27 mine claim; Iranian moves against the blockade; more Houthi strikes on Saudi sites; any restart of Qatar-mediated talks."}]}
  }]},
 
 {key:"ai",hash:"ai",name:"AI",long:"AI advances and economic impact",dialCap:"Market mood, our read",states:["Cooling","Mixed","Heating"],cols:["var(--cool)","var(--steady)","var(--warm)"],
  briefs:[{
+ date:"2026-12-10",asOf:"7:10 am CT",state:1,
+ head:"Nvidia files its delayed 10-Q and warns that data-center partners are struggling to raise money",
+ lede:"Nvidia filed its delayed quarterly report on Dec 9, disclosing material weaknesses in internal controls, SEC, Justice Department and Commerce Department probes tied to Megaspeed, and, for the first time, a warning that neocloud partners face delays raising capital and securing land and power. It reported up to $3.5 billion of gross exposure from guarantees on partners' land, power and data-center infrastructure; the stock rose about 1% after hours and 0.3% premarket. Broadcom beat estimates and raised its fiscal 2027 AI chip revenue forecast to $125 billion from $115 billion. Jensen Huang faces a closed-door House Intelligence Committee session today, and an Anthropic lockup release of up to 303 million shares follows on Dec 15.",
+ chips:["Nvidia 10-Q filed · Dec 9","Broadcom AI guide $125B · Dec 9","Huang at House Intelligence · Dec 10"],
+ tiles:[
+  {k:"Nvidia 10-Q",big:"Filed",sub:"Dec 9, on the extended deadline; material weaknesses, no restatement; SEC, DOJ and Commerce probes disclosed (CNBC, via Let's Data Science).",to:"ai-policy",tone:"amber"},
+  {k:"Nvidia partner guarantees",big:"$3.5B",sub:"Gross exposure tied to partners' land, power and data-center builds; $712M held in escrow (10-Q, via TipRanks).",to:"ai-markets",tone:"claim"},
+  {k:"Broadcom FY2027 AI chip guide",big:"$125B",sub:"Raised from $115B; Q4 AI chip sales $22.3B, up 245% (CNBC TV18).",to:"ai-markets",tone:"data"},
+  {k:"ANT lockup release",big:"303M",unit:"shares",sub:"Up to 303M shares unlock Dec 15, about $26.9B at late-November prices (Blockonomi, lower-tier).",to:"ai-markets",tone:"neutral"}],
+ markets:{
+  take:"Nvidia's filing removes the deadline risk but adds a new one: financing strain at the partners that buy its chips. Broadcom's raised forecast shows demand from the largest buyers still accelerating.",
+  nvda:[{l:"Q3 FY26",n:"Quarter to Oct 2025",v:57.0,vs:"$57.0B",kind:"base",s:"nvdaq3fy26"},{l:"Q3 FY27",n:"Quarter to Oct 25, 2026",v:115.8,part:107.6,vs:"$115.8B",kind:"",s:"nvdaq3"},{l:"Q4 FY27 guide",n:"±3%, includes an extra week",v:130,vs:"$130B",kind:"guide",s:"nvdaq3"}],
+  nvdaNotes:["Data center revenue $107.6B, up 110% (shaded), about 93% of the total.","Dec 9 10-Q: partners “have faced delays in planned capital raises and challenges in securing land and power”; Nvidia may have to buy capacity partners cannot sell, and lists losing Huang as CEO among its risks.","Shares rose about 2% Dec 9, about 1% after hours on the filing and 0.3% premarket Dec 10; they are about 44% below the October record."],
+  ant:[
+   {l:"IPO price",meta:"Priced Nov 18, above the range",v:"$83",c:"Nasdaq: ANT",dir:"mut"},
+   {l:"Post-IPO low",meta:"Nov 25 (Stocktwits)",v:"$73.85",c:"below IPO price",dir:"dn"},
+   {l:"Record intraday high",meta:"Dec 3, implied by Stocktwits figures",v:"≈$122",c:"≈+47% vs IPO",dir:"up"}],
+  antWhy:"Stocktwits cites broader tech strength, Baird's Outperform initiation with a $125 target and plans for an applied AI lab in India. A lockup release of up to 303M shares on Dec 15 is the next supply test (Blockonomi). Nscale's paused West Virginia campus is built to serve Anthropic (Bloomberg, via Yahoo Finance).",
+  src:["nvdaq3","nvdaq3fy26","m10_nvda10q","m10_tipnscale","m10_yhclose","m10_reufut","m10_avgo","m9_stw","m9_blk","m10_nscale"]},
+ models:{
+  take:"No major model release found since Dec 9's product launches; benchmark claims are largely self-reported.",
+  rels:[
+   {d:"Dec 9",co:"Meta",n:"Muse Ember 1.1",p:"41 on Artificial Analysis' Intelligence Index at maximum reasoning, five points above its predecessor at about 43% lower cost per task; hallucination rate rose to 24.2% from 17.4%.",tag:"Third-party index",s:"m9_neuron"},
+   {d:"Dec 9",co:"Anthropic / Intuit",n:"QuickBooks in Claude",p:"Plugins for US businesses to categorize transactions, reconcile accounts and draft invoice reminders; changes need approval by default.",tag:"Product",s:"m9_neuron"},
+   {d:"Dec 9",co:"Google",n:"Nano Banana 3",p:"Produces layered designs with editable text and powers comics in Gemini Notebook.",tag:"Self-reported",s:"m9_neuron"},
+   {d:"Dec 9",co:"Alibaba",n:"HappyWan",p:"Video generation up to 45 seconds with dialogue, music and effects, from up to 70 reference files.",tag:"Self-reported",s:"m9_neuron"},
+   {d:"Nov 12",co:"Anthropic",n:"Claude Fable 5.2 / Mythos 5.2",p:"Same underlying model; Mythos limited to approved programs. Fable ranked #1 on the Artificial Analysis Intelligence Index at 65.",tag:"Third-party index",s:"thursdai"},
+   {d:"Nov 12",co:"Google DeepMind",n:"Gemini 4 Carbon",p:"Generally available, plus a faster Gemini 4 Hydrogen and a Decisions API.",tag:"Self-reported",s:"thursdai"}],
+  src:["m9_neuron","thursdai"]},
+ policy:{
+  take:"Nvidia's filing confirms federal probes tied to Megaspeed; Huang testifies behind closed doors today. A Republican senator now backs a data-center moratorium.",
+  tl:[
+   {d:"Dec 10",tag:"Nvidia",tone:"official",t:"Huang returns to Congress for a closed-door House Intelligence Committee session.",s:["m10_yhfut","m10_reufut"]},
+   {d:"Dec 9",tag:"Nvidia",tone:"official",t:"Nvidia files its 10-Q: material weaknesses in internal controls but no restatement; SEC, DOJ, Commerce and state probes; Megaspeed mentioned 17 times; securities class actions and derivative suits pending.",s:["m10_nvda10q"]},
+   {d:"Dec 9",tag:"Policy",tone:"official",t:"Sen. Josh Hawley introduces a one-year moratorium on AI data-center construction unless projects meet five conditions, including covering their full utility costs.",s:["m10_hawley"]},
+   {d:"Dec 8",tag:"Policy",tone:"report",t:"Three men indicted for allegedly diverting about $2.5B of Nvidia hardware to Megaspeed-linked entities, with chips allegedly bound for China; unproven allegations.",s:["m10_nvda10q"]},
+   {d:"Dec 4",tag:"Nvidia",tone:"official",t:"Nvidia delays its 10-Q, citing material weaknesses; says PwC's earlier reports should no longer be relied on.",s:["m9_mstar","m9_yh10q"]},
+   {d:"Dec 4",tag:"Policy",tone:"report",t:"Congress advances tougher AI-chip restrictions (The Neuron digest headline; details not found).",s:["m9_neuron"]}],
+  scrutiny:"Still open: what Huang tells House Intelligence today; the outcome of the SEC, DOJ and Commerce probes and the independent board investigation; the securities suits; Huang's expected Senate Banking testimony.",
+  src:["m10_yhfut","m10_reufut","m10_nvda10q","m10_hawley","m9_mstar","m9_yh10q","m9_neuron"]},
+ econ:{
+  take:"No new labor data since November's surprise payroll drop; November CPI is due at 7:30 am CT. The Fed's projections see unemployment at 4.2% next year.",
+  stats:[
+   {v:"−6K",l:"November payrolls vs about +90K expected",s:"Reuters via MarketScreener, Dec 4",tone:"var(--rise)"},
+   {v:"4.2%",l:"FOMC median unemployment projection for 2027",s:"FOMC via VLSI (lower-tier), Dec 9"},
+   {v:"3.5%",l:"Wage growth, which Goldman calls “a subdued pace”",s:"Fortune, Nov 16"},
+   {v:"2.4%",l:"Goldman's 2027 US GDP forecast, above consensus; no recession forecast",s:"Fortune, Nov 16"},
+   {v:"−19%",l:"Employment of 22–25-year-olds in the most AI-exposed jobs vs. expected",s:"Stanford study, via Fortune",tone:"var(--rise)"},
+   {v:"121,401",l:"US job cuts attributed to AI in 2026 through Nov 12 (methodology not verified)",s:"Invezz tracker"}],
+  views:[
+   {id:"AN",pos:.18,firm:"Princeton",name:"Arvind Narayanan",q:"Argues AI is a “normal technology” and will not eliminate large amounts of white-collar work.",s:"fortunegs"},
+   {id:"GS",pos:.7,firm:"Goldman Sachs",name:"Joseph Briggs",q:"Up to 9% of workers could be displaced during the AI transition, with disruption limited in healthy economies and accelerating in downturns.",s:"fortunegs"}],
+  src:["ms4","m10_vlsi","fortunegs","axiosgs","invezz"]},
+ watch:{take:"Huang's House session and CPI today, then the Anthropic unlock Monday.",items:[
+   {d:"2026-12-10",h:"Huang before House Intelligence",t:"Closed-door session; follows the 10-Q's disclosure of federal probes."},
+   {d:"2026-12-10",h:"November CPI",t:"8:30 am ET; sets the tone for AI and growth stocks after the Fed's hike."},
+   {d:"2026-12-15",h:"Anthropic lockup release",t:"Up to 303M shares, the first of several tranches through Feb 2 (Blockonomi)."},
+   {d:null,h:"Q1 2027, date not set",t:"Nscale expects to close financing for its paused West Virginia campus, which serves Anthropic."},
+   {d:null,h:"December, date not set",t:"Huang expected to testify before the Senate Banking Committee."}]}
+ },{
  date:"2026-12-09",asOf:"12:57 pm CT",state:1,
  head:"Nvidia's filing deadline arrives as Anthropic nears its first share unlock",
  lede:"Nvidia must file its delayed quarterly report today after disclosing material weaknesses in internal controls tied to the investigation of Jensen Huang; a miss would bring a Nasdaq deficiency notice. The stock fell 7.8% on Dec 4 and below $130 on Tuesday after a report that the US indicted a Chinese executive over diverted Nvidia chips, while Supermicro rose Wednesday after saying it is not a target of that probe. Anthropic shares hit a record near $122 on Dec 3, about 47% above the $83 IPO price, ahead of a lockup release of up to 303 million shares on Dec 15. Broadcom reports after today's close.",
@@ -2358,6 +2534,70 @@ const DRIVERS=[
 
 {key:"dc",hash:"data-centers",name:"Data centers",long:"Data-center build-out",dialCap:"Build pace, our read",states:["Slowing","Steady","Accelerating"],cols:["var(--cool)","var(--steady)","var(--warm)"],
  briefs:[{
+ date:"2026-12-10",asOf:"7:10 am CT",state:1,
+ head:"Financing strain shows: Nscale pauses a West Virginia campus as Nvidia flags partners' funding delays",
+ lede:"Nscale began a “managed ramp-down” of work at its Monarch Compute Campus in West Virginia, pausing construction until project financing closes, which it expects in Q1 2027 (Bloomberg, via Yahoo Finance). The campus serves Anthropic, which has agreed to spend $44.6 billion over six years and can walk away if funding or delivery terms are missed, and Nvidia's 10-Q now warns that neocloud partners face delays raising capital and securing land and power. Senator Josh Hawley introduced a one-year moratorium on AI data-center construction unless projects cover their full utility costs, while San Diego extended its local moratorium and San Jose adopted new standards. Demand from the largest buyers looks intact: Broadcom raised its fiscal 2027 AI chip forecast to $125 billion.",
+ chips:["Nscale pauses WV campus · Dec 9","Hawley moratorium bill · Dec 9","Broadcom AI guide $125B · Dec 9"],
+ tiles:[
+  {k:"Nscale Monarch campus, West Virginia",big:"Paused",sub:"Work ramped down until project financing closes, expected Q1 2027; needs at least $30B of debt and equity (Bloomberg, via Yahoo Finance; TipRanks).",to:"dc-deals",tone:"claim"},
+  {k:"Nvidia partner guarantees",big:"$3.5B",sub:"Gross exposure tied to partners' land, power and data-center builds; $712M in escrow (10-Q, via TipRanks).",to:"dc-deals",tone:"amber"},
+  {k:"Hawley moratorium bill",big:"1 year",sub:"Pause on AI data-center construction unless projects meet five conditions, including paying full utility costs (TechCrunch).",to:"dc-power",tone:"neutral"},
+  {k:"Big-four 2026 capex guidance",big:"$720–740B",sub:"Amazon, Alphabet, Microsoft and Meta, summed from Q3 guidance; unchanged.",to:"dc-capex",tone:"neutral"}],
+ capex:{
+  take:"No new hyperscaler guidance since Q3 calls: all four say 2027 spending will be higher. Broadcom's raised AI chip forecast to $125 billion for fiscal 2027 points to continued custom-chip demand from the largest buyers.",
+  bars:[
+   {l:"Amazon",note:"cash capex, reiterated",v:220,kind:"data"},
+   {l:"Alphabet",note:"unchanged",lo:195,hi:205,kind:"rng"},
+   {l:"Microsoft",note:"calendar 2026, trimmed from ~175",v:170,kind:"data"},
+   {l:"Meta",note:"floor raised from 130",lo:135,hi:145,kind:"rng"}],
+  q3:[{l:"Amazon",v:"$75.9B",c:"net; $77.3B gross"},{l:"Alphabet",v:"$51.4B",c:""},{l:"Microsoft",v:"$45.2B",c:"below its >$50B outlook"},{l:"Meta",v:"$34.9B",c:"incl. finance leases"}],
+  y27:[
+   {who:"Alphabet",p:"“We continue to expect our CapEx to increase significantly in 2027.” Details on the Q4 call.",att:"CFO Anat Ashkenazi, Oct 28"},
+   {who:"Amazon",p:"Expects to “spend meaningfully more in 2027,” with no dollar figure.",att:"CEO Andy Jassy, Oct 29"},
+   {who:"Microsoft",p:"Capex to accelerate in the second half of fiscal 2027. “We still have demand that exceeds supply.”",att:"CFO Amy Hood, Oct 28"},
+   {who:"Meta",p:"“Still developing our budget and capacity plans for next year,” but expects to keep investing aggressively.",att:"CFO Susan Li, Q3 call"}],
+  src:["luminix","nvdaq3","m10_avgo"]},
+ build:{
+  take:"No new national construction data since Cleanview's October figures. The first big pause this cycle is financing-driven: Nscale's West Virginia campus stops until funding closes.",
+  annual:[{l:"2025",n:"Full year",v:20.3,vs:"20.3 GW",kind:"base"},{l:"2026",n:"Jan–Oct only",v:33.6,vs:"33.6 GW",kind:""}],
+  quarterly:[{l:"Q2 2026",n:"96 buildings, record",v:11.7,vs:"11.7",kind:""},{l:"Q3 2026",n:"65 buildings",v:8.4,vs:"8.4",kind:"amber"},{l:"Oct 2026",n:"one month, 33 buildings",v:4.6,vs:"4.6",kind:""}],
+  note:"Cleanview tracks nearly 1,340 buildings on 473 campuses. October was nearly double October 2025. Locally, Candler County, Georgia tabled a 500 MW campus rezoning to Jan 4 (WSAV, via a lower-tier digest).",
+  src:["opis","m10_nscale","m10_strisker"]},
+ power:{
+  take:"Power costs are now the political flashpoint: Hawley's bill would require projects to cover all their utility costs, and Washington's governor backs similar rules. The physical constraint is unchanged.",
+  stats:[
+   {v:"50 GW",l:"Needed by fewer than 100 major AI projects, about Great Britain's peak demand",s:"IEA, Nov 19",tone:"var(--warm)"},
+   {v:"1 in 9",l:"Americans who support local data-center construction (UMass Amherst poll)",s:"TechCrunch, Dec 9",tone:"var(--rise)"},
+   {v:"+70%",l:"Expected rise in data-center carbon emissions by 2030",s:"IEA, Nov 19",tone:"var(--rise)"},
+   {v:"181 GW",l:"On-site gas plants proposed by developers in the US, UK and Europe; over 90% in the US",s:"BNEF, Nov 11"},
+   {v:"1 of 47",l:"November ballot initiatives on data centers with a result favorable to build-out",s:"TechCrunch, Dec 9"},
+   {v:"$565B",l:"Global data-center investment in 2025, heading to about $4T by 2030",s:"IEA, Nov 19"}],
+  src:["iea","bnef181","m10_hawley","m10_strisker"]},
+ deals:{
+  take:"Financing is splitting: big, well-backed developers keep raising, while a non-investment-grade builder pauses and local opposition hardens.",
+  rows:[
+   {d:"Dec 9",what:"Nscale begins a “managed ramp-down” at its Monarch Compute Campus in West Virginia, which serves Anthropic, until project financing closes (expected Q1 2027). Bloomberg says a credit backstop with Nvidia was delayed.",who:"Bloomberg, via Yahoo Finance",type:"pushback",status:"Paused",tone:"report",s:["m10_nscale","m10_tipnscale"]},
+   {d:"Dec 9",what:"Nvidia's 10-Q discloses up to $3.5B of gross exposure from guarantees on partners' land, power and data-center infrastructure, partly covered by $712M in escrow.",who:"Nvidia 10-Q, via TipRanks",type:"deal",status:"Disclosed",tone:"official",s:["m10_tipnscale"]},
+   {d:"Dec 9",what:"Sen. Josh Hawley introduces the Moratorium on AI Data Centers Act: a one-year construction pause unless projects pay their utility costs, disclose incentives, allow community input, avoid NDAs and pay 150% of market value for land taken by eminent domain.",who:"US Senate",type:"policy",status:"Introduced",tone:"official",s:["m10_hawley"]},
+   {d:"Dec 9",what:"San Diego extends its data-center moratorium; Erie County, Pennsylvania passes stricter data-center standards.",who:"Local reports, via a daily digest",type:"pushback",status:"Extended",tone:"report",s:["m10_strisker"]},
+   {d:"Dec 8",what:"San Jose votes 10–1 for standards on large data centers (renewable energy, water and noise limits, new fees), ending its temporary pause.",who:"CBS San Francisco, via a daily digest",type:"policy",status:"Approved",tone:"report",s:["m10_strisker"]},
+   {d:"Dec 8",what:"Edged US secures $1.7B of new commitments: a $395M upsized revolver and $950M letter-of-credit facility led by MUFG, plus a $330M project-finance upsize.",who:"Company release",type:"deal",status:"Committed",tone:"data",s:["m9_edged"]},
+   {d:"Dec 9",what:"Giga Energy raises $465M led by CIV, with Magnetar, Prologis Ventures and Lowercarbon among investors, for turnkey modular AI data centers.",who:"Company release",type:"deal",status:"Announced",tone:"data",s:["m9_giga"]},
+   {d:"Dec 9",what:"KKR and Blackstone lead the race for a majority stake in Tepco's transmission, retail, renewable and thermal-power businesses.",who:"Reuters",type:"deal",status:"Reported",tone:"report",s:["m9_tepco"]},
+   {d:"Dec 7",what:"Verizon agrees to buy fiber provider Fidium from Searchlight and BCI for about $6.5B.",who:"StockAnalysis",type:"deal",status:"Agreed",tone:"report",s:["m10_fidium"]},
+   {d:"Dec 3",what:"CPP Investments agrees to buy power producer Capital Power in a $14.7B deal.",who:"The Middle Market",type:"deal",status:"Agreed",tone:"report",s:["pm_tmmcpp"]},
+   {d:"Dec 2026",what:"DayOne Data Centers and Nscale reportedly target early 2027 IPOs, citing concerns about the AI build-out.",who:"Renaissance Capital",type:"pushback",status:"Delayed",tone:"report",s:["pub_renipo"]},
+   {d:"Wk of Nov 20",what:"Blackstone's digital infrastructure trust buys a $5B stabilized data-center portfolio.",who:"Announced",type:"deal",status:"Announced",tone:"data",s:["datax"]},
+   {d:"Nov 20",what:"Trump threatens taxes on US companies building data centers overseas.",who:"White House",type:"policy",status:"Threat",tone:"claim",s:["national"]},
+   {d:"Wk of Nov 20",what:"Amazon's $17B Ohio AI data-center plan threatened by voter backlash.",who:"Local",type:"pushback",status:"At risk",tone:"claim",s:["datax"]}],
+  src:["m10_nscale","m10_tipnscale","m10_hawley","m10_strisker","m9_edged","m9_giga","m9_tepco","m10_fidium","pm_tmmcpp","pub_renipo","datax","national"]},
+ watch:{take:"Watch whether other non-investment-grade builders hit funding delays; Q4 hyperscaler calls set the 2027 capex baseline.",items:[
+   {d:"2026-12-10",h:"Huang before House Intelligence",t:"Closed-door session; questions on chip diversion and partners bear on overseas and neocloud demand."},
+   {d:"2026-12-16",h:"Snohomish County moratorium hearing",t:"Council weighs a six-month extension; a permanent ban on facilities of 20 MW or more may be proposed (local report)."},
+   {d:"2026-12-21",h:"Aurora, Colorado final vote",t:"Rules for facilities over 30 MW, including 750-foot setbacks from homes (local report)."},
+   {d:null,h:"Q1 2027, date not set",t:"Nscale's expected financing close for the Monarch campus."},
+   {d:null,h:"Q4 earnings calls, dates TBA",t:"Alphabet has promised 2027 capex detail; Amazon and Microsoft guided higher without numbers."}]}
+ },{
  date:"2026-12-09",asOf:"12:57 pm CT",state:1,
  head:"Private money keeps flowing: Edged lines up $1.7B, Giga Energy raises $465M",
  lede:"Edged US secured $1.7 billion of new financing commitments led by MUFG and Deutsche Bank on Dec 8, taking its 2026 total to $3.6 billion. Giga Energy raised $465 million on Dec 9 for factory-built AI data centers and says it has a 7-plus GW pipeline across 14 utility-approved sites. Public investors are more cautious: DayOne Data Centers and Nscale have reportedly pushed IPOs to early 2027, and Nvidia's delayed filing weighs on AI-infrastructure sentiment. Hyperscaler capex guidance is unchanged since Q3 calls; Broadcom reports tonight.",
@@ -2667,9 +2907,9 @@ const PANELS={
 
 /* ================= Graphics + motion ================= */
 const TAPE=[
- {l:"Brent (Feb)",v:"$91.10",c:"+0.4% · 14:10 GMT Dec 9",d:"up"},{l:"WTI",v:"$82.95",c:"+0.8% · 14:10 GMT Dec 9",d:"up"},{l:"SPR",v:"267.1M bbl",c:"−3.4M · DOE, Dec 4",d:"down"},
- {l:"US crude stocks",v:"424.6M bbl",c:"+2.4M · EIA w/e Dec 4 (lower-tier report)",d:"up"},{l:"US gasoline",v:"$3.50",c:"AAA, Dec 4 · latest found",d:"down"},{l:"Hormuz flows",v:"9M bpd",c:"53% of pre-war · Kpler, 7 days to Dec 1",d:"down"},
- {l:"10-yr Treasury",v:"4.97%",c:"8:50 am ET Dec 9",d:"down"},{l:"Fed hike odds",v:"≈95%",c:"CME FedWatch, Dec 9"},{l:"Nvidia Q3 revenue",v:"$115.8B",c:"+103% y/y",d:"up"},{l:"ANT record high",v:"≈$122",c:"Dec 3 · ≈+47% vs IPO",d:"up"},
+ {l:"Brent (Feb)",v:"$89.70",c:"−1.2% · settle Dec 9",d:"down"},{l:"WTI",v:"$82.01",c:"−0.3% · settle Dec 9",d:"down"},{l:"SPR",v:"267.1M bbl",c:"−3.4M · EIA w/e Dec 4, record low",d:"down"},
+ {l:"US crude stocks",v:"424.6M bbl",c:"+2.4M · EIA w/e Dec 4",d:"up"},{l:"US gasoline",v:"$3.50",c:"AAA, Dec 4 · latest found",d:"down"},{l:"Hormuz flows",v:"9M bpd",c:"53% of pre-war · Kpler, 7 days to Dec 1",d:"down"},
+ {l:"Fed funds",v:"4.00–4.25%",c:"+25 bp · Dec 9",d:"up"},{l:"10-yr Treasury",v:"4.94%",c:"early Dec 10",d:"down"},{l:"Nasdaq 100 futures",v:"−1.11%",c:"5:07 am ET Dec 10",d:"down"},{l:"Broadcom FY27 AI guide",v:"$125B",c:"raised from $115B · Dec 9",d:"up"},{l:"Nvidia Q3 revenue",v:"$115.8B",c:"+103% y/y",d:"up"},
  {l:"US DC starts, Jan–Oct",v:"33.6 GW",c:"1.7× 2025",d:"up"},{l:"Big-four 2026 capex",v:"$720–740B"},{l:"IEA DC investment by 2030",v:"$4T"}];
 const ARW={up:'<svg viewBox="0 0 8 7" aria-hidden="true"><path d="M4 0L8 7H0Z"/></svg>',down:'<svg viewBox="0 0 8 7" aria-hidden="true"><path d="M0 0H8L4 7Z"/></svg>'};
 /* Ticker sparklines: the last 30 readings of the matching series */
@@ -2708,8 +2948,8 @@ let firstRender=true;
 
 /* ================= Render ================= */
 const COL={pub:"var(--pub)",pm:"var(--pm)",oil:"var(--oil)",ai:"var(--ai)",dc:"var(--dc)"};
-const TODAY={date:"2026-12-09",asOf:"12:57 pm CT",head:"The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing",
- lede:"The Labor Department finalized its rule opening 401(k) plans to private equity, private credit and other alternatives on Dec 8; it is due in the Federal Register Dec 10 and takes effect 65 days later. Stocks were flat into the Fed's 1 pm CT decision, where futures price about a 95% chance of a quarter-point hike, and Nvidia's delayed 10-Q is due today. In oil, Brent was $91.10 at 14:10 GMT as EIA data showed builds in crude and fuels and a Houthi strike hit Riyadh's Kingdom Tower. Data-center builders keep raising private money: Edged US lined up $1.7 billion and Giga Energy $465 million."};
+const TODAY={date:"2026-12-10",asOf:"7:10 am CT",head:"The Fed hikes and signals two more in 2027 as Nvidia flags strain at data-center partners",
+ lede:"The Fed raised rates a quarter point to 4.00–4.25% on Dec 9, and its median projection points to two more hikes in 2027; stocks closed flat, but futures fell early Thursday before November CPI. Nvidia's delayed 10-Q warned that data-center partners are struggling to raise capital and secure land and power, and Nscale paused a West Virginia campus that serves Anthropic while it seeks financing. Broadcom raised its fiscal 2027 AI chip forecast to $125 billion. Pantheon closed a record $10.1 billion infrastructure secondaries fund, and Brent settled at $89.70, a two-week low, after large US inventory builds."};
 const first=t=>{const p=String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9“"‘(])/);let s=p[0],i=1;while(i<p.length&&/(?:\b[A-Z]\.|\b(?:Mr|Ms|Mrs|Dr|St|No|vs|Inc|Corp|Co|Ltd|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.)$/.test(s))s+=" "+p[i++];return s};
 /* Story slides stand alone: drop "Since this morning," and ", so the 11:30 am brief’s …" asides */
 const standalone=t=>{let s=first(t).replace(/^Since (?:this morning|the morning(?: brief)?|the (?:last|previous|prior) brief|[^,]{0,24}\bbrief)\s*,\s*/i,"");s=s.replace(/[,;]\s+(?:so|which means|making)\b[^.;]*\bbrief\b[^.;]*(?=\.?$)/i,"");if(!/[.!?]$/.test(s))s+=".";return s.charAt(0).toUpperCase()+s.slice(1)};

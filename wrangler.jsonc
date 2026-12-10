@@ -6,8 +6,11 @@
   "account_id": "ad76d0573c1de1ace12f0254b7103907",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  // Bundle the page into the script as text.
-  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  // Bundle the page, icon and manifest into the script as text, and the PNGs as data.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.svg", "**/*.webmanifest"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/*.png"], "fallthrough": true }
+  ],
   // Public at https://markets-monitor.recameron34.workers.dev
   "workers_dev": true,
   // No per-version preview URLs: the one address above is the only copy.

@@ -17,7 +17,7 @@ Compiled with AI assistance (Claude) from cited public sources. Informational on
 
 ## How it deploys
 
-`src/worker.js` is a few lines that return `public/index.html`, which wrangler bundles into the Worker as text (see `rules` in `wrangler.jsonc`). Deploying is one command:
+`src/worker.js` serves `public/index.html` and the site's small files: the icon (`favicon.svg`), the home-screen icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`), the link-preview image (`og.png`) and `manifest.webmanifest`. Any other path returns 404. Wrangler bundles all of them into the Worker (see `rules` in `wrangler.jsonc`), so deploying is one command:
 
 ```bash
 npx wrangler deploy
@@ -31,7 +31,7 @@ To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `market
 
 The content comes from the claude.ai artifact "Markets Monitor". A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to that artifact.
 
-A second scheduled task, "Markets Monitor site sync", runs about an hour after each brief, at 7:52 am and 1:52 pm Central. It saves the artifact's current page and runs:
+A second scheduled task, "Markets Monitor site sync", runs about an hour after each brief, at 7:52 am and 1:52 pm Central, and again an hour later in case a brief ran long. It saves the artifact's current page and runs:
 
 ```bash
 scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <version>"
@@ -46,7 +46,15 @@ scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <versio
 
 If a check fails it restores `public/index.html` and publishes nothing, so the site keeps the last good brief.
 
-`scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai. It sets `PAGE_URL` to the production URL, which the page uses for Copy link and Share. It adds the AI-assistance line to the footer, and it drops the Add to Home Screen note's sentence telling readers to sign in to Claude. It is idempotent, so it is safe to run on a copy that already has the edits.
+`scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai:
+
+- sets `PAGE_URL` to the production URL, which the page uses for Copy link and Share;
+- adds the AI-assistance line to the footer;
+- drops the Add to Home Screen note's sentence telling readers to sign in to Claude;
+- sets the page's "Next brief around …" line to 8 am and 2 pm CT, when the site sync publishes, instead of the artifact's 7 am and 1 pm;
+- writes the link-preview tags (Open Graph and Twitter), icon links and manifest link into `<head>`, with the brief's date and headline, so a shared link shows the current brief.
+
+It is idempotent, so it is safe to run on a copy that already has the edits.
 
 Changes to the page's design or behavior belong in the artifact, not here: the next sync copies the artifact over `public/index.html`.
 
@@ -56,7 +64,8 @@ Changes to the page's design or behavior belong in the artifact, not here: the n
 
 - `public/index.html` is under 100 KB (a sign of a truncated write),
 - the inline `<script>` does not parse (`node --check`), or
-- the hosting edits above are missing.
+- the hosting edits above are missing or out of date, or
+- an icon, the link-preview image or the manifest is missing.
 
 `scripts/publish.sh` runs the same checks before it deploys, so a page that fails them never goes live. The GitHub check is a second record of that.
 
@@ -66,12 +75,16 @@ Edit the artifact on claude.ai, not `public/index.html`: the next sync copies th
 
 To preview locally, run `python3 -m http.server -d public 8000` and open http://localhost:8000/#today.
 
+The PNG icons and `og.png` are built from `public/favicon.svg` and a card template by `scripts/make-assets.mjs`. Run it only after changing the icon or the card; it needs Playwright with Chromium. The PNGs are committed, so deploys don't need it.
+
 ## Files
 
 - `public/index.html`: the whole app
 - `scripts/hosting-edits.mjs`: applies or checks the off-Claude hosting edits
 - `scripts/extract-script.mjs`: prints the inline script, for `node --check`
-- `src/worker.js`: the Worker, which serves the page
+- `public/favicon.svg`, `public/*.png`, `public/manifest.webmanifest`: icon, home-screen icons, link-preview image and web manifest
+- `scripts/make-assets.mjs`: rebuilds the PNGs
+- `src/worker.js`: the Worker, which serves the page and those files
 - `wrangler.jsonc`: the Worker's Cloudflare settings
 - `scripts/publish.sh`: checks, commits and deploys a saved copy of the artifact
 - `.github/workflows/check.yml`: the push check

@@ -29,5 +29,12 @@ jobs:
           node scripts/extract-script.mjs public/index.html > "$RUNNER_TEMP/page.js"
           node --check "$RUNNER_TEMP/page.js"
 
-      - name: Hosting edits are present (PAGE_URL, AI footer line)
+      - name: Hosting edits are present (PAGE_URL, AI footer line, link-preview tags)
         run: node scripts/hosting-edits.mjs --check public/index.html
+
+      - name: Icons, link-preview image and manifest are present
+        run: |
+          for f in public/favicon.svg public/manifest.webmanifest public/apple-touch-icon.png public/icon-192.png public/icon-512.png public/og.png; do
+            if [ ! -s "$f" ]; then echo "::error file=$f::Missing or empty. The Worker bundles it."; exit 1; fi
+          done
+          node -e 'JSON.parse(require("fs").readFileSync("public/manifest.webmanifest", "utf8"))'

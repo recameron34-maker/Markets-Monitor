@@ -6,8 +6,8 @@
 //   node scripts/hosting-edits.mjs <in.html> [out.html]   apply the edits (out defaults to in)
 //   node scripts/hosting-edits.mjs --check <file.html>     exit 1 if any edit is missing
 //
-// The scheduled brief runs this on its edited copy of the page before
-// committing it to public/index.html, so the edits survive every update.
+// scripts/publish.sh runs this on each new copy of the page before committing
+// it to public/index.html, so the edits survive every update.
 import { readFileSync, writeFileSync } from "node:fs";
 
 export const PAGE_URL = "https://markets-monitor.recameron34.workers.dev";
@@ -16,6 +16,65 @@ const AI_LINE =
 // The page is public off claude.ai, so the "sign in to Claude" sentence goes.
 const OLD_SIGNIN = " You need to be signed in to Claude in that browser.";
 const NEW_SIGNIN = "";
+// The site is republished by the "Markets Monitor site sync" task at 7:52 and
+// 1:52 CT, so a new brief shows up here around 8 am and 2 pm, not 7 am and 1 pm.
+const SITE_SLOTS = 'const BRIEF_SLOTS=[[8,"8 am"],[14,"2 pm"]];';
+
+// Link previews, icons and manifest. Rebuilt on every publish from the brief's
+// own date and headline, so a shared link shows the current brief.
+const HEAD_START = "<!--hosting-head-->";
+const HEAD_END = "<!--/hosting-head-->";
+const HEAD_RE = /<!--hosting-head-->[\s\S]*?<!--\/hosting-head-->/g;
+const DEK = "A twice-daily read on private markets, data centers, AI, oil and public markets.";
+
+function jsString(html, key) {
+  const start = html.indexOf("const TODAY={");
+  if (start < 0) return "";
+  const m = new RegExp(`\\b${key}:"((?:[^"\\\\]|\\\\.)*)"`).exec(html.slice(start, start + 4000));
+  if (!m) return "";
+  try {
+    return JSON.parse(`"${m[1]}"`);
+  } catch {
+    return m[1];
+  }
+}
+
+function attr(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function headBlock(html) {
+  const date = jsString(html, "date");
+  const head = jsString(html, "head");
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(date)
+    ? new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+    : "";
+  const title = day ? `Markets Monitor · ${day}` : "Markets Monitor";
+  const desc = head ? `${head.replace(/[.\s]+$/, "")}. ${DEK}` : DEK;
+  const img = `${PAGE_URL}/og.png`;
+  return [
+    HEAD_START,
+    `<meta name="description" content="${attr(desc)}">`,
+    `<meta name="theme-color" content="#25282a">`,
+    `<link rel="icon" href="/favicon.svg" type="image/svg+xml">`,
+    `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
+    `<link rel="manifest" href="/manifest.webmanifest">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Markets Monitor">`,
+    `<meta property="og:title" content="${attr(title)}">`,
+    `<meta property="og:description" content="${attr(desc)}">`,
+    `<meta property="og:url" content="${PAGE_URL}/">`,
+    `<meta property="og:image" content="${img}">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="Markets Monitor: a twice-daily markets brief">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${attr(title)}">`,
+    `<meta name="twitter:description" content="${attr(desc)}">`,
+    `<meta name="twitter:image" content="${img}">`,
+    HEAD_END,
+  ].join("\n");
+}
 
 const EDITS = [
   {
@@ -32,6 +91,20 @@ const EDITS = [
     name: "home-screen note no longer says to sign in to Claude",
     done: (h) => !h.includes(OLD_SIGNIN),
     apply: (h) => replaceOnce(h, new RegExp(escapeRe(OLD_SIGNIN), "g"), NEW_SIGNIN),
+  },
+  {
+    name: "next-brief times match the site sync (8 am and 2 pm CT)",
+    done: (h) => !h.includes("const BRIEF_SLOTS=") || h.includes(SITE_SLOTS),
+    apply: (h) => replaceOnce(h, /const BRIEF_SLOTS=\[[^;]*\];/g, SITE_SLOTS),
+  },
+  {
+    name: "link-preview tags, icons and manifest in <head>, current to the brief",
+    done: (h) => (h.match(HEAD_RE) || []).length === 1 && h.includes(headBlock(h)),
+    apply: (h) => {
+      const block = headBlock(h);
+      if ((h.match(HEAD_RE) || []).length) return h.replace(HEAD_RE, () => block);
+      return replaceOnce(h, /<\/title>/g, `</title>\n${block}`);
+    },
   },
 ];
 

@@ -1,5 +1,25 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Markets Monitor</title>
+<!--hosting-head-->
+<meta name="description" content="The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta name="theme-color" content="#25282a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markets Monitor">
+<meta property="og:title" content="Markets Monitor · Dec 9">
+<meta property="og:description" content="The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta property="og:url" content="https://markets-monitor.recameron34.workers.dev/">
+<meta property="og:image" content="https://markets-monitor.recameron34.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Markets Monitor: a twice-daily markets brief">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markets Monitor · Dec 9">
+<meta name="twitter:description" content="The 401(k) rule is final as markets wait on a Fed hike and Nvidia's filing. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta name="twitter:image" content="https://markets-monitor.recameron34.workers.dev/og.png">
+<!--/hosting-head-->
 <meta name="claude:search" content="Markets Monitor is a twice-daily market brief that tracks private markets (private equity and private credit), the data-center build-out, AI, oil and the Iran war, and public markets read for their impact on private markets. Readers switch between an overview and one tab per driver, each with a short summary, key figures, ranked stories or charts, collapsible detail sections and sources. Clean, sentence-case newspaper-style layout with a dated price ticker and light and dark themes.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -740,6 +760,32 @@ a{color:var(--link)}
 .oa-pic{height:72px}
 .ov-art{margin-bottom:6px}
 .dr-b .pill{align-self:flex-start}
+/* UI polish: labels at least 12px */
+.pill,.cal .m,.flow .fl span,.fscale,.gmeta,.sends,.db-v,.db-axis,.drf dd small,.smark .o{font-size:12px}
+/* Freshness line */
+#m-age.stale{color:var(--rise);font-weight:600}
+/* New since the last brief */
+.newb{display:inline-flex;align-items:center;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--cool);color:var(--paper)}
+.dr-new{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink)}
+.dr-new i{width:7px;height:7px;border-radius:50%;background:var(--cool);flex:none}
+/* Ticker sparklines */
+.tk-i .tsp{width:40px;height:12px;align-self:center;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;opacity:.75}
+.tk-i .tsp polyline{vector-effect:non-scaling-stroke}
+/* Touch: controls at least 44px tall */
+@media (pointer:coarse){
+.strip .tabs a,.strip .sn,.act,.play,.dh-meta .arch button,.toggles button,.filters button{min-height:44px}
+.more>summary,details.srcs summary{padding-block:12px}
+.smark::after{content:"";position:absolute;inset:-6px}
+}
+/* Print: the whole brief on paper, no controls */
+@media print{
+@page{margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#fff}
+.tape,.acts,.strip,.story,.toast,.homewrap,.copywrap,.xbar,.sx .tg,.dr-go,.tip{display:none!important}
+.rank li,.tile,.stat,.card,.chart,.drow,.crow,.ov-art a,.sect,.ptile{break-inside:avoid}
+a{color:inherit}
+}
 </style>
 <div class="tape" id="tape" aria-label="Key figures"></div>
 <header class="mast wrap">
@@ -2561,7 +2607,8 @@ let rz;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame
 /* ================= Panels ================= */
 const PANELS={
  pub(b){
-  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m"><span class="chip c-data">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} importance</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>Why it matters for private markets:</b> ${esc(x.why)}</p>${x.sec&&x.sec.length?`<div class="secs"><span>PE sectors:</span>${x.sec.map(z=>`<span class="sc">${esc(z)}</span>`).join("")}</div>`:""}<span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
+  const N=newSet(DRIVERS.find(d=>d.key==="pub"),b);
+  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip c-data">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} importance</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>Why it matters for private markets:</b> ${esc(x.why)}</p>${x.sec&&x.sec.length?`<div class="secs"><span>PE sectors:</span>${x.sec.map(z=>`<span class="sc">${esc(z)}</span>`).join("")}</div>`:""}<span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
   const sig={Pressure:"var(--rise)",Mixed:"var(--steady)",Support:"var(--ease)"};
   const sects=`<div class="sects">${b.sectors.items.map(x=>`<div class="sect" style="--s:${sig[x.sig]||"var(--muted)"}"><div class="st-h"><b>${esc(x.s)}</b><span class="sig"><i></i>${esc(x.sig)}</span></div><p>${esc(x.t)}</p><p class="why"><b>PE read:</b> ${esc(x.why)}</p><span class="src">${x.src.map(a).join(", ")}</span></div>`).join("")}</div>`;
   return sec("pub-top","Top stories","Public markets","Ranked by importance to private markets",b.top.take,rows(b.top.items),b.top.src)+
@@ -2570,7 +2617,8 @@ const PANELS={
   sec("pub-watch","Watch list","Watch list","Coming up",b.watch.take,watchHTML(b.watch.items));
  },
  pm(b){
-  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m"><span class="chip ${x.cat==="Private credit"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>Our read:</b> ${esc(x.why)}</p><span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
+  const N=newSet(DRIVERS.find(d=>d.key==="pm"),b);
+  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip ${x.cat==="Private credit"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>Our read:</b> ${esc(x.why)}</p><span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
   return sec("pm-top","Top stories","Private equity","The stories that matter most",b.top.take,rows(b.top.items),b.top.src)+
   sec("pm-credit","Private credit","Private credit","Only what clears the bar",b.credit.take,rows(b.credit.items),b.credit.src)+
   sec("pm-numbers","Numbers","Market numbers","Where the cycle stands",b.nums.take,stats(b.nums.stats),b.nums.src)+
@@ -2624,7 +2672,10 @@ const TAPE=[
  {l:"10-yr Treasury",v:"4.97%",c:"8:50 am ET Dec 9",d:"down"},{l:"Fed hike odds",v:"≈95%",c:"CME FedWatch, Dec 9"},{l:"Nvidia Q3 revenue",v:"$115.8B",c:"+103% y/y",d:"up"},{l:"ANT record high",v:"≈$122",c:"Dec 3 · ≈+47% vs IPO",d:"up"},
  {l:"US DC starts, Jan–Oct",v:"33.6 GW",c:"1.7× 2025",d:"up"},{l:"Big-four 2026 capex",v:"$720–740B"},{l:"IEA DC investment by 2030",v:"$4T"}];
 const ARW={up:'<svg viewBox="0 0 8 7" aria-hidden="true"><path d="M4 0L8 7H0Z"/></svg>',down:'<svg viewBox="0 0 8 7" aria-hidden="true"><path d="M0 0H8L4 7Z"/></svg>'};
-function tapeHTML(){const g=h=>`<span class="tape-grp"${h?' aria-hidden="true"':""}>${TAPE.map(t=>`<span class="tk-i"><b>${esc(t.l)}</b><span class="v">${esc(t.v)}</span>${t.c?`<span class="c ${t.d||""}">${t.d?ARW[t.d]:""}${esc(t.c)}</span>`:""}</span>`).join("")}</span>`;return `<div class="tape-in">${g(0)}${g(1)}</div>`}
+/* Ticker sparklines: the last 30 readings of the matching series */
+const TSER=[[/^brent/i,"brent"],[/^wti/i,"wti"],[/^spr\b/i,"spr"]];
+function tsp(l){const m=TSER.find(x=>x[0].test(l)),p=m&&SERIES[m[1]];if(!p||p.length<3)return "";const q=[...p].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0).slice(-30),vs=q.map(x=>+x.v),lo=Math.min(...vs),r=(Math.max(...vs)-lo)||1,x0=T(q[0].d),xr=(T(q[q.length-1].d)-x0)||1;return `<svg class="tsp" viewBox="0 0 40 12" preserveAspectRatio="none" aria-hidden="true"><polyline points="${q.map(x=>`${((T(x.d)-x0)/xr*40).toFixed(1)},${(11-(x.v-lo)/r*10).toFixed(1)}`).join(" ")}"/></svg>`}
+function tapeHTML(){const g=h=>`<span class="tape-grp"${h?' aria-hidden="true"':""}>${TAPE.map(t=>`<span class="tk-i"><b>${esc(t.l)}</b><span class="v">${esc(t.v)}</span>${tsp(t.l)}${t.c?`<span class="c ${t.d||""}">${t.d?ARW[t.d]:""}${esc(t.c)}</span>`:""}</span>`).join("")}</span>`;return `<div class="tape-in">${g(0)}${g(1)}</div>`}
 function spark(key){
  const W=100,H=34,o=`class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"`;
  if(key==="oil"){const p=SERIES.brent,x0=T(p[0].d),x1=T(p[p.length-1].d),vs=p.map(q=>q.v),lo=Math.min(...vs)-1,hi=Math.max(...vs)+1;
@@ -2675,25 +2726,51 @@ function headHTML(D,b){
 }
 function todayHTML(){
  const {dated,open}=calData();
- const rows=DRIVERS.map(d=>{const b=d.briefs[0];return `<a class="drow" href="#${d.hash}"><div class="dr-b" style="--b:${COL[d.key]}"><span class="dr-art" aria-hidden="true">${ART[d.key]||""}</span><span class="bk-n">${esc(d.name)}</span><span class="pill" style="--s:${d.cols[b.state]}">${d.states[b.state]}</span></div><div class="dr-m"><h3>${esc(b.head)}</h3><p>${esc(first(b.lede))}</p><span class="dr-go">Open the ${esc(d.name)} brief →</span></div><dl class="drf">${b.tiles.slice(0,3).map(t=>`<div><dt>${esc(t.k)}</dt><dd>${esc(t.big)}${t.unit?` <small>${esc(t.unit)}</small>`:""}</dd></div>`).join("")}</dl></a>`}).join("");
+ const rows=DRIVERS.map(d=>{const b=d.briefs[0],N=newSet(d,b),nn=N.s.size?`<span class="dr-new"><i></i>${N.s.size} new ${N.s.size===1?"story":"stories"} ${sinceTxt(b,N.pv)}</span>`:"";return `<a class="drow" href="#${d.hash}"><div class="dr-b" style="--b:${COL[d.key]}"><span class="dr-art" aria-hidden="true">${ART[d.key]||""}</span><span class="bk-n">${esc(d.name)}</span><span class="pill" style="--s:${d.cols[b.state]}">${d.states[b.state]}</span></div><div class="dr-m"><h3>${esc(b.head)}</h3><p>${esc(standalone(b.lede))}</p>${nn}<span class="dr-go">Open the ${esc(d.name)} brief →</span></div><dl class="drf">${b.tiles.slice(0,3).map(t=>`<div><dt>${esc(t.k)}</dt><dd>${esc(t.big)}${t.unit?` <small>${esc(t.unit)}</small>`:""}</dd></div>`).join("")}</dl></a>`}).join("");
  const crow=x=>{const r=x.d?relDay(x.d):null;return `<div class="crow">${x.d?`<div class="cal"><span class="m">${fd(x.d,{month:"short"})}</span><span class="n">${fd(x.d,{day:"numeric"})}</span></div>`:`<div class="cal"><span class="m">Open</span><span class="n">…</span></div>`}<div>${tagsOf(x)}<div class="h">${esc(x.h)}</div><p>${esc(x.t)}</p></div>${r?`<span class="cd ${r[1]}">${r[0]}</span>`:"<span></span>"}</div>`};
- return `<nav class="ov-art" aria-label="Drivers">${DRIVERS.map(d=>`<a href="#${d.hash}" style="--b:${COL[d.key]}"><span class="oa-pic" aria-hidden="true">${ART[d.key]||""}</span><span class="oa-n">${esc(d.name)}</span><span class="oa-big">${esc(d.briefs[0].tiles[0].big)}</span><span class="oa-k">${esc(d.briefs[0].tiles[0].k)}</span><span class="oa-s"><i style="background:${d.cols[d.briefs[0].state]}"></i>${esc(d.states[d.briefs[0].state])}</span></a>`).join("")}</nav><div class="ohead"><span class="k">Overview · ${fd(TODAY.date,{weekday:"long",month:"long",day:"numeric"})}</span><h2>${esc(TODAY.head)}</h2>${ledeHTML(TODAY.lede).replace(/class="lede"/g,"")}</div>`+
+ return `<nav class="ov-art" aria-label="Drivers">${DRIVERS.map(d=>`<a href="#${d.hash}" style="--b:${COL[d.key]}"><span class="oa-pic" aria-hidden="true">${ART[d.key]||""}</span><span class="oa-n">${esc(d.name)}</span><span class="oa-k">${esc(d.briefs[0].tiles[0].k)}</span><span class="oa-big">${esc(d.briefs[0].tiles[0].big)}</span><span class="oa-s"><i style="background:${d.cols[d.briefs[0].state]}"></i>${esc(d.states[d.briefs[0].state])}</span></a>`).join("")}</nav><div class="ohead"><span class="k">Overview · ${fd(TODAY.date,{weekday:"long",month:"long",day:"numeric"})}</span><h2>${esc(TODAY.head)}</h2>${ledeHTML(TODAY.lede).replace(/class="lede"/g,"")}</div>`+
   `<section class="sec" id="t-drivers" data-nav="Drivers"><div class="drows">${rows}</div></section>`+
   sec("t-cal","Calendar","Calendar","Dated catalysts","Upcoming scheduled events across all five tabs, soonest first.",`<div class="calrows">${dated.filter(x=>relDay(x.d)[1]!=="past").map(crow).join("")}</div>`)+
   sec("t-open","Open items","Open items","Unresolved questions","Undated items that could move any of the five.",`<div class="calrows">${open.map(crow).join("")}</div>`);
 }
+/* Freshness: how old this brief is, and when the next one is due (Chicago time) */
+const BRIEF_SLOTS=[[8,"8 am"],[14,"2 pm"]];
+const ctWall=t=>{const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(t).forEach(x=>{p[x.type]=x.value});return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)};
+function ageLine(){
+ const ag=$("#m-age"),nx=$("#m-next");if(!ag||!nx)return;
+ const now=Date.now(),w=new Date(ctWall(now)),h=w.getUTCHours()+w.getUTCMinutes()/60,nxt=BRIEF_SLOTS.find(s=>h<s[0]);
+ nx.textContent=`Next brief around ${nxt?nxt[1]+" CT":BRIEF_SLOTS[0][1]+" CT tomorrow"}`;
+ const m=/(\d{1,2}):(\d{2})\s*([ap])\.?\s*m/i.exec(TODAY.asOf||""),[y,mo,d]=String(TODAY.date).split("-").map(Number);
+ ag.textContent="";ag.className="";ag.removeAttribute("title");if(!m||!d)return;
+ const W=Date.UTC(y,mo-1,d,(+m[1]%12)+(/p/i.test(m[3])?12:0),+m[2]),t0=W+216e5,mins=Math.round((now-(W-(ctWall(t0)-t0)))/6e4);
+ if(mins<0)return;
+ ag.textContent=" · "+(mins<2?"just now":mins<60?`${mins} min ago`:mins<2880?`${Math.round(mins/60)} h ago`:`${Math.round(mins/1440)} days ago`);
+ if(mins>26*60){ag.className="stale";ag.title="Later than usual: a new brief normally lands twice a day"}
+}
+setInterval(ageLine,6e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)ageLine()});
+/* "New" markers: stories that were not in the previous brief (no shared source and mostly different headline words) */
+const CWS=s=>new Set((String(s).toLowerCase().match(/[a-z0-9$€£%]+/g)||[]).filter(w=>w.length>2&&!/^(the|and|for|with|from|into|its|are|was|has|have|that|this|after|over|than|but|not|new|says|said)$/.test(w)));
+const sameItem=(x,y)=>(x.s||[]).some(k=>(y.s||[]).includes(k))||(()=>{const A=CWS(x.h),B=CWS(y.h);let n=0;A.forEach(w=>{if(B.has(w))n++});return n/((A.size+B.size-n)||1)>=.5})();
+function newSet(D,b){const s=new Set(),pv=D&&D.briefs[D.briefs.indexOf(b)+1],L=x=>["top","credit"].flatMap(k=>x&&x[k]&&x[k].items||[]),pool=L(pv);if(pool.length)L(b).forEach(x=>{if(!pool.some(y=>sameItem(x,y)))s.add(x)});return {s,pv}}
+const pvName=(b,pv)=>pv.date===b.date?String(pv.asOf||"").replace(/\s*CT$/i,""):fd(pv.date);
+const sinceTxt=(b,pv)=>`since the ${esc(pvName(b,pv))} brief`;
+const newBadge=(N,x,b)=>N.s.has(x)?`<span class="newb" title="Not in the ${esc(pvName(b,N.pv))} brief">New</span>`:"";
+/* Print: light colours and every section open; restored afterwards */
+addEventListener("beforeprint",()=>{const r=document.documentElement;r.dataset.pt=r.dataset.theme||"";r.dataset.theme="light";document.querySelectorAll("details:not([open])").forEach(d=>{d.dataset.pc="1";d.open=true});charts.forEach(c=>c.draw())});
+addEventListener("afterprint",()=>{const r=document.documentElement;if(r.dataset.pt)r.dataset.theme=r.dataset.pt;else delete r.dataset.theme;delete r.dataset.pt;document.querySelectorAll("details[data-pc]").forEach(d=>{d.open=false;delete d.dataset.pc});charts.forEach(c=>c.draw())});
 let io;
 function render(){
  const D=DRIVERS.find(d=>"#"+d.hash===location.hash)||null,cur=D?D.hash:"today";
  document.body.dataset.drv=D?D.key:"today";
  $("#m-date").textContent=fd(TODAY.date,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
  $("#m-dek").textContent="A twice-daily read on what is moving markets: private markets, the data-center build-out, AI, oil, and public markets.";
- $("#m-upd").innerHTML=`Updated ${fd(TODAY.date,{month:"short",day:"numeric"})} · ${esc(TODAY.asOf)}<br>Private markets · Data centers · AI · Oil · Public markets`;
+ $("#m-upd").innerHTML=`Updated ${fd(TODAY.date,{month:"short",day:"numeric"})} · ${esc(TODAY.asOf)}<span id="m-age"></span><br><span id="m-next"></span>`;ageLine();
  $("#blocks").innerHTML=blocksHTML(cur);
  if(firstRender){$("#tape").innerHTML=`<span class="tape-tag">${fd(TODAY.date)} · ${esc(TODAY.asOf)}</span><div class="tape-vp">${tapeHTML()}</div>`;playEl($("#blocks"));firstRender=false}
  mounts=[];charts=[];
  const b=D?D.briefs[sel[D.key]]:null;
  $("#panel").innerHTML=(D?headHTML(D,b)+PANELS[D.key](b):todayHTML())+`<footer><span>Informational only, not investment advice. Figures come from press reports, company filings and official data as of the dates shown. Official claims are labeled as claims, and status readings are our judgment.</span><span>Keyboard: 1–6 switch views; in story mode, arrows move and space pauses.</span><span>Compiled with AI assistance (Claude) from cited public sources. Informational only, not investment advice.</span></footer>`;
+ {const f=$("#panel details.sx");if(f)f.open=true}
  mounts.forEach(f=>f());
  if(D)$("#panel").querySelectorAll(".arch button").forEach(btn=>btn.onclick=()=>{sel[D.key]=+btn.dataset.i;render()});
  $("#panel").querySelectorAll(".tile").forEach(t=>t.onclick=()=>openTo(t.dataset.to));

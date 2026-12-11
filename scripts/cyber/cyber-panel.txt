@@ -1,7 +1,35 @@
 cyber(b){
   const N=newSet(DRIVERS.find(d=>d.key==="cyber"),b);
-  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip ${x.cat==="Policy"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>Our read:</b> ${esc(x.why)}</p><span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
-  return sec("cyber-top","Top incidents","Cyber attacks","The incidents that matter most",b.top.take,rows(b.top.items),b.top.src)+
+  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip ${x.cat==="Policy"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>AI read:</b> ${esc(x.why)}</p>${x.sx?`<p class="why"><b>Sector / portfolio impact:</b> ${esc(x.sx)}</p>`:""}<span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
+  const M=b.map;
+  let mapSec="";
+  if(M){
+    const RM=reduceM();
+    const LANDROWS=["0:144","0:144","0:144","0:36.9.2.20.77","0:27.1.2.2.2.8.2.20.13.3.32.2.30","0:23.1.2.1.1.1.2.2.2.1.8.20.32.3.12.6.27","0:22.4.8.2.1.1.12.14.29.2.10.12.11.1.15","1:1.8.1.13.1.1.5.3.2.1.7.8.12.30.2.4.3.1.21.1.8.11","0:5.21.1.1.1.1.4.3.1.2.2.3.6.10.18.8.6.1.1.4.1.1.1.42","1:4.2.32.4.5.4.7.7.1.11.9.1.1.2.54","0:8.28.1.1.1.1.3.3.5.5.8.1.11.4.1.62.1","0:6.28.7.2.9.3.19.5.2.54.1.5.3","0:7.4.6.18.6.4.1.1.27.5.2.48.7.1.7","0:8.1.10.18.4.6.23.1.4.1.1.1.2.47.7.3.7","0:20.19.1.9.19.2.1.1.3.53.6.2.8","0:21.29.20.58.16","0:22.22.1.1.2.3.19.58.16","0:22.24.25.13.1.1.1.5.1.34.17","0:22.22.27.4.1.1.1.5.5.3.1.34.3.1.14","0:22.21.25.5.4.2.1.4.1.2.1.4.2.30.4.1.15","0:23.19.26.4.6.1.1.1.2.9.2.25.3.1.5.1.15","0:23.19.30.4.9.35.3.1.2.2.16","0:25.16.28.7.10.34.5.1.18","0:25.1.1.12.29.11.1.3.1.1.1.35.23","0:26.8.5.1.28.23.1.29.23","0:28.5.6.1.26.20.1.5.2.26.24","0:29.4.33.20.1.8.4.20.1.1.23","0:30.3.3.1.28.22.1.8.4.7.2.6.29","0:30.4.1.2.6.2.21.21.1.7.6.5.4.4.1.1.28","0:33.4.28.23.1.4.8.4.6.4.5.1.23","0:36.3.26.26.11.2.7.5.4.2.22","0:42.1.1.1.21.23.2.1.10.2.7.1.1.2.29","0:39.1.1.7.19.25.19.1.10.1.21","0:41.8.19.5.1.18.12.1.7.1.31","0:41.11.24.15.20.2.4.2.25","0:40.12.24.14.22.2.2.3.25","0:40.14.22.13.23.2.2.3.1.1.3.2.18","0:40.17.19.12.25.1.6.1.5.4.14","0:40.18.19.11.26.1.12.4.13","0:40.18.19.11.31.2.1.1.5.1.15","0:41.16.20.11.56","0:41.15.21.11.3.1.32.2.18","0:43.13.21.11.2.2.29.6.2.1.14","0:44.12.21.9.4.2.29.10.13","0:44.12.21.9.3.2.27.14.12","0:44.10.24.8.3.2.26.15.12","0:44.9.25.7.32.16.11","0:43.9.27.6.33.15.11","0:43.9.27.5.34.15.11","0:43.8.28.3.36.4.4.7.11","0:43.6.79.4.12","0:43.5.82.1.11.1.1","0:42.4.84.1.10.1.2","0:43.3.94.1.3","0:42.3.94.1.4","0:42.3.99","0:42.2.4.1.95","0:43.2.99","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144","0:144"];
+    const px=lon=>(lon+180)*4, py=lat=>(90-lat)*4;
+    let land="";
+    LANDROWS.forEach((row,r)=>{
+      const runs=row.slice(2).split(".").map(Number);
+      let c=0, val=row[0]==="1"?1:0;
+      for(const n of runs){ if(val) for(let k=0;k<n;k++){ land+="M"+((c+k)*10+1.5)+" "+(r*10+1.5)+"h7v7h-7Z"; } c+=n; val=1-val; }
+    });
+    const pts=M.sightings.map((s,i)=>{
+      const col=s.k==="atk"?"var(--rise)":"var(--steady)";
+      const halo=(!RM&&i%5===0)?`<circle cx="${px(s.o)}" cy="${py(s.a)}" r="5" fill="none" stroke="${col}" stroke-width="1.5"><animate attributeName="r" values="5;17" dur="2.8s" begin="${(i%7)*0.4}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;0" dur="2.8s" begin="${(i%7)*0.4}s" repeatCount="indefinite"/></circle>`:"";
+      return halo+`<circle cx="${px(s.o)}" cy="${py(s.a)}" r="4" fill="${col}" fill-opacity=".85"><title>${esc(s.c)} — ${s.k==="atk"?"attacking server":"compromised host"}</title></circle>`;
+    }).join("");
+    const arcs=M.campaigns.map((c,i)=>{
+      const x1=px(c.f[1]),y1=py(c.f[0]),x2=px(c.t[1]),y2=py(c.t[0]);
+      const mx=(x1+x2)/2, my=Math.min(y1,y2)-Math.max(40,Math.hypot(x2-x1,y2-y1)*0.22);
+      const d=`M${x1.toFixed(0)} ${y1.toFixed(0)} Q${mx.toFixed(0)} ${my.toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}`;
+      const dot=RM?"":`<circle r="4.5" fill="var(--cyber)"><animateMotion dur="${(5+i*1.3).toFixed(1)}s" begin="${(i*1.2).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+      return `<path d="${d}" fill="none" stroke="var(--cyber)" stroke-width="2" stroke-dasharray="5 6" opacity=".55"><title>${esc(c.l)}</title></path>${dot}<circle cx="${x1}" cy="${y1}" r="5.5" fill="var(--cyber)"/><circle cx="${x2}" cy="${y2}" r="5.5" fill="var(--cyber)"/>`;
+    }).join("");
+    const body=`<div class="grid2"><div class="card"><div class="card-top"><h3>Sightings as of ${esc(M.asOf)}</h3></div><svg viewBox="0 0 1440 720" role="img" aria-label="World map of suspected cyber activity" style="width:100%;height:auto;display:block;color:var(--ink)"><path d="${land}" fill="currentColor" fill-opacity=".30"/>${arcs}${pts}</svg><div class="legend"><span><i style="border-color:var(--rise);background:var(--rise)"></i>Attacking server</span><span><i style="border-color:var(--steady);background:var(--steady)"></i>Compromised host</span><span><i style="border-color:var(--cyber);background:var(--cyber)"></i>State campaign (this brief)</span></div><p class="note">${M.plotted} sightings plotted, sampled from ${M.listed.atk.toLocaleString("en-US")} attacking servers and ${M.listed.cmp.toLocaleString("en-US")} compromised hosts currently listed. Geolocation is by IP and approximate — a point locates infrastructure, not necessarily the operator.</p></div><div class="card"><h3>Top sighting origins in this pull</h3>${stats(M.origins.map(o=>({v:String(o[1]),l:o[0],s:"sightings in sample"})))}<h3 style="margin-top:18px">Campaigns on the map</h3>${tlHTML(M.campaigns.map(c=>({d:"Brief",tone:"data",tag:"State",t:c.l,s:[]})))}</div></div>`;
+    mapSec=sec("cyber-map","Activity map","Live OSINT map","Suspected activity across the globe",M.take,body,M.src);
+  }
+  return mapSec+
+  sec("cyber-top","Top incidents","Cyber attacks","The incidents that matter most",b.top.take,rows(b.top.items),b.top.src)+
   sec("cyber-numbers","Numbers","Threat numbers","Where the threat stands",b.nums.take,stats(b.nums.stats),b.nums.src)+
   sec("cyber-impact","Market impact","Market impact","Deals, vendors, insurance and portfolio risk",b.impact.take,rows(b.impact.items),b.impact.src)+
   sec("cyber-watch","Watch list","Watch list","Coming up",b.watch.take,watchHTML(b.watch.items));

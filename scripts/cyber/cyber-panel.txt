@@ -1,0 +1,8 @@
+cyber(b){
+  const N=newSet(DRIVERS.find(d=>d.key==="cyber"),b);
+  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip ${x.cat==="Policy"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>Our read:</b> ${esc(x.why)}</p><span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
+  return sec("cyber-top","Top incidents","Cyber attacks","The incidents that matter most",b.top.take,rows(b.top.items),b.top.src)+
+  sec("cyber-numbers","Numbers","Threat numbers","Where the threat stands",b.nums.take,stats(b.nums.stats),b.nums.src)+
+  sec("cyber-impact","Market impact","Market impact","Deals, vendors, insurance and portfolio risk",b.impact.take,rows(b.impact.items),b.impact.src)+
+  sec("cyber-watch","Watch list","Watch list","Coming up",b.watch.take,watchHTML(b.watch.items));
+ }

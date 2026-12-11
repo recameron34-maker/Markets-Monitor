@@ -19,6 +19,13 @@ restore() { git checkout -q -- public/index.html; echo "Not published: check fai
 trap restore ERR
 
 node scripts/hosting-edits.mjs "$src" public/index.html
+
+# Steve's Cyber attacks section is not in the artifact: re-apply it to the fresh
+# artifact page so syncs carry the section (and deploy it) instead of erasing it.
+# Guarded: a cyber failure must never fail the sync.
+if [ -f scripts/cyber/add-cyber.mjs ]; then
+  node scripts/cyber/add-cyber.mjs public/index.html || echo "cyber section skipped" >&2
+fi
 size=$(stat -c %s public/index.html)
 if [ "$size" -lt 102400 ]; then
   echo "public/index.html is only $size bytes, under 100 KB" >&2

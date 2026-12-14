@@ -2,15 +2,15 @@
  "driver": {
   "briefs": [
    {
-    "asOf": "11:00 am CT",
+    "asOf": "8:00 pm CT",
     "chips": [
-     "SSA suspends state UI connections · Dec 12",
-     "StormBamboo: 200+ entities · Dec 13",
-     "MediaTek Wi-Fi flaw, no patch · Dec 13",
-     "Everest Kenya deadline today"
+     "NemesIIS: 1,600+ servers, 1,200+ customers (Sophos)",
+     "Weaxor + .sorry ransomware via NemesIIS",
+     "Pear claims MDOT 164 TB · unverified",
+     "Alberta deadline passed · status still 'waiting'"
     ],
     "date": "2026-12-13",
-    "head": "SSA cuts state unemployment connections, StormBamboo targets 200+ Tibet-linked entities, and a patchless MediaTek Wi-Fi flaw surfaces",
+    "head": "NemesIIS turns to ransomware on 1,600+ servers, Pear claims 164 TB from Mississippi DOT, and Alberta's deadline passes in silence",
     "impact": {
      "items": [
       {
@@ -97,7 +97,7 @@
      ],
      "take": "What the quarter's attacks did to deals, vendors, insurance and portfolio risk."
     },
-    "lede": "The unemployment-system campaign reached the federal firewall on Saturday: the Social Security Administration said it had temporarily suspended its computer connections to state unemployment insurance programs, a preventative move so a state incident could not penetrate federal systems holding Social Security records, and it is working to restore access for states not hit or confirmed secure (AP via CNN). Maryland's BEACON remains offline with no restoration timeline, and systems in at least Kansas, Maryland, Missouri and Texas were still down Saturday afternoon while New Jersey and Wisconsin had returned (AP via CNN). Sunday's new campaigns: China-linked StormBamboo is phishing more than 200 mostly Tibetan entities with flood lures delivering the Sliver implant via compromised government accounts and websites, and a critical MediaTek mt_wifi driver flaw can let a nearby device join WPA2/WPA3 networks without the password — with public proof-of-concept code and no patch available (Cyware, Dec 13). Everest's Kenya Airways negotiation deadline also lands today, Dec 13; the airline has not confirmed the breach (Cyware; attacker claims).",
+    "lede": "The evening's cyber escalation is a flaw becoming a ransomware pipeline. Sophos says its MDR team investigated NemesIIS exploitation (CVE-2026-142748, unauthenticated RCE in ASP.NET on IIS) on more than 1,600 servers at over 1,200 customers between Dec 8 and Dec 13, and that multiple unrelated ransomware operators — deploying Weaxor and .sorry — are now using it for initial access, moving from exploit to encryption in roughly 22 hours in one case; exploit attempts were still being blocked on 479 devices by early afternoon UTC on Dec 13 (Sophos, via a lower-tier summary). Two government claims followed: Pear listed the Mississippi Department of Transportation claiming 164 TB, with the department probing a possible breach and no public statement yet (tracker reports, unverified), and Azur's 523 GB Alberta claim passed its 16:30 UTC deadline with the listing still marked 'waiting' in an evening tracker update and no provincial statement found — an unverified claim, not a confirmed release. On the state-unemployment front, Texas said Sunday it is extending deadlines for claimants who have had one since Dec 4 (CNN).",
     "nums": {
      "src": [
       "cyber_checkpoint",
@@ -141,9 +141,9 @@
     "state": 1,
     "tiles": [
      {
-      "k": "Entities targeted by StormBamboo (Cyware)",
-      "big": "200+",
-      "sub": "Mostly Tibetan organizations; flood-lure phishing delivers the Sliver implant via compromised government accounts and sites (Cyware, Dec 13).",
+      "k": "Pear claim on Mississippi DOT",
+      "big": "164 TB claimed",
+      "sub": "Pear lists MDOT and three companies; MDOT is probing a possible breach and has made no public statement — tracker claim, unverified (Ransomnews; Rosetta).",
       "to": "cyber-top",
       "tone": "amber"
      },
@@ -162,15 +162,40 @@
       "tone": "amber"
      },
      {
-      "k": "NemesIIS-compromised IIS servers (Huntress)",
-      "big": "3,395",
-      "sub": "Unchanged from Saturday's count; CISA now marks the flaw as known to be used in ransomware campaigns.",
+      "k": "NemesIIS-exploited IIS servers, Dec 8–13 (Sophos)",
+      "big": "1,600+",
+      "sub": "Across 1,200+ customers; Weaxor and .sorry ransomware now deployed through the flaw, one case encrypting ~22 hours after access (Sophos via a lower-tier summary). Supersedes the 3,395 Huntress count.",
       "to": "cyber-top",
-      "tone": "data"
+      "tone": "amber"
      }
     ],
     "top": {
      "items": [
+      {
+       "cat": "Exploited flaws",
+       "imp": "High",
+       "d": "Dec 13",
+       "h": "Sophos: NemesIIS exploitation passes 1,600 servers and escalates to multiple ransomware strains",
+       "t": "Sophos MDR investigated NemesIIS (CVE-2026-142748) activity on more than 1,600 IIS servers across more than 1,200 customers from Dec 8 to Dec 13, with daily case volume peaking above 600 customers on Dec 10. Most activity stopped at reconnaissance, cryptomining or theft of ASP.NET machine keys, but multiple unrelated ransomware operations — Weaxor (a Mallox variant) and .sorry — are confirmed using the flaw, one moving from exploit to encryption in about 22 hours. Sophos blocked attempts on 479 devices by early afternoon UTC Dec 13 and warns stolen machine keys and backdoors can re-open patched servers (Sophos, via a lower-tier summary).",
+       "s": [
+        "gap13_2000_sophos"
+       ],
+       "why": "This is now a portfolio-wide patch-and-rotate-keys exercise, not a single CVE: any company running internet-facing IIS needs the patch plus machine-key rotation, because patching alone may not close the door.",
+       "sx": "Portfolio companies on IIS/ASP.NET: patch, rotate ASP.NET machine keys, and hunt for planted backdoors — post-patch persistence is the stated risk."
+      },
+      {
+       "cat": "Extortion claims",
+       "imp": "Med",
+       "d": "Dec 13",
+       "h": "Pear claims 164 TB from Mississippi DOT; Alberta's Azur deadline passes with the listing still 'waiting'",
+       "t": "Pear listed the Mississippi Department of Transportation on Dec 13 claiming 164 TB; MDOT is probing a possible data breach and has made no public statement (tracker reports). Separately, Azur's Government of Alberta listing (523 GB claimed) passed its Dec 13 16:30 UTC deadline with status still 'waiting' in an evening tracker update and no Alberta statement found — neither claim is verified, and no release was confirmed in the reporting read.",
+       "s": [
+        "gap13_2000_ransomnews",
+        "gap13_2000_rosetta"
+       ],
+       "why": "Two more state-government names in a week when state systems are already under a separate attack wave and SSA has cut its connections — public-sector cyber exposure is compounding, and vendor diligence for state contracts should assume it.",
+       "sx": "Public-sector and govtech exposure: state clients are being hit and listed simultaneously; incident-notification and data-segregation clauses are the diligence items."
+      },
       {
        "cat": "State campaigns",
        "imp": "High",
@@ -645,8 +670,20 @@
      "take": "Ranked by consequence for portfolios and markets. Attacker figures are claims unless a victim or investigator has confirmed them."
     },
     "watch": {
-     "take": "Czechia's Monday office test and Maryland's still-dark BEACON lead; add SSA's restoration criteria for state connections, Everest's deadline outcome today, and any MediaTek vendor firmware response.",
+     "take": "NemesIIS patching plus machine-key rotation across portfolios leads; then Alberta's release check (listing still 'waiting'), any MDOT statement, SSA's restoration criteria for state connections, Texas's extended claimant deadlines, Czechia's Monday office test, and any MediaTek vendor firmware response.",
      "items": [
+      {
+       "h": "NemesIIS: patch + rotate machine keys",
+       "t": "Sophos warns stolen ASP.NET machine keys and backdoors can persist after patching; 479 devices still seeing attempts early Dec 13 (Sophos via a lower-tier summary)."
+      },
+      {
+       "h": "Azur/Alberta release check",
+       "t": "Deadline 16:30 UTC Dec 13 passed; listing still 'waiting' in an evening update, no Alberta statement found (trackers). Publication or silence is the next fact."
+      },
+      {
+       "h": "Mississippi DOT statement",
+       "t": "Pear claims 164 TB (unverified); MDOT probing a possible breach, no statement yet (trackers)."
+      },
       {
        "h": "Everest Kenya Airways deadline, today Dec 13",
        "t": "Publication, extension or silence decides the claim; Kenya Airways has not confirmed a breach (Cyware)."
@@ -674,40 +711,40 @@
      ]
     },
     "map": {
-     "asOf": "Dec 13, 11:02 am CT",
+     "asOf": "Dec 13, 8:01 pm CT",
      "take": "Each point is a server currently reported for attacking others, or a known compromised host — open-source sightings, geolocated by IP. Arcs are the state campaigns tracked in this brief. Suspected activity, not confirmed attacks; points refresh with every update.",
      "src": [
       "cyber_blocklist",
       "cyber_et"
      ],
      "listed": {
-      "atk": 24019,
-      "cmp": 783
+      "atk": 25168,
+      "cmp": 787
      },
      "plotted": 220,
      "origins": [
       [
        "United States",
-       49
+       48
       ],
       [
        "Russia",
-       19
-      ],
-      [
-       "China",
-       12
-      ],
-      [
-       "Germany",
-       12
-      ],
-      [
-       "Belgium",
-       11
+       16
       ],
       [
        "Vietnam",
+       13
+      ],
+      [
+       "China",
+       10
+      ],
+      [
+       "Belgium",
+       10
+      ],
+      [
+       "Germany",
        9
       ]
      ],
@@ -771,22 +808,28 @@
        "c": "ZA"
       },
       {
-       "a": 26.9,
-       "o": 75.8,
+       "a": 23.8,
+       "o": 90.4,
+       "k": "atk",
+       "c": "BD"
+      },
+      {
+       "a": 19.2,
+       "o": 73,
        "k": "atk",
        "c": "IN"
       },
       {
-       "a": -6.4,
-       "o": 107.8,
+       "a": 10.8,
+       "o": 106.7,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
        "k": "atk",
        "c": "ID"
-      },
-      {
-       "a": 28.7,
-       "o": 77.4,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 41.8,
@@ -795,56 +838,50 @@
        "c": "US"
       },
       {
-       "a": -26.2,
-       "o": 28,
-       "k": "atk",
-       "c": "ZA"
-      },
-      {
-       "a": 40.6,
-       "o": -74,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 35.8,
-       "o": 139.6,
+       "a": 25.1,
+       "o": 121.8,
        "k": "atk",
-       "c": "JP"
+       "c": "TW"
       },
       {
-       "a": 37.2,
-       "o": 126.8,
+       "a": 24.2,
+       "o": 120.7,
+       "k": "atk",
+       "c": "TW"
+      },
+      {
+       "a": 37.8,
+       "o": 112.6,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 22.3,
+       "o": 114.2,
+       "k": "atk",
+       "c": "HK"
+      },
+      {
+       "a": 40,
+       "o": 116.4,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 36.4,
+       "o": 127.4,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 30.7,
-       "o": 104.1,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": -36.9,
-       "o": 174.8,
-       "k": "atk",
-       "c": "NZ"
-      },
-      {
-       "a": 37.8,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.5,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
@@ -855,10 +892,10 @@
        "c": "IN"
       },
       {
-       "a": 31.2,
-       "o": 121.5,
+       "a": -31.9,
+       "o": 115.8,
        "k": "atk",
-       "c": "CN"
+       "c": "AU"
       },
       {
        "a": 1.3,
@@ -867,22 +904,22 @@
        "c": "SG"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "US"
+       "c": "DE"
       },
       {
-       "a": -6.2,
-       "o": 106.8,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "ID"
+       "c": "DE"
       },
       {
-       "a": 37.3,
-       "o": 127.2,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "KR"
+       "c": "CN"
       },
       {
        "a": 45.3,
@@ -891,40 +928,46 @@
        "c": "CA"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 44.4,
+       "o": 26.1,
        "k": "atk",
-       "c": "FR"
+       "c": "RO"
       },
       {
-       "a": 14.2,
-       "o": 121.2,
+       "a": 55.7,
+       "o": 12.6,
        "k": "atk",
-       "c": "PH"
+       "c": "DK"
       },
       {
-       "a": 38.7,
-       "o": -78.2,
+       "a": 33.6,
+       "o": 69.2,
+       "k": "atk",
+       "c": "AF"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 33.6,
+       "o": -7.6,
+       "k": "atk",
+       "c": "MA"
+      },
+      {
+       "a": 41.9,
+       "o": 12.5,
+       "k": "atk",
+       "c": "IT"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 36.8,
-       "o": 10.2,
-       "k": "atk",
-       "c": "TN"
-      },
-      {
-       "a": -12,
-       "o": -77,
-       "k": "atk",
-       "c": "PE"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 40.8,
@@ -939,28 +982,34 @@
        "c": "CA"
       },
       {
-       "a": 1.3,
-       "o": 103.9,
+       "a": 40.8,
+       "o": -74,
        "k": "atk",
-       "c": "SG"
+       "c": "US"
       },
       {
-       "a": 21,
-       "o": 105.8,
+       "a": -22.6,
+       "o": -50.4,
        "k": "atk",
-       "c": "VN"
+       "c": "BR"
       },
       {
-       "a": 42.5,
-       "o": 1.5,
-       "k": "atk",
-       "c": "AD"
-      },
-      {
-       "a": 49.5,
-       "o": 36.9,
+       "a": 50.5,
+       "o": 30.5,
        "k": "atk",
        "c": "UA"
+      },
+      {
+       "a": 43.7,
+       "o": -79.6,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": -23.6,
@@ -969,46 +1018,46 @@
        "c": "BR"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
-       "k": "atk",
-       "c": "RU"
-      },
-      {
        "a": 51.5,
-       "o": -0.1,
+       "o": -0.6,
        "k": "atk",
        "c": "GB"
       },
       {
-       "a": -0.9,
-       "o": -78.6,
+       "a": 7.8,
+       "o": 125,
        "k": "atk",
-       "c": "EC"
+       "c": "PH"
       },
       {
-       "a": 28.6,
-       "o": 77.2,
+       "a": -27.4,
+       "o": -65.6,
        "k": "atk",
-       "c": "IN"
+       "c": "AR"
       },
       {
-       "a": 40.7,
-       "o": 15.6,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "IT"
+       "c": "CN"
       },
       {
-       "a": 40.7,
-       "o": 15.7,
+       "a": 50.3,
+       "o": 24.6,
        "k": "atk",
-       "c": "IT"
+       "c": "UA"
       },
       {
-       "a": 41.8,
-       "o": 12.8,
+       "a": 49.5,
+       "o": 11.1,
        "k": "atk",
-       "c": "IT"
+       "c": "DE"
+      },
+      {
+       "a": 52,
+       "o": 4.2,
+       "k": "atk",
+       "c": "NL"
       },
       {
        "a": -32.9,
@@ -1017,22 +1066,22 @@
        "c": "AR"
       },
       {
-       "a": -23.6,
-       "o": -46.6,
+       "a": -22.9,
+       "o": -47,
        "k": "atk",
        "c": "BR"
       },
       {
-       "a": 10.2,
-       "o": -67.5,
+       "a": 10.4,
+       "o": -67,
        "k": "atk",
        "c": "VE"
       },
       {
-       "a": 37.7,
-       "o": -122.4,
+       "a": 18,
+       "o": -76.8,
        "k": "atk",
-       "c": "US"
+       "c": "JM"
       },
       {
        "a": 49.8,
@@ -1041,16 +1090,16 @@
        "c": "UA"
       },
       {
-       "a": 46.2,
-       "o": 14.6,
+       "a": 0.3,
+       "o": 32.6,
        "k": "atk",
-       "c": "SI"
+       "c": "UG"
       },
       {
-       "a": 2,
-       "o": 45.3,
+       "a": 31.3,
+       "o": 32.3,
        "k": "atk",
-       "c": "SO"
+       "c": "EG"
       },
       {
        "a": 51.5,
@@ -1059,10 +1108,10 @@
        "c": "GB"
       },
       {
-       "a": 31.8,
-       "o": 54.3,
+       "a": 25.1,
+       "o": 55.3,
        "k": "atk",
-       "c": "IR"
+       "c": "AE"
       },
       {
        "a": 34.7,
@@ -1071,16 +1120,16 @@
        "c": "JP"
       },
       {
-       "a": 10.1,
-       "o": -69.4,
+       "a": -45.6,
+       "o": -67.8,
        "k": "atk",
-       "c": "VE"
+       "c": "AR"
       },
       {
-       "a": 3.1,
-       "o": 101.6,
+       "a": 26.9,
+       "o": 75.9,
        "k": "atk",
-       "c": "MY"
+       "c": "IN"
       },
       {
        "a": 23.7,
@@ -1089,22 +1138,22 @@
        "c": "BD"
       },
       {
-       "a": 37.1,
-       "o": 40.7,
+       "a": 19.4,
+       "o": -97.9,
        "k": "atk",
-       "c": "SY"
+       "c": "MX"
       },
       {
-       "a": 35.8,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 50.8,
+       "a": 50.9,
        "o": 6.1,
        "k": "atk",
-       "c": "DE"
+       "c": "NL"
       },
       {
        "a": -43.4,
@@ -1113,32 +1162,38 @@
        "c": "AR"
       },
       {
-       "a": 35.9,
-       "o": 128.6,
+       "a": 39.9,
+       "o": 8.9,
        "k": "atk",
-       "c": "KR"
+       "c": "IT"
       },
       {
-       "a": 35.2,
-       "o": 126.9,
-       "k": "atk",
-       "c": "KR"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 39.9,
+       "o": 116.4,
        "k": "atk",
        "c": "CN"
       },
       {
-       "a": 36.1,
-       "o": -115.2,
+       "a": 37.2,
+       "o": 126.8,
+       "k": "atk",
+       "c": "KR"
+      },
+      {
+       "a": 35.7,
+       "o": -84.1,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 40,
+       "o": -83,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 45.6,
+       "o": -121.2,
        "k": "atk",
        "c": "US"
       },
@@ -1149,16 +1204,10 @@
        "c": "BE"
       },
       {
-       "a": 51.5,
-       "o": -0.1,
+       "a": 32.9,
+       "o": -80,
        "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 39.9,
-       "o": 116.4,
-       "k": "atk",
-       "c": "CN"
+       "c": "US"
       },
       {
        "a": 49.8,
@@ -1167,10 +1216,58 @@
        "c": "UA"
       },
       {
-       "a": 29.4,
-       "o": -98.5,
+       "a": 43.7,
+       "o": -79.4,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 21,
+       "o": 105.8,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "atk",
+       "c": "SG"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": -38.5,
+       "o": -61.9,
+       "k": "atk",
+       "c": "AR"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
+      },
+      {
+       "a": 48.6,
+       "o": 7.8,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": 3.1,
@@ -1179,70 +1276,10 @@
        "c": "MY"
       },
       {
-       "a": 50.1,
-       "o": 8.7,
+       "a": 38.3,
+       "o": -2.9,
        "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": -36.9,
-       "o": -57.9,
-       "k": "atk",
-       "c": "AR"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 36.1,
-       "o": 120.4,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 39,
-       "o": -77.5,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "atk",
-       "c": "FR"
+       "c": "ES"
       },
       {
        "a": 51.5,
@@ -1257,46 +1294,16 @@
        "c": "CA"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 51.5,
+       "o": -0.1,
        "k": "atk",
-       "c": "CN"
+       "c": "GB"
       },
       {
-       "a": 30.3,
-       "o": 120.2,
+       "a": 45.3,
+       "o": -73.9,
        "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 35.7,
-       "o": 51.4,
-       "k": "atk",
-       "c": "IR"
-      },
-      {
-       "a": 33.3,
-       "o": 44.4,
-       "k": "atk",
-       "c": "IQ"
-      },
-      {
-       "a": 26.8,
-       "o": -80.1,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.1,
-       "o": -94.2,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 30.4,
-       "o": -91.2,
-       "k": "atk",
-       "c": "US"
+       "c": "CA"
       },
       {
        "a": 33.4,
@@ -1305,70 +1312,118 @@
        "c": "US"
       },
       {
-       "a": 25.3,
-       "o": 55.3,
+       "a": 37.7,
+       "o": 126.5,
        "k": "atk",
-       "c": "AE"
+       "c": "KR"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 11,
+       "o": 79.4,
        "k": "atk",
-       "c": "FR"
+       "c": "IN"
       },
       {
-       "a": 51.3,
-       "o": 11.2,
+       "a": 37.4,
+       "o": -122,
        "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
-       "a": 38,
-       "o": 34.8,
+       "a": 42.3,
+       "o": -83.7,
        "k": "atk",
-       "c": "TR"
+       "c": "US"
       },
       {
-       "a": 41.4,
-       "o": 2.2,
+       "a": 33.3,
+       "o": -111.9,
        "k": "atk",
-       "c": "ES"
+       "c": "US"
       },
       {
-       "a": 1.3,
+       "a": 36.3,
+       "o": -94.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 33.5,
+       "o": -112,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 29.2,
+       "o": -82.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 24.7,
+       "o": 46.7,
+       "k": "atk",
+       "c": "SA"
+      },
+      {
+       "a": 42.7,
+       "o": 24.8,
+       "k": "atk",
+       "c": "BG"
+      },
+      {
+       "a": 55.7,
+       "o": 84.4,
+       "k": "atk",
+       "c": "RU"
+      },
+      {
+       "a": 54.7,
+       "o": 25.3,
+       "k": "atk",
+       "c": "LT"
+      },
+      {
+       "a": 1.4,
        "o": 103.8,
        "k": "atk",
        "c": "SG"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
+       "a": 45.3,
+       "o": -73.9,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.5,
+       "o": 12.4,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 48.8,
+       "o": 24.4,
+       "k": "atk",
+       "c": "UA"
+      },
+      {
+       "a": 55,
+       "o": 73.4,
        "k": "atk",
        "c": "RU"
       },
       {
        "a": 50.1,
-       "o": 8.5,
+       "o": 8.7,
        "k": "atk",
        "c": "DE"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 30.5,
+       "o": -87.2,
        "k": "atk",
-       "c": "NL"
-      },
-      {
-       "a": 40.5,
-       "o": 17.2,
-       "k": "atk",
-       "c": "IT"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
        "a": 51.9,
@@ -1407,18 +1462,6 @@
        "c": "UA"
       },
       {
-       "a": 49.8,
-       "o": 24,
-       "k": "atk",
-       "c": "UA"
-      },
-      {
-       "a": 47.6,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
        "a": 47.6,
        "o": -122.3,
        "k": "atk",
@@ -1515,10 +1558,10 @@
        "c": "US"
       },
       {
-       "a": -6.2,
-       "o": 106.7,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
-       "c": "ID"
+       "c": "US"
       },
       {
        "a": -6.2,
@@ -1563,8 +1606,8 @@
        "c": "US"
       },
       {
-       "a": 32.7,
-       "o": -114.6,
+       "a": 32.5,
+       "o": -114.8,
        "k": "atk",
        "c": "US"
       },
@@ -1585,12 +1628,6 @@
        "o": -122,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 56.1,
-       "o": 47.3,
-       "k": "atk",
-       "c": "RU"
       },
       {
        "a": 56.1,
@@ -1671,34 +1708,34 @@
        "c": "SI"
       },
       {
-       "a": -7.4,
-       "o": 109.2,
+       "a": -7.5,
+       "o": 108.9,
        "k": "cmp",
        "c": "ID"
       },
       {
-       "a": 22.7,
-       "o": 75.8,
+       "a": 21,
+       "o": 105.8,
        "k": "cmp",
-       "c": "IN"
+       "c": "VN"
       },
       {
-       "a": 23.1,
-       "o": 113.3,
+       "a": 28.7,
+       "o": 115.9,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 49,
+       "o": 8.2,
        "k": "cmp",
-       "c": "NL"
+       "c": "FR"
       },
       {
-       "a": 24.8,
-       "o": 121,
+       "a": 39.9,
+       "o": 116.4,
        "k": "cmp",
-       "c": "TW"
+       "c": "CN"
       },
       {
        "a": 21,
@@ -1719,8 +1756,104 @@
        "c": "VN"
       },
       {
+       "a": 13.8,
+       "o": 100.5,
+       "k": "cmp",
+       "c": "TH"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
        "a": 21,
        "o": 105.8,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 31.2,
+       "o": 121.5,
+       "k": "cmp",
+       "c": "CN"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "cmp",
+       "c": "DE"
+      },
+      {
+       "a": 37.3,
+       "o": -121.9,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 13,
+       "o": 77.6,
+       "k": "cmp",
+       "c": "IN"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 14.7,
+       "o": -17.4,
+       "k": "cmp",
+       "c": "SN"
+      },
+      {
+       "a": 35,
+       "o": 135.8,
+       "k": "cmp",
+       "c": "JP"
+      },
+      {
+       "a": 1.3,
+       "o": 103.7,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 33.5,
+       "o": -112.1,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 51.5,
+       "o": -0.6,
+       "k": "cmp",
+       "c": "GB"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
        "c": "VN"
       },
@@ -1731,46 +1864,16 @@
        "c": "KR"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -27.6,
+       "o": -48.5,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 10.8,
+       "o": 106.7,
        "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 35.8,
-       "o": 140.2,
-       "k": "cmp",
-       "c": "JP"
-      },
-      {
-       "a": 37.3,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 28.5,
-       "o": 77,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 34,
-       "o": -118.3,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "cmp",
-       "c": "FR"
+       "c": "VN"
       },
       {
        "a": 49,
@@ -1779,82 +1882,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": -0.2,
+       "o": -78.5,
        "k": "cmp",
-       "c": "NL"
+       "c": "EC"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 19.2,
+       "o": -99.6,
        "k": "cmp",
-       "c": "US"
+       "c": "MX"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -20,
+       "o": -43.8,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 49.4,
-       "o": 11.2,
+       "a": 42.5,
+       "o": 1.5,
        "k": "cmp",
-       "c": "DE"
+       "c": "AD"
       },
       {
-       "a": 49,
-       "o": 8.2,
+       "a": 7.4,
+       "o": -65.2,
        "k": "cmp",
-       "c": "FR"
+       "c": "VE"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": -6.2,
+       "o": 106.8,
        "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 16.1,
-       "o": 108.2,
-       "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 25.3,
-       "o": 51.5,
-       "k": "cmp",
-       "c": "QA"
-      },
-      {
-       "a": 59.9,
-       "o": 30.3,
-       "k": "cmp",
-       "c": "RU"
-      },
-      {
-       "a": 35.1,
-       "o": 129,
-       "k": "cmp",
-       "c": "KR"
-      },
-      {
-       "a": 46.9,
-       "o": 7.4,
-       "k": "cmp",
-       "c": "CH"
-      },
-      {
-       "a": 56.9,
-       "o": 24.1,
-       "k": "cmp",
-       "c": "LV"
-      },
-      {
-       "a": 9,
-       "o": -79.5,
-       "k": "cmp",
-       "c": "PA"
+       "c": "ID"
       },
       {
        "a": 32.8,
@@ -1863,40 +1924,16 @@
        "c": "US"
       },
       {
-       "a": 40.7,
-       "o": -74.2,
+       "a": 37.6,
+       "o": 126.9,
        "k": "cmp",
-       "c": "US"
+       "c": "KR"
       },
       {
-       "a": 19.4,
-       "o": -99.2,
+       "a": 42,
+       "o": 21.4,
        "k": "cmp",
-       "c": "MX"
-      },
-      {
-       "a": 27.7,
-       "o": 85.3,
-       "k": "cmp",
-       "c": "NP"
-      },
-      {
-       "a": 49.4,
-       "o": 11.1,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.2,
-       "o": 16.4,
-       "k": "cmp",
-       "c": "AT"
-      },
-      {
-       "a": 28.7,
-       "o": 115.9,
-       "k": "cmp",
-       "c": "CN"
+       "c": "MK"
       },
       {
        "a": 52.4,
@@ -1905,8 +1942,8 @@
        "c": "NL"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": 10.8,
+       "o": 106.6,
        "k": "cmp",
        "c": "VN"
       },
@@ -1917,16 +1954,16 @@
        "c": "VN"
       },
       {
-       "a": 60.2,
-       "o": 24.9,
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
-       "c": "FI"
+       "c": "VN"
       },
       {
-       "a": 50.9,
-       "o": 4.5,
+       "a": 53.3,
+       "o": -6.2,
        "k": "cmp",
-       "c": "BE"
+       "c": "IE"
       },
       {
        "a": 50.9,
@@ -1989,46 +2026,34 @@
        "c": "NL"
       },
       {
-       "a": 35.8,
-       "o": 51.4,
-       "k": "cmp",
-       "c": "IR"
-      },
-      {
-       "a": 30.1,
-       "o": 31.2,
-       "k": "cmp",
-       "c": "EG"
-      },
-      {
-       "a": -6.8,
-       "o": 39.3,
-       "k": "cmp",
-       "c": "TZ"
-      },
-      {
-       "a": 37.4,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 22.5,
-       "o": 113.9,
+       "a": 23.1,
+       "o": 113.3,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": -1.8,
-       "o": -44.7,
+       "a": 3.1,
+       "o": 101.7,
        "k": "cmp",
-       "c": "BR"
+       "c": "MY"
       },
       {
-       "a": 37.4,
-       "o": -122,
+       "a": 14.7,
+       "o": -17.4,
        "k": "cmp",
-       "c": "US"
+       "c": "SN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 35.7,
+       "o": 139.7,
+       "k": "cmp",
+       "c": "JP"
       },
       {
        "a": 52.4,
@@ -2037,34 +2062,16 @@
        "c": "NL"
       },
       {
-       "a": 37.3,
-       "o": -121.9,
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
        "k": "cmp",
        "c": "US"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 50.1,
-       "o": 8.7,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.8,
-       "o": 9.2,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 55.8,
-       "o": 37.6,
-       "k": "cmp",
-       "c": "RU"
       },
       {
        "a": 49,
@@ -2073,10 +2080,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 32.1,
+       "o": 118.8,
        "k": "cmp",
-       "c": "NL"
+       "c": "CN"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": -7.9,
+       "o": 110.4,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
+       "a": 38.2,
+       "o": 28,
+       "k": "cmp",
+       "c": "TR"
+      },
+      {
+       "a": 25.1,
+       "o": 56.3,
+       "k": "cmp",
+       "c": "AE"
+      },
+      {
+       "a": 35.7,
+       "o": 51.4,
+       "k": "cmp",
+       "c": "IR"
       }
      ]
     }
@@ -2755,40 +2792,40 @@
      "take": "Czechia is restoring on its Monday target; Maryland has no date. NemesIIS's ransomware turn and the Dec 13-14 federal patch deadlines are the weekend's hard clocks, ahead of Nestlé's Dec 26 deadline."
     },
     "map": {
-     "asOf": "Dec 13, 11:02 am CT",
+     "asOf": "Dec 13, 8:01 pm CT",
      "take": "Each point is a server currently reported for attacking others, or a known compromised host — open-source sightings, geolocated by IP. Arcs are the state campaigns tracked in this brief. Suspected activity, not confirmed attacks; points refresh with every update.",
      "src": [
       "cyber_blocklist",
       "cyber_et"
      ],
      "listed": {
-      "atk": 24019,
-      "cmp": 783
+      "atk": 25168,
+      "cmp": 787
      },
      "plotted": 220,
      "origins": [
       [
        "United States",
-       49
+       48
       ],
       [
        "Russia",
-       19
-      ],
-      [
-       "China",
-       12
-      ],
-      [
-       "Germany",
-       12
-      ],
-      [
-       "Belgium",
-       11
+       16
       ],
       [
        "Vietnam",
+       13
+      ],
+      [
+       "China",
+       10
+      ],
+      [
+       "Belgium",
+       10
+      ],
+      [
+       "Germany",
        9
       ]
      ],
@@ -2852,22 +2889,28 @@
        "c": "ZA"
       },
       {
-       "a": 26.9,
-       "o": 75.8,
+       "a": 23.8,
+       "o": 90.4,
+       "k": "atk",
+       "c": "BD"
+      },
+      {
+       "a": 19.2,
+       "o": 73,
        "k": "atk",
        "c": "IN"
       },
       {
-       "a": -6.4,
-       "o": 107.8,
+       "a": 10.8,
+       "o": 106.7,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
        "k": "atk",
        "c": "ID"
-      },
-      {
-       "a": 28.7,
-       "o": 77.4,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 41.8,
@@ -2876,56 +2919,50 @@
        "c": "US"
       },
       {
-       "a": -26.2,
-       "o": 28,
-       "k": "atk",
-       "c": "ZA"
-      },
-      {
-       "a": 40.6,
-       "o": -74,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 35.8,
-       "o": 139.6,
+       "a": 25.1,
+       "o": 121.8,
        "k": "atk",
-       "c": "JP"
+       "c": "TW"
       },
       {
-       "a": 37.2,
-       "o": 126.8,
+       "a": 24.2,
+       "o": 120.7,
+       "k": "atk",
+       "c": "TW"
+      },
+      {
+       "a": 37.8,
+       "o": 112.6,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 22.3,
+       "o": 114.2,
+       "k": "atk",
+       "c": "HK"
+      },
+      {
+       "a": 40,
+       "o": 116.4,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 36.4,
+       "o": 127.4,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 30.7,
-       "o": 104.1,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": -36.9,
-       "o": 174.8,
-       "k": "atk",
-       "c": "NZ"
-      },
-      {
-       "a": 37.8,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.5,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
@@ -2936,10 +2973,10 @@
        "c": "IN"
       },
       {
-       "a": 31.2,
-       "o": 121.5,
+       "a": -31.9,
+       "o": 115.8,
        "k": "atk",
-       "c": "CN"
+       "c": "AU"
       },
       {
        "a": 1.3,
@@ -2948,22 +2985,22 @@
        "c": "SG"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "US"
+       "c": "DE"
       },
       {
-       "a": -6.2,
-       "o": 106.8,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "ID"
+       "c": "DE"
       },
       {
-       "a": 37.3,
-       "o": 127.2,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "KR"
+       "c": "CN"
       },
       {
        "a": 45.3,
@@ -2972,40 +3009,46 @@
        "c": "CA"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 44.4,
+       "o": 26.1,
        "k": "atk",
-       "c": "FR"
+       "c": "RO"
       },
       {
-       "a": 14.2,
-       "o": 121.2,
+       "a": 55.7,
+       "o": 12.6,
        "k": "atk",
-       "c": "PH"
+       "c": "DK"
       },
       {
-       "a": 38.7,
-       "o": -78.2,
+       "a": 33.6,
+       "o": 69.2,
+       "k": "atk",
+       "c": "AF"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 33.6,
+       "o": -7.6,
+       "k": "atk",
+       "c": "MA"
+      },
+      {
+       "a": 41.9,
+       "o": 12.5,
+       "k": "atk",
+       "c": "IT"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 36.8,
-       "o": 10.2,
-       "k": "atk",
-       "c": "TN"
-      },
-      {
-       "a": -12,
-       "o": -77,
-       "k": "atk",
-       "c": "PE"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 40.8,
@@ -3020,28 +3063,34 @@
        "c": "CA"
       },
       {
-       "a": 1.3,
-       "o": 103.9,
+       "a": 40.8,
+       "o": -74,
        "k": "atk",
-       "c": "SG"
+       "c": "US"
       },
       {
-       "a": 21,
-       "o": 105.8,
+       "a": -22.6,
+       "o": -50.4,
        "k": "atk",
-       "c": "VN"
+       "c": "BR"
       },
       {
-       "a": 42.5,
-       "o": 1.5,
-       "k": "atk",
-       "c": "AD"
-      },
-      {
-       "a": 49.5,
-       "o": 36.9,
+       "a": 50.5,
+       "o": 30.5,
        "k": "atk",
        "c": "UA"
+      },
+      {
+       "a": 43.7,
+       "o": -79.6,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": -23.6,
@@ -3050,46 +3099,46 @@
        "c": "BR"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
-       "k": "atk",
-       "c": "RU"
-      },
-      {
        "a": 51.5,
-       "o": -0.1,
+       "o": -0.6,
        "k": "atk",
        "c": "GB"
       },
       {
-       "a": -0.9,
-       "o": -78.6,
+       "a": 7.8,
+       "o": 125,
        "k": "atk",
-       "c": "EC"
+       "c": "PH"
       },
       {
-       "a": 28.6,
-       "o": 77.2,
+       "a": -27.4,
+       "o": -65.6,
        "k": "atk",
-       "c": "IN"
+       "c": "AR"
       },
       {
-       "a": 40.7,
-       "o": 15.6,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "IT"
+       "c": "CN"
       },
       {
-       "a": 40.7,
-       "o": 15.7,
+       "a": 50.3,
+       "o": 24.6,
        "k": "atk",
-       "c": "IT"
+       "c": "UA"
       },
       {
-       "a": 41.8,
-       "o": 12.8,
+       "a": 49.5,
+       "o": 11.1,
        "k": "atk",
-       "c": "IT"
+       "c": "DE"
+      },
+      {
+       "a": 52,
+       "o": 4.2,
+       "k": "atk",
+       "c": "NL"
       },
       {
        "a": -32.9,
@@ -3098,22 +3147,22 @@
        "c": "AR"
       },
       {
-       "a": -23.6,
-       "o": -46.6,
+       "a": -22.9,
+       "o": -47,
        "k": "atk",
        "c": "BR"
       },
       {
-       "a": 10.2,
-       "o": -67.5,
+       "a": 10.4,
+       "o": -67,
        "k": "atk",
        "c": "VE"
       },
       {
-       "a": 37.7,
-       "o": -122.4,
+       "a": 18,
+       "o": -76.8,
        "k": "atk",
-       "c": "US"
+       "c": "JM"
       },
       {
        "a": 49.8,
@@ -3122,16 +3171,16 @@
        "c": "UA"
       },
       {
-       "a": 46.2,
-       "o": 14.6,
+       "a": 0.3,
+       "o": 32.6,
        "k": "atk",
-       "c": "SI"
+       "c": "UG"
       },
       {
-       "a": 2,
-       "o": 45.3,
+       "a": 31.3,
+       "o": 32.3,
        "k": "atk",
-       "c": "SO"
+       "c": "EG"
       },
       {
        "a": 51.5,
@@ -3140,10 +3189,10 @@
        "c": "GB"
       },
       {
-       "a": 31.8,
-       "o": 54.3,
+       "a": 25.1,
+       "o": 55.3,
        "k": "atk",
-       "c": "IR"
+       "c": "AE"
       },
       {
        "a": 34.7,
@@ -3152,16 +3201,16 @@
        "c": "JP"
       },
       {
-       "a": 10.1,
-       "o": -69.4,
+       "a": -45.6,
+       "o": -67.8,
        "k": "atk",
-       "c": "VE"
+       "c": "AR"
       },
       {
-       "a": 3.1,
-       "o": 101.6,
+       "a": 26.9,
+       "o": 75.9,
        "k": "atk",
-       "c": "MY"
+       "c": "IN"
       },
       {
        "a": 23.7,
@@ -3170,22 +3219,22 @@
        "c": "BD"
       },
       {
-       "a": 37.1,
-       "o": 40.7,
+       "a": 19.4,
+       "o": -97.9,
        "k": "atk",
-       "c": "SY"
+       "c": "MX"
       },
       {
-       "a": 35.8,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 50.8,
+       "a": 50.9,
        "o": 6.1,
        "k": "atk",
-       "c": "DE"
+       "c": "NL"
       },
       {
        "a": -43.4,
@@ -3194,32 +3243,38 @@
        "c": "AR"
       },
       {
-       "a": 35.9,
-       "o": 128.6,
+       "a": 39.9,
+       "o": 8.9,
        "k": "atk",
-       "c": "KR"
+       "c": "IT"
       },
       {
-       "a": 35.2,
-       "o": 126.9,
-       "k": "atk",
-       "c": "KR"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 39.9,
+       "o": 116.4,
        "k": "atk",
        "c": "CN"
       },
       {
-       "a": 36.1,
-       "o": -115.2,
+       "a": 37.2,
+       "o": 126.8,
+       "k": "atk",
+       "c": "KR"
+      },
+      {
+       "a": 35.7,
+       "o": -84.1,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 40,
+       "o": -83,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 45.6,
+       "o": -121.2,
        "k": "atk",
        "c": "US"
       },
@@ -3230,16 +3285,10 @@
        "c": "BE"
       },
       {
-       "a": 51.5,
-       "o": -0.1,
+       "a": 32.9,
+       "o": -80,
        "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 39.9,
-       "o": 116.4,
-       "k": "atk",
-       "c": "CN"
+       "c": "US"
       },
       {
        "a": 49.8,
@@ -3248,10 +3297,58 @@
        "c": "UA"
       },
       {
-       "a": 29.4,
-       "o": -98.5,
+       "a": 43.7,
+       "o": -79.4,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 21,
+       "o": 105.8,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "atk",
+       "c": "SG"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": -38.5,
+       "o": -61.9,
+       "k": "atk",
+       "c": "AR"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
+      },
+      {
+       "a": 48.6,
+       "o": 7.8,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": 3.1,
@@ -3260,70 +3357,10 @@
        "c": "MY"
       },
       {
-       "a": 50.1,
-       "o": 8.7,
+       "a": 38.3,
+       "o": -2.9,
        "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": -36.9,
-       "o": -57.9,
-       "k": "atk",
-       "c": "AR"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 36.1,
-       "o": 120.4,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 39,
-       "o": -77.5,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "atk",
-       "c": "FR"
+       "c": "ES"
       },
       {
        "a": 51.5,
@@ -3338,46 +3375,16 @@
        "c": "CA"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 51.5,
+       "o": -0.1,
        "k": "atk",
-       "c": "CN"
+       "c": "GB"
       },
       {
-       "a": 30.3,
-       "o": 120.2,
+       "a": 45.3,
+       "o": -73.9,
        "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 35.7,
-       "o": 51.4,
-       "k": "atk",
-       "c": "IR"
-      },
-      {
-       "a": 33.3,
-       "o": 44.4,
-       "k": "atk",
-       "c": "IQ"
-      },
-      {
-       "a": 26.8,
-       "o": -80.1,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.1,
-       "o": -94.2,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 30.4,
-       "o": -91.2,
-       "k": "atk",
-       "c": "US"
+       "c": "CA"
       },
       {
        "a": 33.4,
@@ -3386,70 +3393,118 @@
        "c": "US"
       },
       {
-       "a": 25.3,
-       "o": 55.3,
+       "a": 37.7,
+       "o": 126.5,
        "k": "atk",
-       "c": "AE"
+       "c": "KR"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 11,
+       "o": 79.4,
        "k": "atk",
-       "c": "FR"
+       "c": "IN"
       },
       {
-       "a": 51.3,
-       "o": 11.2,
+       "a": 37.4,
+       "o": -122,
        "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
-       "a": 38,
-       "o": 34.8,
+       "a": 42.3,
+       "o": -83.7,
        "k": "atk",
-       "c": "TR"
+       "c": "US"
       },
       {
-       "a": 41.4,
-       "o": 2.2,
+       "a": 33.3,
+       "o": -111.9,
        "k": "atk",
-       "c": "ES"
+       "c": "US"
       },
       {
-       "a": 1.3,
+       "a": 36.3,
+       "o": -94.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 33.5,
+       "o": -112,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 29.2,
+       "o": -82.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 24.7,
+       "o": 46.7,
+       "k": "atk",
+       "c": "SA"
+      },
+      {
+       "a": 42.7,
+       "o": 24.8,
+       "k": "atk",
+       "c": "BG"
+      },
+      {
+       "a": 55.7,
+       "o": 84.4,
+       "k": "atk",
+       "c": "RU"
+      },
+      {
+       "a": 54.7,
+       "o": 25.3,
+       "k": "atk",
+       "c": "LT"
+      },
+      {
+       "a": 1.4,
        "o": 103.8,
        "k": "atk",
        "c": "SG"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
+       "a": 45.3,
+       "o": -73.9,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.5,
+       "o": 12.4,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 48.8,
+       "o": 24.4,
+       "k": "atk",
+       "c": "UA"
+      },
+      {
+       "a": 55,
+       "o": 73.4,
        "k": "atk",
        "c": "RU"
       },
       {
        "a": 50.1,
-       "o": 8.5,
+       "o": 8.7,
        "k": "atk",
        "c": "DE"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 30.5,
+       "o": -87.2,
        "k": "atk",
-       "c": "NL"
-      },
-      {
-       "a": 40.5,
-       "o": 17.2,
-       "k": "atk",
-       "c": "IT"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
        "a": 51.9,
@@ -3488,18 +3543,6 @@
        "c": "UA"
       },
       {
-       "a": 49.8,
-       "o": 24,
-       "k": "atk",
-       "c": "UA"
-      },
-      {
-       "a": 47.6,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
        "a": 47.6,
        "o": -122.3,
        "k": "atk",
@@ -3596,10 +3639,10 @@
        "c": "US"
       },
       {
-       "a": -6.2,
-       "o": 106.7,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
-       "c": "ID"
+       "c": "US"
       },
       {
        "a": -6.2,
@@ -3644,8 +3687,8 @@
        "c": "US"
       },
       {
-       "a": 32.7,
-       "o": -114.6,
+       "a": 32.5,
+       "o": -114.8,
        "k": "atk",
        "c": "US"
       },
@@ -3666,12 +3709,6 @@
        "o": -122,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 56.1,
-       "o": 47.3,
-       "k": "atk",
-       "c": "RU"
       },
       {
        "a": 56.1,
@@ -3752,34 +3789,34 @@
        "c": "SI"
       },
       {
-       "a": -7.4,
-       "o": 109.2,
+       "a": -7.5,
+       "o": 108.9,
        "k": "cmp",
        "c": "ID"
       },
       {
-       "a": 22.7,
-       "o": 75.8,
+       "a": 21,
+       "o": 105.8,
        "k": "cmp",
-       "c": "IN"
+       "c": "VN"
       },
       {
-       "a": 23.1,
-       "o": 113.3,
+       "a": 28.7,
+       "o": 115.9,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 49,
+       "o": 8.2,
        "k": "cmp",
-       "c": "NL"
+       "c": "FR"
       },
       {
-       "a": 24.8,
-       "o": 121,
+       "a": 39.9,
+       "o": 116.4,
        "k": "cmp",
-       "c": "TW"
+       "c": "CN"
       },
       {
        "a": 21,
@@ -3800,8 +3837,104 @@
        "c": "VN"
       },
       {
+       "a": 13.8,
+       "o": 100.5,
+       "k": "cmp",
+       "c": "TH"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
        "a": 21,
        "o": 105.8,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 31.2,
+       "o": 121.5,
+       "k": "cmp",
+       "c": "CN"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "cmp",
+       "c": "DE"
+      },
+      {
+       "a": 37.3,
+       "o": -121.9,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 13,
+       "o": 77.6,
+       "k": "cmp",
+       "c": "IN"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 14.7,
+       "o": -17.4,
+       "k": "cmp",
+       "c": "SN"
+      },
+      {
+       "a": 35,
+       "o": 135.8,
+       "k": "cmp",
+       "c": "JP"
+      },
+      {
+       "a": 1.3,
+       "o": 103.7,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 33.5,
+       "o": -112.1,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 51.5,
+       "o": -0.6,
+       "k": "cmp",
+       "c": "GB"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
        "c": "VN"
       },
@@ -3812,46 +3945,16 @@
        "c": "KR"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -27.6,
+       "o": -48.5,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 10.8,
+       "o": 106.7,
        "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 35.8,
-       "o": 140.2,
-       "k": "cmp",
-       "c": "JP"
-      },
-      {
-       "a": 37.3,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 28.5,
-       "o": 77,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 34,
-       "o": -118.3,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "cmp",
-       "c": "FR"
+       "c": "VN"
       },
       {
        "a": 49,
@@ -3860,82 +3963,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": -0.2,
+       "o": -78.5,
        "k": "cmp",
-       "c": "NL"
+       "c": "EC"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 19.2,
+       "o": -99.6,
        "k": "cmp",
-       "c": "US"
+       "c": "MX"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -20,
+       "o": -43.8,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 49.4,
-       "o": 11.2,
+       "a": 42.5,
+       "o": 1.5,
        "k": "cmp",
-       "c": "DE"
+       "c": "AD"
       },
       {
-       "a": 49,
-       "o": 8.2,
+       "a": 7.4,
+       "o": -65.2,
        "k": "cmp",
-       "c": "FR"
+       "c": "VE"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": -6.2,
+       "o": 106.8,
        "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 16.1,
-       "o": 108.2,
-       "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 25.3,
-       "o": 51.5,
-       "k": "cmp",
-       "c": "QA"
-      },
-      {
-       "a": 59.9,
-       "o": 30.3,
-       "k": "cmp",
-       "c": "RU"
-      },
-      {
-       "a": 35.1,
-       "o": 129,
-       "k": "cmp",
-       "c": "KR"
-      },
-      {
-       "a": 46.9,
-       "o": 7.4,
-       "k": "cmp",
-       "c": "CH"
-      },
-      {
-       "a": 56.9,
-       "o": 24.1,
-       "k": "cmp",
-       "c": "LV"
-      },
-      {
-       "a": 9,
-       "o": -79.5,
-       "k": "cmp",
-       "c": "PA"
+       "c": "ID"
       },
       {
        "a": 32.8,
@@ -3944,40 +4005,16 @@
        "c": "US"
       },
       {
-       "a": 40.7,
-       "o": -74.2,
+       "a": 37.6,
+       "o": 126.9,
        "k": "cmp",
-       "c": "US"
+       "c": "KR"
       },
       {
-       "a": 19.4,
-       "o": -99.2,
+       "a": 42,
+       "o": 21.4,
        "k": "cmp",
-       "c": "MX"
-      },
-      {
-       "a": 27.7,
-       "o": 85.3,
-       "k": "cmp",
-       "c": "NP"
-      },
-      {
-       "a": 49.4,
-       "o": 11.1,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.2,
-       "o": 16.4,
-       "k": "cmp",
-       "c": "AT"
-      },
-      {
-       "a": 28.7,
-       "o": 115.9,
-       "k": "cmp",
-       "c": "CN"
+       "c": "MK"
       },
       {
        "a": 52.4,
@@ -3986,8 +4023,8 @@
        "c": "NL"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": 10.8,
+       "o": 106.6,
        "k": "cmp",
        "c": "VN"
       },
@@ -3998,16 +4035,16 @@
        "c": "VN"
       },
       {
-       "a": 60.2,
-       "o": 24.9,
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
-       "c": "FI"
+       "c": "VN"
       },
       {
-       "a": 50.9,
-       "o": 4.5,
+       "a": 53.3,
+       "o": -6.2,
        "k": "cmp",
-       "c": "BE"
+       "c": "IE"
       },
       {
        "a": 50.9,
@@ -4070,46 +4107,34 @@
        "c": "NL"
       },
       {
-       "a": 35.8,
-       "o": 51.4,
-       "k": "cmp",
-       "c": "IR"
-      },
-      {
-       "a": 30.1,
-       "o": 31.2,
-       "k": "cmp",
-       "c": "EG"
-      },
-      {
-       "a": -6.8,
-       "o": 39.3,
-       "k": "cmp",
-       "c": "TZ"
-      },
-      {
-       "a": 37.4,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 22.5,
-       "o": 113.9,
+       "a": 23.1,
+       "o": 113.3,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": -1.8,
-       "o": -44.7,
+       "a": 3.1,
+       "o": 101.7,
        "k": "cmp",
-       "c": "BR"
+       "c": "MY"
       },
       {
-       "a": 37.4,
-       "o": -122,
+       "a": 14.7,
+       "o": -17.4,
        "k": "cmp",
-       "c": "US"
+       "c": "SN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 35.7,
+       "o": 139.7,
+       "k": "cmp",
+       "c": "JP"
       },
       {
        "a": 52.4,
@@ -4118,34 +4143,16 @@
        "c": "NL"
       },
       {
-       "a": 37.3,
-       "o": -121.9,
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
        "k": "cmp",
        "c": "US"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 50.1,
-       "o": 8.7,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.8,
-       "o": 9.2,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 55.8,
-       "o": 37.6,
-       "k": "cmp",
-       "c": "RU"
       },
       {
        "a": 49,
@@ -4154,10 +4161,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 32.1,
+       "o": 118.8,
        "k": "cmp",
-       "c": "NL"
+       "c": "CN"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": -7.9,
+       "o": 110.4,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
+       "a": 38.2,
+       "o": 28,
+       "k": "cmp",
+       "c": "TR"
+      },
+      {
+       "a": 25.1,
+       "o": 56.3,
+       "k": "cmp",
+       "c": "AE"
+      },
+      {
+       "a": 35.7,
+       "o": 51.4,
+       "k": "cmp",
+       "c": "IR"
       }
      ]
     }
@@ -4715,40 +4752,40 @@
      "take": "The weekend is claim volume; the resolutions that matter are still Czechia's Monday restoration target and Nestlé's Dec 26 deadline."
     },
     "map": {
-     "asOf": "Dec 13, 11:02 am CT",
+     "asOf": "Dec 13, 8:01 pm CT",
      "take": "Each point is a server currently reported for attacking others, or a known compromised host — open-source sightings, geolocated by IP. Arcs are the state campaigns tracked in this brief. Suspected activity, not confirmed attacks; points refresh with every update.",
      "src": [
       "cyber_blocklist",
       "cyber_et"
      ],
      "listed": {
-      "atk": 24019,
-      "cmp": 783
+      "atk": 25168,
+      "cmp": 787
      },
      "plotted": 220,
      "origins": [
       [
        "United States",
-       49
+       48
       ],
       [
        "Russia",
-       19
-      ],
-      [
-       "China",
-       12
-      ],
-      [
-       "Germany",
-       12
-      ],
-      [
-       "Belgium",
-       11
+       16
       ],
       [
        "Vietnam",
+       13
+      ],
+      [
+       "China",
+       10
+      ],
+      [
+       "Belgium",
+       10
+      ],
+      [
+       "Germany",
        9
       ]
      ],
@@ -4812,22 +4849,28 @@
        "c": "ZA"
       },
       {
-       "a": 26.9,
-       "o": 75.8,
+       "a": 23.8,
+       "o": 90.4,
+       "k": "atk",
+       "c": "BD"
+      },
+      {
+       "a": 19.2,
+       "o": 73,
        "k": "atk",
        "c": "IN"
       },
       {
-       "a": -6.4,
-       "o": 107.8,
+       "a": 10.8,
+       "o": 106.7,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
        "k": "atk",
        "c": "ID"
-      },
-      {
-       "a": 28.7,
-       "o": 77.4,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 41.8,
@@ -4836,56 +4879,50 @@
        "c": "US"
       },
       {
-       "a": -26.2,
-       "o": 28,
-       "k": "atk",
-       "c": "ZA"
-      },
-      {
-       "a": 40.6,
-       "o": -74,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 35.8,
-       "o": 139.6,
+       "a": 25.1,
+       "o": 121.8,
        "k": "atk",
-       "c": "JP"
+       "c": "TW"
       },
       {
-       "a": 37.2,
-       "o": 126.8,
+       "a": 24.2,
+       "o": 120.7,
+       "k": "atk",
+       "c": "TW"
+      },
+      {
+       "a": 37.8,
+       "o": 112.6,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 22.3,
+       "o": 114.2,
+       "k": "atk",
+       "c": "HK"
+      },
+      {
+       "a": 40,
+       "o": 116.4,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 36.4,
+       "o": 127.4,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 30.7,
-       "o": 104.1,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": -36.9,
-       "o": 174.8,
-       "k": "atk",
-       "c": "NZ"
-      },
-      {
-       "a": 37.8,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.5,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
@@ -4896,10 +4933,10 @@
        "c": "IN"
       },
       {
-       "a": 31.2,
-       "o": 121.5,
+       "a": -31.9,
+       "o": 115.8,
        "k": "atk",
-       "c": "CN"
+       "c": "AU"
       },
       {
        "a": 1.3,
@@ -4908,22 +4945,22 @@
        "c": "SG"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "US"
+       "c": "DE"
       },
       {
-       "a": -6.2,
-       "o": 106.8,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "ID"
+       "c": "DE"
       },
       {
-       "a": 37.3,
-       "o": 127.2,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "KR"
+       "c": "CN"
       },
       {
        "a": 45.3,
@@ -4932,40 +4969,46 @@
        "c": "CA"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 44.4,
+       "o": 26.1,
        "k": "atk",
-       "c": "FR"
+       "c": "RO"
       },
       {
-       "a": 14.2,
-       "o": 121.2,
+       "a": 55.7,
+       "o": 12.6,
        "k": "atk",
-       "c": "PH"
+       "c": "DK"
       },
       {
-       "a": 38.7,
-       "o": -78.2,
+       "a": 33.6,
+       "o": 69.2,
+       "k": "atk",
+       "c": "AF"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 33.6,
+       "o": -7.6,
+       "k": "atk",
+       "c": "MA"
+      },
+      {
+       "a": 41.9,
+       "o": 12.5,
+       "k": "atk",
+       "c": "IT"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 36.8,
-       "o": 10.2,
-       "k": "atk",
-       "c": "TN"
-      },
-      {
-       "a": -12,
-       "o": -77,
-       "k": "atk",
-       "c": "PE"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 40.8,
@@ -4980,28 +5023,34 @@
        "c": "CA"
       },
       {
-       "a": 1.3,
-       "o": 103.9,
+       "a": 40.8,
+       "o": -74,
        "k": "atk",
-       "c": "SG"
+       "c": "US"
       },
       {
-       "a": 21,
-       "o": 105.8,
+       "a": -22.6,
+       "o": -50.4,
        "k": "atk",
-       "c": "VN"
+       "c": "BR"
       },
       {
-       "a": 42.5,
-       "o": 1.5,
-       "k": "atk",
-       "c": "AD"
-      },
-      {
-       "a": 49.5,
-       "o": 36.9,
+       "a": 50.5,
+       "o": 30.5,
        "k": "atk",
        "c": "UA"
+      },
+      {
+       "a": 43.7,
+       "o": -79.6,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": -23.6,
@@ -5010,46 +5059,46 @@
        "c": "BR"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
-       "k": "atk",
-       "c": "RU"
-      },
-      {
        "a": 51.5,
-       "o": -0.1,
+       "o": -0.6,
        "k": "atk",
        "c": "GB"
       },
       {
-       "a": -0.9,
-       "o": -78.6,
+       "a": 7.8,
+       "o": 125,
        "k": "atk",
-       "c": "EC"
+       "c": "PH"
       },
       {
-       "a": 28.6,
-       "o": 77.2,
+       "a": -27.4,
+       "o": -65.6,
        "k": "atk",
-       "c": "IN"
+       "c": "AR"
       },
       {
-       "a": 40.7,
-       "o": 15.6,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "IT"
+       "c": "CN"
       },
       {
-       "a": 40.7,
-       "o": 15.7,
+       "a": 50.3,
+       "o": 24.6,
        "k": "atk",
-       "c": "IT"
+       "c": "UA"
       },
       {
-       "a": 41.8,
-       "o": 12.8,
+       "a": 49.5,
+       "o": 11.1,
        "k": "atk",
-       "c": "IT"
+       "c": "DE"
+      },
+      {
+       "a": 52,
+       "o": 4.2,
+       "k": "atk",
+       "c": "NL"
       },
       {
        "a": -32.9,
@@ -5058,22 +5107,22 @@
        "c": "AR"
       },
       {
-       "a": -23.6,
-       "o": -46.6,
+       "a": -22.9,
+       "o": -47,
        "k": "atk",
        "c": "BR"
       },
       {
-       "a": 10.2,
-       "o": -67.5,
+       "a": 10.4,
+       "o": -67,
        "k": "atk",
        "c": "VE"
       },
       {
-       "a": 37.7,
-       "o": -122.4,
+       "a": 18,
+       "o": -76.8,
        "k": "atk",
-       "c": "US"
+       "c": "JM"
       },
       {
        "a": 49.8,
@@ -5082,16 +5131,16 @@
        "c": "UA"
       },
       {
-       "a": 46.2,
-       "o": 14.6,
+       "a": 0.3,
+       "o": 32.6,
        "k": "atk",
-       "c": "SI"
+       "c": "UG"
       },
       {
-       "a": 2,
-       "o": 45.3,
+       "a": 31.3,
+       "o": 32.3,
        "k": "atk",
-       "c": "SO"
+       "c": "EG"
       },
       {
        "a": 51.5,
@@ -5100,10 +5149,10 @@
        "c": "GB"
       },
       {
-       "a": 31.8,
-       "o": 54.3,
+       "a": 25.1,
+       "o": 55.3,
        "k": "atk",
-       "c": "IR"
+       "c": "AE"
       },
       {
        "a": 34.7,
@@ -5112,16 +5161,16 @@
        "c": "JP"
       },
       {
-       "a": 10.1,
-       "o": -69.4,
+       "a": -45.6,
+       "o": -67.8,
        "k": "atk",
-       "c": "VE"
+       "c": "AR"
       },
       {
-       "a": 3.1,
-       "o": 101.6,
+       "a": 26.9,
+       "o": 75.9,
        "k": "atk",
-       "c": "MY"
+       "c": "IN"
       },
       {
        "a": 23.7,
@@ -5130,22 +5179,22 @@
        "c": "BD"
       },
       {
-       "a": 37.1,
-       "o": 40.7,
+       "a": 19.4,
+       "o": -97.9,
        "k": "atk",
-       "c": "SY"
+       "c": "MX"
       },
       {
-       "a": 35.8,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 50.8,
+       "a": 50.9,
        "o": 6.1,
        "k": "atk",
-       "c": "DE"
+       "c": "NL"
       },
       {
        "a": -43.4,
@@ -5154,32 +5203,38 @@
        "c": "AR"
       },
       {
-       "a": 35.9,
-       "o": 128.6,
+       "a": 39.9,
+       "o": 8.9,
        "k": "atk",
-       "c": "KR"
+       "c": "IT"
       },
       {
-       "a": 35.2,
-       "o": 126.9,
-       "k": "atk",
-       "c": "KR"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 39.9,
+       "o": 116.4,
        "k": "atk",
        "c": "CN"
       },
       {
-       "a": 36.1,
-       "o": -115.2,
+       "a": 37.2,
+       "o": 126.8,
+       "k": "atk",
+       "c": "KR"
+      },
+      {
+       "a": 35.7,
+       "o": -84.1,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 40,
+       "o": -83,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 45.6,
+       "o": -121.2,
        "k": "atk",
        "c": "US"
       },
@@ -5190,16 +5245,10 @@
        "c": "BE"
       },
       {
-       "a": 51.5,
-       "o": -0.1,
+       "a": 32.9,
+       "o": -80,
        "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 39.9,
-       "o": 116.4,
-       "k": "atk",
-       "c": "CN"
+       "c": "US"
       },
       {
        "a": 49.8,
@@ -5208,10 +5257,58 @@
        "c": "UA"
       },
       {
-       "a": 29.4,
-       "o": -98.5,
+       "a": 43.7,
+       "o": -79.4,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 21,
+       "o": 105.8,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "atk",
+       "c": "SG"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": -38.5,
+       "o": -61.9,
+       "k": "atk",
+       "c": "AR"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
+      },
+      {
+       "a": 48.6,
+       "o": 7.8,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": 3.1,
@@ -5220,70 +5317,10 @@
        "c": "MY"
       },
       {
-       "a": 50.1,
-       "o": 8.7,
+       "a": 38.3,
+       "o": -2.9,
        "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": -36.9,
-       "o": -57.9,
-       "k": "atk",
-       "c": "AR"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 36.1,
-       "o": 120.4,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 39,
-       "o": -77.5,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "atk",
-       "c": "FR"
+       "c": "ES"
       },
       {
        "a": 51.5,
@@ -5298,46 +5335,16 @@
        "c": "CA"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 51.5,
+       "o": -0.1,
        "k": "atk",
-       "c": "CN"
+       "c": "GB"
       },
       {
-       "a": 30.3,
-       "o": 120.2,
+       "a": 45.3,
+       "o": -73.9,
        "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 35.7,
-       "o": 51.4,
-       "k": "atk",
-       "c": "IR"
-      },
-      {
-       "a": 33.3,
-       "o": 44.4,
-       "k": "atk",
-       "c": "IQ"
-      },
-      {
-       "a": 26.8,
-       "o": -80.1,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.1,
-       "o": -94.2,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 30.4,
-       "o": -91.2,
-       "k": "atk",
-       "c": "US"
+       "c": "CA"
       },
       {
        "a": 33.4,
@@ -5346,70 +5353,118 @@
        "c": "US"
       },
       {
-       "a": 25.3,
-       "o": 55.3,
+       "a": 37.7,
+       "o": 126.5,
        "k": "atk",
-       "c": "AE"
+       "c": "KR"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 11,
+       "o": 79.4,
        "k": "atk",
-       "c": "FR"
+       "c": "IN"
       },
       {
-       "a": 51.3,
-       "o": 11.2,
+       "a": 37.4,
+       "o": -122,
        "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
-       "a": 38,
-       "o": 34.8,
+       "a": 42.3,
+       "o": -83.7,
        "k": "atk",
-       "c": "TR"
+       "c": "US"
       },
       {
-       "a": 41.4,
-       "o": 2.2,
+       "a": 33.3,
+       "o": -111.9,
        "k": "atk",
-       "c": "ES"
+       "c": "US"
       },
       {
-       "a": 1.3,
+       "a": 36.3,
+       "o": -94.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 33.5,
+       "o": -112,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 29.2,
+       "o": -82.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 24.7,
+       "o": 46.7,
+       "k": "atk",
+       "c": "SA"
+      },
+      {
+       "a": 42.7,
+       "o": 24.8,
+       "k": "atk",
+       "c": "BG"
+      },
+      {
+       "a": 55.7,
+       "o": 84.4,
+       "k": "atk",
+       "c": "RU"
+      },
+      {
+       "a": 54.7,
+       "o": 25.3,
+       "k": "atk",
+       "c": "LT"
+      },
+      {
+       "a": 1.4,
        "o": 103.8,
        "k": "atk",
        "c": "SG"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
+       "a": 45.3,
+       "o": -73.9,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.5,
+       "o": 12.4,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 48.8,
+       "o": 24.4,
+       "k": "atk",
+       "c": "UA"
+      },
+      {
+       "a": 55,
+       "o": 73.4,
        "k": "atk",
        "c": "RU"
       },
       {
        "a": 50.1,
-       "o": 8.5,
+       "o": 8.7,
        "k": "atk",
        "c": "DE"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 30.5,
+       "o": -87.2,
        "k": "atk",
-       "c": "NL"
-      },
-      {
-       "a": 40.5,
-       "o": 17.2,
-       "k": "atk",
-       "c": "IT"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
        "a": 51.9,
@@ -5448,18 +5503,6 @@
        "c": "UA"
       },
       {
-       "a": 49.8,
-       "o": 24,
-       "k": "atk",
-       "c": "UA"
-      },
-      {
-       "a": 47.6,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
        "a": 47.6,
        "o": -122.3,
        "k": "atk",
@@ -5556,10 +5599,10 @@
        "c": "US"
       },
       {
-       "a": -6.2,
-       "o": 106.7,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
-       "c": "ID"
+       "c": "US"
       },
       {
        "a": -6.2,
@@ -5604,8 +5647,8 @@
        "c": "US"
       },
       {
-       "a": 32.7,
-       "o": -114.6,
+       "a": 32.5,
+       "o": -114.8,
        "k": "atk",
        "c": "US"
       },
@@ -5626,12 +5669,6 @@
        "o": -122,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 56.1,
-       "o": 47.3,
-       "k": "atk",
-       "c": "RU"
       },
       {
        "a": 56.1,
@@ -5712,34 +5749,34 @@
        "c": "SI"
       },
       {
-       "a": -7.4,
-       "o": 109.2,
+       "a": -7.5,
+       "o": 108.9,
        "k": "cmp",
        "c": "ID"
       },
       {
-       "a": 22.7,
-       "o": 75.8,
+       "a": 21,
+       "o": 105.8,
        "k": "cmp",
-       "c": "IN"
+       "c": "VN"
       },
       {
-       "a": 23.1,
-       "o": 113.3,
+       "a": 28.7,
+       "o": 115.9,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 49,
+       "o": 8.2,
        "k": "cmp",
-       "c": "NL"
+       "c": "FR"
       },
       {
-       "a": 24.8,
-       "o": 121,
+       "a": 39.9,
+       "o": 116.4,
        "k": "cmp",
-       "c": "TW"
+       "c": "CN"
       },
       {
        "a": 21,
@@ -5760,8 +5797,104 @@
        "c": "VN"
       },
       {
+       "a": 13.8,
+       "o": 100.5,
+       "k": "cmp",
+       "c": "TH"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
        "a": 21,
        "o": 105.8,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 31.2,
+       "o": 121.5,
+       "k": "cmp",
+       "c": "CN"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "cmp",
+       "c": "DE"
+      },
+      {
+       "a": 37.3,
+       "o": -121.9,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 13,
+       "o": 77.6,
+       "k": "cmp",
+       "c": "IN"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 14.7,
+       "o": -17.4,
+       "k": "cmp",
+       "c": "SN"
+      },
+      {
+       "a": 35,
+       "o": 135.8,
+       "k": "cmp",
+       "c": "JP"
+      },
+      {
+       "a": 1.3,
+       "o": 103.7,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 33.5,
+       "o": -112.1,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 51.5,
+       "o": -0.6,
+       "k": "cmp",
+       "c": "GB"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
        "c": "VN"
       },
@@ -5772,46 +5905,16 @@
        "c": "KR"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -27.6,
+       "o": -48.5,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 10.8,
+       "o": 106.7,
        "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 35.8,
-       "o": 140.2,
-       "k": "cmp",
-       "c": "JP"
-      },
-      {
-       "a": 37.3,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 28.5,
-       "o": 77,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 34,
-       "o": -118.3,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "cmp",
-       "c": "FR"
+       "c": "VN"
       },
       {
        "a": 49,
@@ -5820,82 +5923,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": -0.2,
+       "o": -78.5,
        "k": "cmp",
-       "c": "NL"
+       "c": "EC"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 19.2,
+       "o": -99.6,
        "k": "cmp",
-       "c": "US"
+       "c": "MX"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -20,
+       "o": -43.8,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 49.4,
-       "o": 11.2,
+       "a": 42.5,
+       "o": 1.5,
        "k": "cmp",
-       "c": "DE"
+       "c": "AD"
       },
       {
-       "a": 49,
-       "o": 8.2,
+       "a": 7.4,
+       "o": -65.2,
        "k": "cmp",
-       "c": "FR"
+       "c": "VE"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": -6.2,
+       "o": 106.8,
        "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 16.1,
-       "o": 108.2,
-       "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 25.3,
-       "o": 51.5,
-       "k": "cmp",
-       "c": "QA"
-      },
-      {
-       "a": 59.9,
-       "o": 30.3,
-       "k": "cmp",
-       "c": "RU"
-      },
-      {
-       "a": 35.1,
-       "o": 129,
-       "k": "cmp",
-       "c": "KR"
-      },
-      {
-       "a": 46.9,
-       "o": 7.4,
-       "k": "cmp",
-       "c": "CH"
-      },
-      {
-       "a": 56.9,
-       "o": 24.1,
-       "k": "cmp",
-       "c": "LV"
-      },
-      {
-       "a": 9,
-       "o": -79.5,
-       "k": "cmp",
-       "c": "PA"
+       "c": "ID"
       },
       {
        "a": 32.8,
@@ -5904,40 +5965,16 @@
        "c": "US"
       },
       {
-       "a": 40.7,
-       "o": -74.2,
+       "a": 37.6,
+       "o": 126.9,
        "k": "cmp",
-       "c": "US"
+       "c": "KR"
       },
       {
-       "a": 19.4,
-       "o": -99.2,
+       "a": 42,
+       "o": 21.4,
        "k": "cmp",
-       "c": "MX"
-      },
-      {
-       "a": 27.7,
-       "o": 85.3,
-       "k": "cmp",
-       "c": "NP"
-      },
-      {
-       "a": 49.4,
-       "o": 11.1,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.2,
-       "o": 16.4,
-       "k": "cmp",
-       "c": "AT"
-      },
-      {
-       "a": 28.7,
-       "o": 115.9,
-       "k": "cmp",
-       "c": "CN"
+       "c": "MK"
       },
       {
        "a": 52.4,
@@ -5946,8 +5983,8 @@
        "c": "NL"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": 10.8,
+       "o": 106.6,
        "k": "cmp",
        "c": "VN"
       },
@@ -5958,16 +5995,16 @@
        "c": "VN"
       },
       {
-       "a": 60.2,
-       "o": 24.9,
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
-       "c": "FI"
+       "c": "VN"
       },
       {
-       "a": 50.9,
-       "o": 4.5,
+       "a": 53.3,
+       "o": -6.2,
        "k": "cmp",
-       "c": "BE"
+       "c": "IE"
       },
       {
        "a": 50.9,
@@ -6030,46 +6067,34 @@
        "c": "NL"
       },
       {
-       "a": 35.8,
-       "o": 51.4,
-       "k": "cmp",
-       "c": "IR"
-      },
-      {
-       "a": 30.1,
-       "o": 31.2,
-       "k": "cmp",
-       "c": "EG"
-      },
-      {
-       "a": -6.8,
-       "o": 39.3,
-       "k": "cmp",
-       "c": "TZ"
-      },
-      {
-       "a": 37.4,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 22.5,
-       "o": 113.9,
+       "a": 23.1,
+       "o": 113.3,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": -1.8,
-       "o": -44.7,
+       "a": 3.1,
+       "o": 101.7,
        "k": "cmp",
-       "c": "BR"
+       "c": "MY"
       },
       {
-       "a": 37.4,
-       "o": -122,
+       "a": 14.7,
+       "o": -17.4,
        "k": "cmp",
-       "c": "US"
+       "c": "SN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 35.7,
+       "o": 139.7,
+       "k": "cmp",
+       "c": "JP"
       },
       {
        "a": 52.4,
@@ -6078,34 +6103,16 @@
        "c": "NL"
       },
       {
-       "a": 37.3,
-       "o": -121.9,
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
        "k": "cmp",
        "c": "US"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 50.1,
-       "o": 8.7,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.8,
-       "o": 9.2,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 55.8,
-       "o": 37.6,
-       "k": "cmp",
-       "c": "RU"
       },
       {
        "a": 49,
@@ -6114,10 +6121,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 32.1,
+       "o": 118.8,
        "k": "cmp",
-       "c": "NL"
+       "c": "CN"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": -7.9,
+       "o": 110.4,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
+       "a": 38.2,
+       "o": 28,
+       "k": "cmp",
+       "c": "TR"
+      },
+      {
+       "a": 25.1,
+       "o": 56.3,
+       "k": "cmp",
+       "c": "AE"
+      },
+      {
+       "a": 35.7,
+       "o": 51.4,
+       "k": "cmp",
+       "c": "IR"
       }
      ]
     }
@@ -6619,40 +6656,40 @@
      "take": "Dec 11's incidents join the quarter's deadlines: the Nestlé Dec 26 leak date is still the biggest single resolution ahead."
     },
     "map": {
-     "asOf": "Dec 13, 11:02 am CT",
+     "asOf": "Dec 13, 8:01 pm CT",
      "take": "Each point is a server currently reported for attacking others, or a known compromised host — open-source sightings, geolocated by IP. Arcs are the state campaigns tracked in this brief. Suspected activity, not confirmed attacks; points refresh with every update.",
      "src": [
       "cyber_blocklist",
       "cyber_et"
      ],
      "listed": {
-      "atk": 24019,
-      "cmp": 783
+      "atk": 25168,
+      "cmp": 787
      },
      "plotted": 220,
      "origins": [
       [
        "United States",
-       49
+       48
       ],
       [
        "Russia",
-       19
-      ],
-      [
-       "China",
-       12
-      ],
-      [
-       "Germany",
-       12
-      ],
-      [
-       "Belgium",
-       11
+       16
       ],
       [
        "Vietnam",
+       13
+      ],
+      [
+       "China",
+       10
+      ],
+      [
+       "Belgium",
+       10
+      ],
+      [
+       "Germany",
        9
       ]
      ],
@@ -6716,22 +6753,28 @@
        "c": "ZA"
       },
       {
-       "a": 26.9,
-       "o": 75.8,
+       "a": 23.8,
+       "o": 90.4,
+       "k": "atk",
+       "c": "BD"
+      },
+      {
+       "a": 19.2,
+       "o": 73,
        "k": "atk",
        "c": "IN"
       },
       {
-       "a": -6.4,
-       "o": 107.8,
+       "a": 10.8,
+       "o": 106.7,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
        "k": "atk",
        "c": "ID"
-      },
-      {
-       "a": 28.7,
-       "o": 77.4,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 41.8,
@@ -6740,56 +6783,50 @@
        "c": "US"
       },
       {
-       "a": -26.2,
-       "o": 28,
-       "k": "atk",
-       "c": "ZA"
-      },
-      {
-       "a": 40.6,
-       "o": -74,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 35.8,
-       "o": 139.6,
+       "a": 25.1,
+       "o": 121.8,
        "k": "atk",
-       "c": "JP"
+       "c": "TW"
       },
       {
-       "a": 37.2,
-       "o": 126.8,
+       "a": 24.2,
+       "o": 120.7,
+       "k": "atk",
+       "c": "TW"
+      },
+      {
+       "a": 37.8,
+       "o": 112.6,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 22.3,
+       "o": 114.2,
+       "k": "atk",
+       "c": "HK"
+      },
+      {
+       "a": 40,
+       "o": 116.4,
+       "k": "atk",
+       "c": "CN"
+      },
+      {
+       "a": 36.4,
+       "o": 127.4,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 30.7,
-       "o": 104.1,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": -36.9,
-       "o": 174.8,
-       "k": "atk",
-       "c": "NZ"
-      },
-      {
-       "a": 37.8,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.5,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
@@ -6800,10 +6837,10 @@
        "c": "IN"
       },
       {
-       "a": 31.2,
-       "o": 121.5,
+       "a": -31.9,
+       "o": 115.8,
        "k": "atk",
-       "c": "CN"
+       "c": "AU"
       },
       {
        "a": 1.3,
@@ -6812,22 +6849,22 @@
        "c": "SG"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "US"
+       "c": "DE"
       },
       {
-       "a": -6.2,
-       "o": 106.8,
+       "a": 50.1,
+       "o": 8.7,
        "k": "atk",
-       "c": "ID"
+       "c": "DE"
       },
       {
-       "a": 37.3,
-       "o": 127.2,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "KR"
+       "c": "CN"
       },
       {
        "a": 45.3,
@@ -6836,40 +6873,46 @@
        "c": "CA"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 44.4,
+       "o": 26.1,
        "k": "atk",
-       "c": "FR"
+       "c": "RO"
       },
       {
-       "a": 14.2,
-       "o": 121.2,
+       "a": 55.7,
+       "o": 12.6,
        "k": "atk",
-       "c": "PH"
+       "c": "DK"
       },
       {
-       "a": 38.7,
-       "o": -78.2,
+       "a": 33.6,
+       "o": 69.2,
+       "k": "atk",
+       "c": "AF"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 33.6,
+       "o": -7.6,
+       "k": "atk",
+       "c": "MA"
+      },
+      {
+       "a": 41.9,
+       "o": 12.5,
+       "k": "atk",
+       "c": "IT"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 36.8,
-       "o": 10.2,
-       "k": "atk",
-       "c": "TN"
-      },
-      {
-       "a": -12,
-       "o": -77,
-       "k": "atk",
-       "c": "PE"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "atk",
-       "c": "IN"
       },
       {
        "a": 40.8,
@@ -6884,28 +6927,34 @@
        "c": "CA"
       },
       {
-       "a": 1.3,
-       "o": 103.9,
+       "a": 40.8,
+       "o": -74,
        "k": "atk",
-       "c": "SG"
+       "c": "US"
       },
       {
-       "a": 21,
-       "o": 105.8,
+       "a": -22.6,
+       "o": -50.4,
        "k": "atk",
-       "c": "VN"
+       "c": "BR"
       },
       {
-       "a": 42.5,
-       "o": 1.5,
-       "k": "atk",
-       "c": "AD"
-      },
-      {
-       "a": 49.5,
-       "o": 36.9,
+       "a": 50.5,
+       "o": 30.5,
        "k": "atk",
        "c": "UA"
+      },
+      {
+       "a": 43.7,
+       "o": -79.6,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": -23.6,
@@ -6914,46 +6963,46 @@
        "c": "BR"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
-       "k": "atk",
-       "c": "RU"
-      },
-      {
        "a": 51.5,
-       "o": -0.1,
+       "o": -0.6,
        "k": "atk",
        "c": "GB"
       },
       {
-       "a": -0.9,
-       "o": -78.6,
+       "a": 7.8,
+       "o": 125,
        "k": "atk",
-       "c": "EC"
+       "c": "PH"
       },
       {
-       "a": 28.6,
-       "o": 77.2,
+       "a": -27.4,
+       "o": -65.6,
        "k": "atk",
-       "c": "IN"
+       "c": "AR"
       },
       {
-       "a": 40.7,
-       "o": 15.6,
+       "a": 23.1,
+       "o": 113.3,
        "k": "atk",
-       "c": "IT"
+       "c": "CN"
       },
       {
-       "a": 40.7,
-       "o": 15.7,
+       "a": 50.3,
+       "o": 24.6,
        "k": "atk",
-       "c": "IT"
+       "c": "UA"
       },
       {
-       "a": 41.8,
-       "o": 12.8,
+       "a": 49.5,
+       "o": 11.1,
        "k": "atk",
-       "c": "IT"
+       "c": "DE"
+      },
+      {
+       "a": 52,
+       "o": 4.2,
+       "k": "atk",
+       "c": "NL"
       },
       {
        "a": -32.9,
@@ -6962,22 +7011,22 @@
        "c": "AR"
       },
       {
-       "a": -23.6,
-       "o": -46.6,
+       "a": -22.9,
+       "o": -47,
        "k": "atk",
        "c": "BR"
       },
       {
-       "a": 10.2,
-       "o": -67.5,
+       "a": 10.4,
+       "o": -67,
        "k": "atk",
        "c": "VE"
       },
       {
-       "a": 37.7,
-       "o": -122.4,
+       "a": 18,
+       "o": -76.8,
        "k": "atk",
-       "c": "US"
+       "c": "JM"
       },
       {
        "a": 49.8,
@@ -6986,16 +7035,16 @@
        "c": "UA"
       },
       {
-       "a": 46.2,
-       "o": 14.6,
+       "a": 0.3,
+       "o": 32.6,
        "k": "atk",
-       "c": "SI"
+       "c": "UG"
       },
       {
-       "a": 2,
-       "o": 45.3,
+       "a": 31.3,
+       "o": 32.3,
        "k": "atk",
-       "c": "SO"
+       "c": "EG"
       },
       {
        "a": 51.5,
@@ -7004,10 +7053,10 @@
        "c": "GB"
       },
       {
-       "a": 31.8,
-       "o": 54.3,
+       "a": 25.1,
+       "o": 55.3,
        "k": "atk",
-       "c": "IR"
+       "c": "AE"
       },
       {
        "a": 34.7,
@@ -7016,16 +7065,16 @@
        "c": "JP"
       },
       {
-       "a": 10.1,
-       "o": -69.4,
+       "a": -45.6,
+       "o": -67.8,
        "k": "atk",
-       "c": "VE"
+       "c": "AR"
       },
       {
-       "a": 3.1,
-       "o": 101.6,
+       "a": 26.9,
+       "o": 75.9,
        "k": "atk",
-       "c": "MY"
+       "c": "IN"
       },
       {
        "a": 23.7,
@@ -7034,22 +7083,22 @@
        "c": "BD"
       },
       {
-       "a": 37.1,
-       "o": 40.7,
+       "a": 19.4,
+       "o": -97.9,
        "k": "atk",
-       "c": "SY"
+       "c": "MX"
       },
       {
-       "a": 35.8,
-       "o": 127.1,
+       "a": 35.1,
+       "o": 126.9,
        "k": "atk",
        "c": "KR"
       },
       {
-       "a": 50.8,
+       "a": 50.9,
        "o": 6.1,
        "k": "atk",
-       "c": "DE"
+       "c": "NL"
       },
       {
        "a": -43.4,
@@ -7058,32 +7107,38 @@
        "c": "AR"
       },
       {
-       "a": 35.9,
-       "o": 128.6,
+       "a": 39.9,
+       "o": 8.9,
        "k": "atk",
-       "c": "KR"
+       "c": "IT"
       },
       {
-       "a": 35.2,
-       "o": 126.9,
-       "k": "atk",
-       "c": "KR"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 39.9,
+       "o": 116.4,
        "k": "atk",
        "c": "CN"
       },
       {
-       "a": 36.1,
-       "o": -115.2,
+       "a": 37.2,
+       "o": 126.8,
+       "k": "atk",
+       "c": "KR"
+      },
+      {
+       "a": 35.7,
+       "o": -84.1,
        "k": "atk",
        "c": "US"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 40,
+       "o": -83,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 45.6,
+       "o": -121.2,
        "k": "atk",
        "c": "US"
       },
@@ -7094,16 +7149,10 @@
        "c": "BE"
       },
       {
-       "a": 51.5,
-       "o": -0.1,
+       "a": 32.9,
+       "o": -80,
        "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 39.9,
-       "o": 116.4,
-       "k": "atk",
-       "c": "CN"
+       "c": "US"
       },
       {
        "a": 49.8,
@@ -7112,10 +7161,58 @@
        "c": "UA"
       },
       {
-       "a": 29.4,
-       "o": -98.5,
+       "a": 43.7,
+       "o": -79.4,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 21,
+       "o": 105.8,
+       "k": "atk",
+       "c": "VN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "atk",
+       "c": "SG"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": 51.5,
+       "o": -0.1,
+       "k": "atk",
+       "c": "GB"
+      },
+      {
+       "a": -38.5,
+       "o": -61.9,
+       "k": "atk",
+       "c": "AR"
+      },
+      {
+       "a": 40.8,
+       "o": -74.1,
        "k": "atk",
        "c": "US"
+      },
+      {
+       "a": 48.6,
+       "o": 7.8,
+       "k": "atk",
+       "c": "FR"
       },
       {
        "a": 3.1,
@@ -7124,70 +7221,10 @@
        "c": "MY"
       },
       {
-       "a": 50.1,
-       "o": 8.7,
+       "a": 38.3,
+       "o": -2.9,
        "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": -36.9,
-       "o": -57.9,
-       "k": "atk",
-       "c": "AR"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
-      },
-      {
-       "a": 36.1,
-       "o": 120.4,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 32.1,
-       "o": 118.8,
-       "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 39,
-       "o": -77.5,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 51.5,
-       "o": -0.1,
-       "k": "atk",
-       "c": "GB"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "atk",
-       "c": "FR"
+       "c": "ES"
       },
       {
        "a": 51.5,
@@ -7202,46 +7239,16 @@
        "c": "CA"
       },
       {
-       "a": 32.1,
-       "o": 118.8,
+       "a": 51.5,
+       "o": -0.1,
        "k": "atk",
-       "c": "CN"
+       "c": "GB"
       },
       {
-       "a": 30.3,
-       "o": 120.2,
+       "a": 45.3,
+       "o": -73.9,
        "k": "atk",
-       "c": "CN"
-      },
-      {
-       "a": 35.7,
-       "o": 51.4,
-       "k": "atk",
-       "c": "IR"
-      },
-      {
-       "a": 33.3,
-       "o": 44.4,
-       "k": "atk",
-       "c": "IQ"
-      },
-      {
-       "a": 26.8,
-       "o": -80.1,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 36.1,
-       "o": -94.2,
-       "k": "atk",
-       "c": "US"
-      },
-      {
-       "a": 30.4,
-       "o": -91.2,
-       "k": "atk",
-       "c": "US"
+       "c": "CA"
       },
       {
        "a": 33.4,
@@ -7250,70 +7257,118 @@
        "c": "US"
       },
       {
-       "a": 25.3,
-       "o": 55.3,
+       "a": 37.7,
+       "o": 126.5,
        "k": "atk",
-       "c": "AE"
+       "c": "KR"
       },
       {
-       "a": 48.9,
-       "o": 2.4,
+       "a": 11,
+       "o": 79.4,
        "k": "atk",
-       "c": "FR"
+       "c": "IN"
       },
       {
-       "a": 51.3,
-       "o": 11.2,
+       "a": 37.4,
+       "o": -122,
        "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
-       "a": 38,
-       "o": 34.8,
+       "a": 42.3,
+       "o": -83.7,
        "k": "atk",
-       "c": "TR"
+       "c": "US"
       },
       {
-       "a": 41.4,
-       "o": 2.2,
+       "a": 33.3,
+       "o": -111.9,
        "k": "atk",
-       "c": "ES"
+       "c": "US"
       },
       {
-       "a": 1.3,
+       "a": 36.3,
+       "o": -94.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 33.5,
+       "o": -112,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 29.2,
+       "o": -82.1,
+       "k": "atk",
+       "c": "US"
+      },
+      {
+       "a": 24.7,
+       "o": 46.7,
+       "k": "atk",
+       "c": "SA"
+      },
+      {
+       "a": 42.7,
+       "o": 24.8,
+       "k": "atk",
+       "c": "BG"
+      },
+      {
+       "a": 55.7,
+       "o": 84.4,
+       "k": "atk",
+       "c": "RU"
+      },
+      {
+       "a": 54.7,
+       "o": 25.3,
+       "k": "atk",
+       "c": "LT"
+      },
+      {
+       "a": 1.4,
        "o": 103.8,
        "k": "atk",
        "c": "SG"
       },
       {
-       "a": 55.7,
-       "o": 37.6,
+       "a": 45.3,
+       "o": -73.9,
+       "k": "atk",
+       "c": "CA"
+      },
+      {
+       "a": 50.5,
+       "o": 12.4,
+       "k": "atk",
+       "c": "DE"
+      },
+      {
+       "a": 48.8,
+       "o": 24.4,
+       "k": "atk",
+       "c": "UA"
+      },
+      {
+       "a": 55,
+       "o": 73.4,
        "k": "atk",
        "c": "RU"
       },
       {
        "a": 50.1,
-       "o": 8.5,
+       "o": 8.7,
        "k": "atk",
        "c": "DE"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 30.5,
+       "o": -87.2,
        "k": "atk",
-       "c": "NL"
-      },
-      {
-       "a": 40.5,
-       "o": 17.2,
-       "k": "atk",
-       "c": "IT"
-      },
-      {
-       "a": 52.5,
-       "o": 13.4,
-       "k": "atk",
-       "c": "DE"
+       "c": "US"
       },
       {
        "a": 51.9,
@@ -7352,18 +7407,6 @@
        "c": "UA"
       },
       {
-       "a": 49.8,
-       "o": 24,
-       "k": "atk",
-       "c": "UA"
-      },
-      {
-       "a": 47.6,
-       "o": -122.3,
-       "k": "atk",
-       "c": "US"
-      },
-      {
        "a": 47.6,
        "o": -122.3,
        "k": "atk",
@@ -7460,10 +7503,10 @@
        "c": "US"
       },
       {
-       "a": -6.2,
-       "o": 106.7,
+       "a": 32.8,
+       "o": -96.8,
        "k": "atk",
-       "c": "ID"
+       "c": "US"
       },
       {
        "a": -6.2,
@@ -7508,8 +7551,8 @@
        "c": "US"
       },
       {
-       "a": 32.7,
-       "o": -114.6,
+       "a": 32.5,
+       "o": -114.8,
        "k": "atk",
        "c": "US"
       },
@@ -7530,12 +7573,6 @@
        "o": -122,
        "k": "atk",
        "c": "US"
-      },
-      {
-       "a": 56.1,
-       "o": 47.3,
-       "k": "atk",
-       "c": "RU"
       },
       {
        "a": 56.1,
@@ -7616,34 +7653,34 @@
        "c": "SI"
       },
       {
-       "a": -7.4,
-       "o": 109.2,
+       "a": -7.5,
+       "o": 108.9,
        "k": "cmp",
        "c": "ID"
       },
       {
-       "a": 22.7,
-       "o": 75.8,
+       "a": 21,
+       "o": 105.8,
        "k": "cmp",
-       "c": "IN"
+       "c": "VN"
       },
       {
-       "a": 23.1,
-       "o": 113.3,
+       "a": 28.7,
+       "o": 115.9,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 49,
+       "o": 8.2,
        "k": "cmp",
-       "c": "NL"
+       "c": "FR"
       },
       {
-       "a": 24.8,
-       "o": 121,
+       "a": 39.9,
+       "o": 116.4,
        "k": "cmp",
-       "c": "TW"
+       "c": "CN"
       },
       {
        "a": 21,
@@ -7664,8 +7701,104 @@
        "c": "VN"
       },
       {
+       "a": 13.8,
+       "o": 100.5,
+       "k": "cmp",
+       "c": "TH"
+      },
+      {
+       "a": -6.2,
+       "o": 106.8,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
        "a": 21,
        "o": 105.8,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 31.2,
+       "o": 121.5,
+       "k": "cmp",
+       "c": "CN"
+      },
+      {
+       "a": 50.1,
+       "o": 8.7,
+       "k": "cmp",
+       "c": "DE"
+      },
+      {
+       "a": 37.3,
+       "o": -121.9,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 13,
+       "o": 77.6,
+       "k": "cmp",
+       "c": "IN"
+      },
+      {
+       "a": 50.7,
+       "o": 3.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 14.7,
+       "o": -17.4,
+       "k": "cmp",
+       "c": "SN"
+      },
+      {
+       "a": 35,
+       "o": 135.8,
+       "k": "cmp",
+       "c": "JP"
+      },
+      {
+       "a": 1.3,
+       "o": 103.7,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 33.5,
+       "o": -112.1,
+       "k": "cmp",
+       "c": "US"
+      },
+      {
+       "a": 51.5,
+       "o": -0.6,
+       "k": "cmp",
+       "c": "GB"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
+       "k": "cmp",
+       "c": "VN"
+      },
+      {
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
        "c": "VN"
       },
@@ -7676,46 +7809,16 @@
        "c": "KR"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -27.6,
+       "o": -48.5,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 39,
-       "o": -77.5,
+       "a": 10.8,
+       "o": 106.7,
        "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 35.8,
-       "o": 140.2,
-       "k": "cmp",
-       "c": "JP"
-      },
-      {
-       "a": 37.3,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 28.5,
-       "o": 77,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 34,
-       "o": -118.3,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 50.7,
-       "o": 3.2,
-       "k": "cmp",
-       "c": "FR"
+       "c": "VN"
       },
       {
        "a": 49,
@@ -7724,82 +7827,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": -0.2,
+       "o": -78.5,
        "k": "cmp",
-       "c": "NL"
+       "c": "EC"
       },
       {
-       "a": 40.8,
-       "o": -74,
+       "a": 19.2,
+       "o": -99.6,
        "k": "cmp",
-       "c": "US"
+       "c": "MX"
       },
       {
-       "a": 22.3,
-       "o": 114.2,
+       "a": -20,
+       "o": -43.8,
        "k": "cmp",
-       "c": "HK"
+       "c": "BR"
       },
       {
-       "a": 49.4,
-       "o": 11.2,
+       "a": 42.5,
+       "o": 1.5,
        "k": "cmp",
-       "c": "DE"
+       "c": "AD"
       },
       {
-       "a": 49,
-       "o": 8.2,
+       "a": 7.4,
+       "o": -65.2,
        "k": "cmp",
-       "c": "FR"
+       "c": "VE"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": -6.2,
+       "o": 106.8,
        "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 16.1,
-       "o": 108.2,
-       "k": "cmp",
-       "c": "VN"
-      },
-      {
-       "a": 25.3,
-       "o": 51.5,
-       "k": "cmp",
-       "c": "QA"
-      },
-      {
-       "a": 59.9,
-       "o": 30.3,
-       "k": "cmp",
-       "c": "RU"
-      },
-      {
-       "a": 35.1,
-       "o": 129,
-       "k": "cmp",
-       "c": "KR"
-      },
-      {
-       "a": 46.9,
-       "o": 7.4,
-       "k": "cmp",
-       "c": "CH"
-      },
-      {
-       "a": 56.9,
-       "o": 24.1,
-       "k": "cmp",
-       "c": "LV"
-      },
-      {
-       "a": 9,
-       "o": -79.5,
-       "k": "cmp",
-       "c": "PA"
+       "c": "ID"
       },
       {
        "a": 32.8,
@@ -7808,40 +7869,16 @@
        "c": "US"
       },
       {
-       "a": 40.7,
-       "o": -74.2,
+       "a": 37.6,
+       "o": 126.9,
        "k": "cmp",
-       "c": "US"
+       "c": "KR"
       },
       {
-       "a": 19.4,
-       "o": -99.2,
+       "a": 42,
+       "o": 21.4,
        "k": "cmp",
-       "c": "MX"
-      },
-      {
-       "a": 27.7,
-       "o": 85.3,
-       "k": "cmp",
-       "c": "NP"
-      },
-      {
-       "a": 49.4,
-       "o": 11.1,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.2,
-       "o": 16.4,
-       "k": "cmp",
-       "c": "AT"
-      },
-      {
-       "a": 28.7,
-       "o": 115.9,
-       "k": "cmp",
-       "c": "CN"
+       "c": "MK"
       },
       {
        "a": 52.4,
@@ -7850,8 +7887,8 @@
        "c": "NL"
       },
       {
-       "a": 16.1,
-       "o": 108.2,
+       "a": 10.8,
+       "o": 106.6,
        "k": "cmp",
        "c": "VN"
       },
@@ -7862,16 +7899,16 @@
        "c": "VN"
       },
       {
-       "a": 60.2,
-       "o": 24.9,
+       "a": 16.1,
+       "o": 108.2,
        "k": "cmp",
-       "c": "FI"
+       "c": "VN"
       },
       {
-       "a": 50.9,
-       "o": 4.5,
+       "a": 53.3,
+       "o": -6.2,
        "k": "cmp",
-       "c": "BE"
+       "c": "IE"
       },
       {
        "a": 50.9,
@@ -7934,46 +7971,34 @@
        "c": "NL"
       },
       {
-       "a": 35.8,
-       "o": 51.4,
-       "k": "cmp",
-       "c": "IR"
-      },
-      {
-       "a": 30.1,
-       "o": 31.2,
-       "k": "cmp",
-       "c": "EG"
-      },
-      {
-       "a": -6.8,
-       "o": 39.3,
-       "k": "cmp",
-       "c": "TZ"
-      },
-      {
-       "a": 37.4,
-       "o": -122,
-       "k": "cmp",
-       "c": "US"
-      },
-      {
-       "a": 22.5,
-       "o": 113.9,
+       "a": 23.1,
+       "o": 113.3,
        "k": "cmp",
        "c": "CN"
       },
       {
-       "a": -1.8,
-       "o": -44.7,
+       "a": 3.1,
+       "o": 101.7,
        "k": "cmp",
-       "c": "BR"
+       "c": "MY"
       },
       {
-       "a": 37.4,
-       "o": -122,
+       "a": 14.7,
+       "o": -17.4,
        "k": "cmp",
-       "c": "US"
+       "c": "SN"
+      },
+      {
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 35.7,
+       "o": 139.7,
+       "k": "cmp",
+       "c": "JP"
       },
       {
        "a": 52.4,
@@ -7982,34 +8007,16 @@
        "c": "NL"
       },
       {
-       "a": 37.3,
-       "o": -121.9,
+       "a": 1.4,
+       "o": 103.8,
+       "k": "cmp",
+       "c": "SG"
+      },
+      {
+       "a": 39,
+       "o": -77.5,
        "k": "cmp",
        "c": "US"
-      },
-      {
-       "a": 13,
-       "o": 77.6,
-       "k": "cmp",
-       "c": "IN"
-      },
-      {
-       "a": 50.1,
-       "o": 8.7,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 48.8,
-       "o": 9.2,
-       "k": "cmp",
-       "c": "DE"
-      },
-      {
-       "a": 55.8,
-       "o": 37.6,
-       "k": "cmp",
-       "c": "RU"
       },
       {
        "a": 49,
@@ -8018,10 +8025,40 @@
        "c": "FR"
       },
       {
-       "a": 52.4,
-       "o": 4.9,
+       "a": 32.1,
+       "o": 118.8,
        "k": "cmp",
-       "c": "NL"
+       "c": "CN"
+      },
+      {
+       "a": 49,
+       "o": 8.2,
+       "k": "cmp",
+       "c": "FR"
+      },
+      {
+       "a": -7.9,
+       "o": 110.4,
+       "k": "cmp",
+       "c": "ID"
+      },
+      {
+       "a": 38.2,
+       "o": 28,
+       "k": "cmp",
+       "c": "TR"
+      },
+      {
+       "a": 25.1,
+       "o": 56.3,
+       "k": "cmp",
+       "c": "AE"
+      },
+      {
+       "a": 35.7,
+       "o": 51.4,
+       "k": "cmp",
+       "c": "IR"
       }
      ]
     }
@@ -8251,6 +8288,22 @@
   "cyber_gap13_cyware": {
    "t": "Cyware Daily Threat Intelligence, December 13, 2026 (StormBamboo, MediaTek, Django, Everest deadline), Dec 13",
    "u": "https://www.cyware.com/resources/threat-briefings/daily-threat-briefing/cyware-daily-threat-intelligence-december-13-2026"
+  },
+  "gap13_2000_sophos": {
+   "t": "Neon on Security summary of Sophos MDR report: NemesIIS exploitation hits over 1,600 servers at 1,200+ customers Dec 8-13, escalates to Weaxor and .sorry ransomware (lower-tier summary of a vendor report), Dec 13",
+   "u": "https://neononsecurity.com/article/sophos-nemesiis-multiple-ransomware-strains-1600-servers"
+  },
+  "gap13_2000_ransomnews": {
+   "t": "Ransomnews cybercrime index: Mississippi DOT listed by Pear, 164 TB claimed, no MDOT statement; Alberta/Azur 523 GB claim (tracker claims, unverified), Dec 13",
+   "u": "https://ransomnews.com/cybercrime/"
+  },
+  "gap13_2000_rosetta": {
+   "t": "Rosetta Lab Threat Watch, Dec 13, 2026 (Pear names Mississippi DOT, Azur/Alberta deadline Dec 13 16:30, Inception Dec 15 deadlines; tracker claims, unverified), Dec 13",
+   "u": "https://intel.rosettalab.dev/threat/2026-12-13"
+  },
+  "gap13_cnn": {
+   "t": "CNN: Maryland declares state of emergency as apparent AI-linked attack shuts some states' unemployment systems (SSA suspension, updated Saturday), Dec 12-13",
+   "u": "https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=external-feeds_iluminar_meta"
   }
  }
 }

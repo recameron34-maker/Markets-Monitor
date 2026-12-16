@@ -4,9 +4,9 @@
 //
 //   node scripts/brief-age.mjs <candidate.html> <live.html>
 //
-// Exit 0: the candidate is newer (or the live page has no readable brief time).
-// Exit 3: the candidate is the same age or older. Exit 2: the candidate has no
-// readable brief time. Prints both times either way.
+// Exit 0: the candidate is newer. Exit 3: the candidate is the same age or
+// older. Exit 2: the candidate has no readable brief time. Exit 4: the live page
+// has none, so nothing should replace it until someone looks. Prints both times.
 //
 // publish.sh uses it so that a stale artifact never replaces newer content on
 // main, such as the gap updates committed there directly.
@@ -14,11 +14,12 @@ import { readFileSync } from "node:fs";
 
 function briefTime(file) {
   const html = readFileSync(file, "utf8");
-  const at = html.indexOf("const TODAY={");
+  const at = html.search(/const\s+TODAY\s*=\s*\{/);
   if (at < 0) return null;
   const obj = html.slice(at, at + 6000);
-  const date = /\bdate:"(\d{4}-\d{2}-\d{2})"/.exec(obj)?.[1];
-  const asOf = /\basOf:"([^"]*)"/.exec(obj)?.[1] ?? "";
+  // Keys may be bare (date:"…") or quoted ("date":"…"); gap updates use either.
+  const date = /(?:\bdate|"date")\s*:\s*"(\d{4}-\d{2}-\d{2})"/.exec(obj)?.[1];
+  const asOf = /(?:\basOf|"asOf")\s*:\s*"([^"]*)"/.exec(obj)?.[1] ?? "";
   if (!date) return null;
   let mins = 0;
   const t = /(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b/i.exec(asOf);
@@ -42,8 +43,8 @@ if (!c) {
   process.exit(2);
 }
 if (!l) {
-  console.log(`brief-age: candidate ${c.label}; live page has no brief date, treating the candidate as newer`);
-  process.exit(0);
+  console.error(`brief-age: candidate ${c.label}; no brief date found in ${live}`);
+  process.exit(4);
 }
 const newer = c.key > l.key;
 console.log(`brief-age: candidate ${c.label} vs live ${l.label}: ${newer ? "newer" : "not newer"}`);

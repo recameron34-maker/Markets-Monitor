@@ -24,6 +24,9 @@ if [ "${FORCE_PUBLISH:-0}" != 1 ]; then
   if [ "$age" -eq 3 ]; then
     echo "Not published: the artifact's brief is not newer than the one on main, so the site keeps main's page."
     exit 0
+  elif [ "$age" -eq 4 ]; then
+    echo "Not published: could not read the brief date on main's page, so it was left as is." >&2
+    exit 1
   elif [ "$age" -ne 0 ]; then
     echo "Not published: could not read the artifact's brief date." >&2
     exit 1

@@ -29,9 +29,10 @@ const HEAD_RE = /<!--hosting-head-->[\s\S]*?<!--\/hosting-head-->/g;
 const DEK = "Updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks.";
 
 function jsString(html, key) {
-  const start = html.indexOf("const TODAY={");
+  const start = html.search(/const\s+TODAY\s*=\s*\{/);
   if (start < 0) return "";
-  const m = new RegExp(`\\b${key}:"((?:[^"\\\\]|\\\\.)*)"`).exec(html.slice(start, start + 4000));
+  // Keys may be bare (date:"…") or quoted ("date":"…"); gap updates use either.
+  const m = new RegExp(`(?:\\b${key}|"${key}")\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`).exec(html.slice(start, start + 4000));
   if (!m) return "";
   try {
     return JSON.parse(`"${m[1]}"`);

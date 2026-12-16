@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Publishes a saved copy of the Markets Monitor artifact to the site:
-# applies the hosting edits, checks the page, commits it to main and deploys
-# the Worker. Does nothing if the page has not changed.
+# applies the hosting edits, the cyber section and the page fixes, checks the
+# page, commits it to main and deploys the Worker. Does nothing if the page has
+# not changed, or if its brief is not newer than the one already on main (gap
+# updates are committed to main directly, so main is often ahead of the
+# artifact). FORCE_PUBLISH=1 skips that age check.
 #
 #   scripts/publish.sh <saved-artifact.html> ["commit message"]
 #
@@ -15,6 +18,18 @@ msg=${2:-"Sync brief from the claude.ai artifact"}
 git fetch -q origin main
 git merge -q --ff-only FETCH_HEAD
 
+if [ "${FORCE_PUBLISH:-0}" != 1 ]; then
+  age=0
+  node scripts/brief-age.mjs "$src" public/index.html || age=$?
+  if [ "$age" -eq 3 ]; then
+    echo "Not published: the artifact's brief is not newer than the one on main, so the site keeps main's page."
+    exit 0
+  elif [ "$age" -ne 0 ]; then
+    echo "Not published: could not read the artifact's brief date." >&2
+    exit 1
+  fi
+fi
+
 restore() { git checkout -q -- public/index.html; echo "Not published: check failed, public/index.html restored." >&2; }
 trap restore ERR
 
@@ -26,6 +41,8 @@ node scripts/hosting-edits.mjs "$src" public/index.html
 if [ -f scripts/cyber/add-cyber.mjs ]; then
   node scripts/cyber/add-cyber.mjs public/index.html || echo "cyber section skipped" >&2
 fi
+# Hosting-side fixes to the page's code (see the script); guarded like the cyber step.
+node scripts/page-polish.mjs public/index.html || echo "page fixes skipped" >&2
 size=$(stat -c %s public/index.html)
 if [ "$size" -lt 102400 ]; then
   echo "public/index.html is only $size bytes, under 100 KB" >&2

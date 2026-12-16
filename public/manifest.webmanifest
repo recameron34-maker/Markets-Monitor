@@ -1,7 +1,7 @@
 {
   "name": "Markets Monitor",
   "short_name": "Markets",
-  "description": "A twice-daily read on private markets, data centers, AI, oil and public markets.",
+  "description": "Updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

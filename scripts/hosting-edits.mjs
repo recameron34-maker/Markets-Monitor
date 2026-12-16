@@ -16,16 +16,17 @@ const AI_LINE =
 // The page is public off claude.ai, so the "sign in to Claude" sentence goes.
 const OLD_SIGNIN = " You need to be signed in to Claude in that browser.";
 const NEW_SIGNIN = "";
-// The site is republished by the "Markets Monitor site sync" task at 7:52 and
-// 1:52 CT, so a new brief shows up here around 8 am and 2 pm, not 7 am and 1 pm.
-const SITE_SLOTS = 'const BRIEF_SLOTS=[[8,"8 am"],[14,"2 pm"]];';
+// "Next update around …" in the masthead. The page now changes mostly through
+// the gap updates committed to main at about 11 am, 4:30 pm and 8 pm CT; a new
+// artifact brief, when there is one, arrives earlier than that, never later.
+const SITE_SLOTS = 'const BRIEF_SLOTS=[[11,"11 am"],[16.5,"4:30 pm"],[20,"8 pm"]];';
 
 // Link previews, icons and manifest. Rebuilt on every publish from the brief's
 // own date and headline, so a shared link shows the current brief.
 const HEAD_START = "<!--hosting-head-->";
 const HEAD_END = "<!--/hosting-head-->";
 const HEAD_RE = /<!--hosting-head-->[\s\S]*?<!--\/hosting-head-->/g;
-const DEK = "A twice-daily read on private markets, data centers, AI, oil and public markets.";
+const DEK = "Updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks.";
 
 function jsString(html, key) {
   const start = html.indexOf("const TODAY={");
@@ -67,7 +68,7 @@ function headBlock(html) {
     `<meta property="og:image" content="${img}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="Markets Monitor: a twice-daily markets brief">`,
+    `<meta property="og:image:alt" content="Markets Monitor: a markets brief, updated through the day">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${attr(title)}">`,
     `<meta name="twitter:description" content="${attr(desc)}">`,
@@ -93,7 +94,7 @@ const EDITS = [
     apply: (h) => replaceOnce(h, new RegExp(escapeRe(OLD_SIGNIN), "g"), NEW_SIGNIN),
   },
   {
-    name: "next-brief times match the site sync (8 am and 2 pm CT)",
+    name: "next-update times match the update schedule (11 am, 4:30 pm, 8 pm CT)",
     done: (h) => !h.includes("const BRIEF_SLOTS=") || h.includes(SITE_SLOTS),
     apply: (h) => replaceOnce(h, /const BRIEF_SLOTS=\[[^;]*\];/g, SITE_SLOTS),
   },

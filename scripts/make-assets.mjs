@@ -23,6 +23,7 @@ const DRIVERS = [
   ["AI", "#004f59"],
   ["Oil", "#25282a"],
   ["Public markets", "#46545f"],
+  ["Cyber attacks", "#b45309"],
 ];
 
 const card = `<!doctype html><html><head><meta charset="utf-8">
@@ -37,15 +38,15 @@ body{margin:0;width:1200px;height:630px;background:#f4f4f4;color:#25282a;font-fa
 h1{margin:0;font-size:112px;font-weight:700;letter-spacing:-.02em;line-height:1}
 .rule{height:8px;background:#5bc2e7;margin:34px 0 30px}
 p{margin:0;font-size:40px;line-height:1.3;color:#3d4245}
-.tabs{position:absolute;left:72px;right:72px;bottom:72px;display:flex;gap:10px;flex-wrap:nowrap}
-.tabs span{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:#fff;font-size:25px;font-weight:600;border:2px solid #dcdfe1;white-space:nowrap}
-.tabs i{width:18px;height:18px;border-radius:3px}
+.tabs{position:absolute;left:72px;right:72px;bottom:72px;display:flex;gap:9px;flex-wrap:nowrap}
+.tabs span{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;background:#fff;font-size:22px;font-weight:600;border:2px solid #dcdfe1;white-space:nowrap}
+.tabs i{width:16px;height:16px;border-radius:3px}
 </style></head><body>
 <div class="band"></div>
 <div class="main">
   <div class="brand">${svg}<h1>Markets Monitor</h1></div>
   <div class="rule"></div>
-  <p>A twice-daily read on what is moving markets, with sources for every figure.</p>
+  <p>A read on what is moving markets, updated through the day, with sources for every figure.</p>
 </div>
 <div class="tabs">${DRIVERS.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>
 </body></html>`;

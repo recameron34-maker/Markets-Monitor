@@ -1,7 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/*page-polish*/@media (min-width:700px){.ov-art:has(>a:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1100px){.ov-art:has(>a:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}}/*/page-polish*/
+</style></head><body>
 <title>Markets Monitor</title>
 <!--hosting-head-->
-<meta name="description" content="The evening offers no relief: futures slip again, Asia opens down hard — Nikkei -2.4%, Kospi lower — and the after-hours earnings split three ways. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta name="description" content="The evening offers no relief: futures slip again, Asia opens down hard — Nikkei -2.4%, Kospi lower — and the after-hours earnings split three ways. Updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks.">
 <meta name="theme-color" content="#25282a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -9,15 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Markets Monitor">
 <meta property="og:title" content="Markets Monitor · Dec 15">
-<meta property="og:description" content="The evening offers no relief: futures slip again, Asia opens down hard — Nikkei -2.4%, Kospi lower — and the after-hours earnings split three ways. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta property="og:description" content="The evening offers no relief: futures slip again, Asia opens down hard — Nikkei -2.4%, Kospi lower — and the after-hours earnings split three ways. Updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks.">
 <meta property="og:url" content="https://markets-monitor.recameron34.workers.dev/">
 <meta property="og:image" content="https://markets-monitor.recameron34.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Markets Monitor: a twice-daily markets brief">
+<meta property="og:image:alt" content="Markets Monitor: a markets brief, updated through the day">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Markets Monitor · Dec 15">
-<meta name="twitter:description" content="The evening offers no relief: futures slip again, Asia opens down hard — Nikkei -2.4%, Kospi lower — and the after-hours earnings split three ways. A twice-daily read on private markets, data centers, AI, oil and public markets.">
+<meta name="twitter:description" content="The evening offers no relief: futures slip again, Asia opens down hard — Nikkei -2.4%, Kospi lower — and the after-hours earnings split three ways. Updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks.">
 <meta name="twitter:image" content="https://markets-monitor.recameron34.workers.dev/og.png">
 <!--/hosting-head-->
 <meta name="claude:search" content="Markets Monitor is a twice-daily market brief that tracks private markets (private equity and private credit), the data-center build-out, AI, oil and the Iran war, and public markets read for their impact on private markets. Readers switch between an overview and one tab per driver, each with a short summary, key figures, ranked stories or charts, collapsible detail sections and sources. Clean, sentence-case newspaper-style layout with a dated price ticker and light and dark themes.">
@@ -970,7 +971,7 @@ cyber(b){
       const dot=RM?"":`<circle r="4.5" fill="var(--cyber)"><animateMotion dur="${(5+i*1.3).toFixed(1)}s" begin="${(i*1.2).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;
       return `<path d="${d}" fill="none" stroke="var(--cyber)" stroke-width="2" stroke-dasharray="5 6" opacity=".55"><title>${esc(c.l)}</title></path>${dot}<circle cx="${x1}" cy="${y1}" r="5.5" fill="var(--cyber)"/><circle cx="${x2}" cy="${y2}" r="5.5" fill="var(--cyber)"/>`;
     }).join("");
-    const body=`<div class="grid2"><div class="card"><div class="card-top"><h3>Sightings as of ${esc(M.asOf)}</h3></div><svg viewBox="0 0 1440 720" role="img" aria-label="World map of suspected cyber activity" style="width:100%;height:auto;display:block;color:var(--ink)"><path d="${land}" fill="currentColor" fill-opacity=".30"/>${arcs}${pts}</svg><div class="legend"><span><i style="border-color:var(--rise);background:var(--rise)"></i>Attacking server</span><span><i style="border-color:var(--steady);background:var(--steady)"></i>Compromised host</span><span><i style="border-color:var(--cyber);background:var(--cyber)"></i>State campaign (this brief)</span></div><p class="note">${M.plotted} sightings plotted, sampled from ${M.listed.atk.toLocaleString("en-US")} attacking servers and ${M.listed.cmp.toLocaleString("en-US")} compromised hosts currently listed. Geolocation is by IP and approximate — a point locates infrastructure, not necessarily the operator.</p></div><div class="card"><h3>Top sighting origins in this pull</h3>${stats(M.origins.map(o=>({v:String(o[1]),l:o[0],s:"sightings in sample"})))}<h3 style="margin-top:18px">Campaigns on the map</h3>${tlHTML(M.campaigns.map(c=>({d:"Brief",tone:"data",tag:"State",t:c.l,s:[]})))}</div></div>`;
+    const body=`<div class="card"><div class="card-top"><h3>Sightings as of ${esc(M.asOf)}</h3></div><div id="cy-mapw" style="overflow-x:auto;overscroll-behavior-x:contain"><svg viewBox="0 20 1440 570" role="img" aria-label="World map of suspected cyber activity" style="width:100%;min-width:560px;height:auto;display:block;color:var(--ink)"><path d="${land}" fill="currentColor" fill-opacity=".30"/>${arcs}${pts}</svg></div><div class="legend"><span><i style="border-color:var(--rise);background:var(--rise)"></i>Attacking server</span><span><i style="border-color:var(--steady);background:var(--steady)"></i>Compromised host</span><span><i style="border-color:var(--cyber);background:var(--cyber)"></i>State campaign (this brief)</span></div><p class="note">${M.plotted} sightings plotted, sampled from ${M.listed.atk.toLocaleString("en-US")} attacking servers and ${M.listed.cmp.toLocaleString("en-US")} compromised hosts currently listed. Geolocation is by IP and approximate — a point locates infrastructure, not necessarily the operator.</p></div><div class="grid2 even"><div class="card"><h3>Sightings by country in this sample</h3>${stats(M.origins.map(o=>({v:String(o[1]),l:o[0],s:""})))}</div><div class="card"><h3>State campaigns drawn as arcs</h3><ul class="bul">${M.campaigns.map(c=>`<li>${esc(c.l)}</li>`).join("")}</ul></div></div>`;mounts.push(()=>{const w=$("#cy-mapw");if(w&&w.scrollWidth>w.clientWidth)w.scrollLeft=w.scrollWidth*.555-w.clientWidth/2});
     mapSec=sec("cyber-map","Activity map","Live OSINT map","Suspected activity across the globe",M.take,body,M.src);
   }
   return mapSec+
@@ -1103,18 +1104,18 @@ function todayHTML(){
   sec("t-open","Open items","Open items","Unresolved questions","Undated items that could move any of the six.",`<div class="calrows">${open.map(crow).join("")}</div>`);
 }
 /* Freshness: how old this brief is, and when the next one is due (Chicago time) */
-const BRIEF_SLOTS=[[8,"8 am"],[14,"2 pm"]];
+const BRIEF_SLOTS=[[11,"11 am"],[16.5,"4:30 pm"],[20,"8 pm"]];
 const ctWall=t=>{const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(t).forEach(x=>{p[x.type]=x.value});return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)};
 function ageLine(){
  const ag=$("#m-age"),nx=$("#m-next");if(!ag||!nx)return;
  const now=Date.now(),w=new Date(ctWall(now)),h=w.getUTCHours()+w.getUTCMinutes()/60,nxt=BRIEF_SLOTS.find(s=>h<s[0]);
- nx.textContent=`Next brief around ${nxt?nxt[1]+" CT":BRIEF_SLOTS[0][1]+" CT tomorrow"}`;
+ nx.textContent=`Next update around ${nxt?nxt[1]+" CT":BRIEF_SLOTS[0][1]+" CT tomorrow"}`;
  const m=/(\d{1,2}):(\d{2})\s*([ap])\.?\s*m/i.exec(TODAY.asOf||""),[y,mo,d]=String(TODAY.date).split("-").map(Number);
  ag.textContent="";ag.className="";ag.removeAttribute("title");if(!m||!d)return;
  const W=Date.UTC(y,mo-1,d,(+m[1]%12)+(/p/i.test(m[3])?12:0),+m[2]),t0=W+216e5,mins=Math.round((now-(W-(ctWall(t0)-t0)))/6e4);
  if(mins<0)return;
  ag.textContent=" · "+(mins<2?"just now":mins<60?`${mins} min ago`:mins<2880?`${Math.round(mins/60)} h ago`:`${Math.round(mins/1440)} days ago`);
- if(mins>26*60){ag.className="stale";ag.title="Later than usual: a new brief normally lands twice a day"}
+ if(mins>26*60){ag.className="stale";ag.title="Later than usual: the page normally updates several times a day"}
 }
 setInterval(ageLine,6e4);document.addEventListener("visibilitychange",()=>{if(!document.hidden)ageLine()});
 /* "New" markers: stories that were not in the previous brief (no shared source and mostly different headline words) */
@@ -1132,14 +1133,14 @@ function render(){
  const D=DRIVERS.find(d=>"#"+d.hash===location.hash)||null,cur=D?D.hash:"today";
  document.body.dataset.drv=D?D.key:"today";
  $("#m-date").textContent=fd(TODAY.date,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
- $("#m-dek").textContent="A twice-daily read on what is moving markets: private markets, the data-center build-out, AI, oil, public markets, and cyber attacks.";
+ $("#m-dek").textContent="A read on what is moving markets, updated through the day: private markets, the data-center build-out, AI, oil, public markets, and cyber attacks.";
  $("#m-upd").innerHTML=`Updated ${fd(TODAY.date,{month:"short",day:"numeric"})} · ${esc(TODAY.asOf)}<span id="m-age"></span><br><span id="m-next"></span>`;ageLine();
  $("#blocks").innerHTML=blocksHTML(cur);
  if(firstRender){$("#tape").innerHTML=`<span class="tape-tag">${fd(TODAY.date)} · ${esc(TODAY.asOf)}</span><div class="tape-vp">${tapeHTML()}</div>`;playEl($("#blocks"));firstRender=false}
  mounts=[];charts=[];
  const b=D?D.briefs[sel[D.key]]:null;
  $("#panel").innerHTML=(D?headHTML(D,b)+PANELS[D.key](b):todayHTML())+`<footer><span>Informational only, not investment advice. Figures come from press reports, company filings and official data as of the dates shown. Official claims are labeled as claims, and status readings are our judgment.</span><span>Keyboard: 1–7 switch views; in story mode, arrows move and space pauses.</span><span>Compiled with AI assistance (Claude) from cited public sources. Informational only, not investment advice.</span></footer>`;
- {const f=$("#panel details.sx");if(f)f.open=true}
+ {const f=$("#panel details.sx");if(f)f.open=true;const t=$('#panel section[id$="-top"]>details.sx');if(t)t.open=true}
  mounts.forEach(f=>f());
  if(D)$("#panel").querySelectorAll(".arch button").forEach(btn=>btn.onclick=()=>{sel[D.key]=+btn.dataset.i;render()});
  $("#panel").querySelectorAll(".tile").forEach(t=>t.onclick=()=>openTo(t.dataset.to));

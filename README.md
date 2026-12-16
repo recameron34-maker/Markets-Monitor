@@ -1,8 +1,8 @@
 # Markets Monitor
 
-A twice-daily market brief for a private equity team: private markets, data centers, AI, oil and public markets, each read for its impact on private markets. The whole app is one self-contained HTML file, `public/index.html`, with inline CSS and JavaScript. All of its content lives in the JavaScript objects `SRC`, `SERIES`, `DRIVERS`, `TAPE` and `TODAY`. It loads nothing from outside except Google Fonts, and it has no build step.
+A market brief for a private equity team, updated through the day: private markets, data centers, AI, oil, public markets and cyber attacks, each read for its impact on private markets. The whole app is one self-contained HTML file, `public/index.html`, with inline CSS and JavaScript. All of its content lives in the JavaScript objects `SRC`, `SERIES`, `DRIVERS`, `TAPE` and `TODAY`. It loads nothing from outside except Google Fonts, and it has no build step.
 
-Views (hash routes): Overview `#today`, Private markets `#private-markets`, Data centers `#data-centers`, AI `#ai`, Oil `#oil`, Public markets `#public-markets`.
+Views (hash routes): Overview `#today`, Private markets `#private-markets`, Data centers `#data-centers`, AI `#ai`, Oil `#oil`, Public markets `#public-markets`, Cyber attacks `#cyber-attacks`.
 
 Compiled with AI assistance (Claude) from cited public sources. Informational only, not investment advice.
 
@@ -12,7 +12,7 @@ Compiled with AI assistance (Claude) from cited public sources. Informational on
 |---|---|
 | Production | https://markets-monitor.recameron34.workers.dev (public, no sign-in) |
 | Hosting | Cloudflare Worker `markets-monitor`, free plan |
-| Source of the content | the claude.ai artifact "Markets Monitor", updated by a scheduled Claude task |
+| Source of the content | gap updates committed to `main` (Steve), and the claude.ai artifact "Markets Monitor", updated by a scheduled Claude task |
 | Source of the site | this repository |
 
 ## How it deploys
@@ -29,9 +29,11 @@ To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `market
 
 ## How it updates
 
-The content comes from the claude.ai artifact "Markets Monitor". A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to that artifact.
+The page changes in two ways.
 
-A second scheduled task, "Markets Monitor site sync", runs about an hour after each brief, at 7:52 am and 1:52 pm Central, and again an hour later in case a brief ran long. It saves the artifact's current page and runs:
+**Gap updates (Steve).** Commits titled "Gap update … from Steve" edit `public/index.html` on `main` directly, at about 11 am, 4:30 pm and 8 pm Central. They change only the data lines (`SRC`, `SERIES`, `DRIVERS`, `TAPE`, `TODAY` and the link-preview tags), never the page's code. The Cyber attacks tab is Steve's too: its data is kept in `scripts/cyber/cyber-brief.json`, its renderer in `scripts/cyber/cyber-panel.txt`, and `scripts/cyber/refresh-map.mjs` refreshes the activity map from open-source feeds. Cloudflare deploys each push to `main`.
+
+**Artifact briefs.** A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to the claude.ai artifact. A second task, "Markets Monitor site sync", runs at 7:52 am and 1:52 pm Central, and again an hour later in case a brief ran long. It saves the artifact's current page and runs:
 
 ```bash
 scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <version>"
@@ -39,24 +41,32 @@ scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <versio
 
 `scripts/publish.sh`:
 
-1. applies the hosting edits (`scripts/hosting-edits.mjs`),
-2. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present,
-3. stops if the page has not changed,
-4. otherwise commits `public/index.html` to `main`, pushes, and deploys the Worker.
+1. stops if the artifact's brief (the date and time in its `TODAY`) is not newer than the one on `main` (`scripts/brief-age.mjs`), so a stale artifact never replaces gap updates; `FORCE_PUBLISH=1` skips this,
+2. applies the hosting edits (`scripts/hosting-edits.mjs`),
+3. adds the Cyber attacks tab from `scripts/cyber/` (`add-cyber.mjs`),
+4. applies the page fixes (`scripts/page-polish.mjs`),
+5. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present,
+6. stops if the page has not changed,
+7. otherwise commits `public/index.html` to `main`, pushes, and deploys the Worker.
 
-If a check fails it restores `public/index.html` and publishes nothing, so the site keeps the last good brief.
+If a check fails it restores `public/index.html` and publishes nothing, so the site keeps the last good page.
 
 `scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai:
 
 - sets `PAGE_URL` to the production URL, which the page uses for Copy link and Share;
 - adds the AI-assistance line to the footer;
 - drops the Add to Home Screen note's sentence telling readers to sign in to Claude;
-- sets the page's "Next brief around …" line to 8 am and 2 pm CT, when the site sync publishes, instead of the artifact's 7 am and 1 pm;
+- sets the page's "Next update around …" times to the update schedule (11 am, 4:30 pm and 8 pm CT);
 - writes the link-preview tags (Open Graph and Twitter), icon links and manifest link into `<head>`, with the brief's date and headline, so a shared link shows the current brief.
 
-It is idempotent, so it is safe to run on a copy that already has the edits.
+`scripts/page-polish.mjs` keeps a few fixes to the page's code that the artifact does not have:
 
-Changes to the page's design or behavior belong in the artifact, not here: the next sync copies the artifact over `public/index.html`.
+- the masthead says the page is updated through the day, and the freshness line says "Next update around …";
+- on the Overview, six driver cards sit in one row on wide screens and two rows of three on tablets, instead of five and a lone sixth;
+- a tab's top-stories section opens by default even when it is not the first section (Cyber attacks leads with its map);
+- the Cyber attacks map spans the full width, is cropped to the inhabited latitudes, pans sideways on phones starting from Europe, and has its country counts and campaign list side by side beneath it (the same change is in `scripts/cyber/cyber-panel.txt`).
+
+Both scripts are idempotent, so they are safe to run on a copy that already has the edits. Each page fix is guarded: if the artifact's code changes so that a fix no longer fits, it is skipped rather than forced.
 
 ## Checks
 
@@ -64,14 +74,15 @@ Changes to the page's design or behavior belong in the artifact, not here: the n
 
 - `public/index.html` is under 100 KB (a sign of a truncated write),
 - the inline `<script>` does not parse (`node --check`), or
-- the hosting edits above are missing or out of date, or
+- the hosting edits above are missing or out of date,
+- a page fix above is missing, or
 - an icon, the link-preview image or the manifest is missing.
 
 `scripts/publish.sh` runs the same checks before it deploys, so a page that fails them never goes live. The GitHub check is a second record of that.
 
 ## Editing by hand
 
-Edit the artifact on claude.ai, not `public/index.html`: the next sync copies the artifact over this file. To publish an edit right away instead of waiting for the sync, save the artifact's page and run `scripts/publish.sh` on it.
+Data edits can be committed to `public/index.html` on `main`, as the gap updates are; keep the page's code as it is. Run `node scripts/hosting-edits.mjs public/index.html` afterwards so the link-preview tags match the new headline (the push check fails otherwise). An artifact brief that is newer than the page on `main` replaces it at the next sync, apart from the Cyber attacks tab and the fixes above, which are re-applied. Changes to the page's code belong in the artifact or in `scripts/page-polish.mjs`.
 
 To preview locally, run `python3 -m http.server -d public 8000` and open http://localhost:8000/#today.
 
@@ -81,12 +92,15 @@ The PNG icons and `og.png` are built from `public/favicon.svg` and a card templa
 
 - `public/index.html`: the whole app
 - `scripts/hosting-edits.mjs`: applies or checks the off-Claude hosting edits
+- `scripts/page-polish.mjs`: applies or checks the hosted fixes to the page's code
+- `scripts/brief-age.mjs`: tells `publish.sh` whether the artifact's brief is newer than the page on `main`
+- `scripts/cyber/`: the Cyber attacks tab (data, renderer, map refresh, and the script that adds it to an artifact page)
 - `scripts/extract-script.mjs`: prints the inline script, for `node --check`
 - `public/favicon.svg`, `public/*.png`, `public/manifest.webmanifest`: icon, home-screen icons, link-preview image and web manifest
 - `scripts/make-assets.mjs`: rebuilds the PNGs
 - `src/worker.js`: the Worker, which serves the page and those files
 - `wrangler.jsonc`: the Worker's Cloudflare settings
-- `scripts/publish.sh`: checks, commits and deploys a saved copy of the artifact
+- `scripts/publish.sh`: checks, commits and deploys a saved copy of the artifact, if its brief is newer
 - `.github/workflows/check.yml`: the push check
 
 No secrets are stored in this repository.

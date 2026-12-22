@@ -149,5 +149,16 @@ const copies = [
 ];
 for (const [a, b] of copies) if (html.includes(a)) { html = html.split(a).join(b); done.push('copy'); }
 
+// 8) Every source a cyber story cites needs an entry in the page's SRC: the page
+// leaves out a link it cannot resolve, so say so here. Entries belong in
+// cyber-brief.json's "src"; ones added only to the page are lost at the next sync.
+const cited = new Set();
+(function walk(v, k) {
+  if (Array.isArray(v)) v.forEach((x) => (typeof x === 'string' ? (k === 's' || k === 'src') && cited.add(x) : walk(x, k)));
+  else if (v && typeof v === 'object') for (const q in v) walk(v[q], q);
+})(data.driver.briefs);
+const lost = [...cited].filter((k) => !new RegExp(`[{,\\s]"?${k}"?\\s*:\\s*\\{`).test(html));
+if (lost.length) console.warn(`cyber: WARNING, ${lost.length} cited source(s) have no entry: ${lost.join(', ')}`);
+
 if (html !== orig) fs.writeFileSync(pagePath, html);
 console.log('cyber: ' + (done.length ? done.join(', ') : 'no changes') + ` (${html.length} bytes)`);

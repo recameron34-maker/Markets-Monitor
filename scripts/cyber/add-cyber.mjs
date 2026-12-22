@@ -5,9 +5,10 @@
 // Data comes from cyber-brief.json beside this script (driver object + SRC entries).
 // Panel renderer comes from cyber-panel.txt beside this script.
 //
-// Idempotent. If the page already carries an artifact-style cyber driver (key:"cyber"
-// with an unquoted key — i.e. Claude's artifact has adopted the section), the page is
-// left completely untouched: from then on the artifact owns the section.
+// Idempotent. The claude.ai artifact carries the section too (since Dec 22, 2026), but
+// only as a copy: cyber-brief.json and cyber-panel.txt stay the source. A page that
+// already has the section, whichever way its keys are quoted, gets its data and
+// renderer refreshed from here, so a sync can never bring back an older copy.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -20,11 +21,6 @@ const panelCode = fs.readFileSync(join(here, 'cyber-panel.txt'), 'utf8').trim();
 let html = fs.readFileSync(pagePath, 'utf8');
 const orig = html;
 const done = [];
-
-if (html.includes('key:"cyber"')) {
-  console.log('cyber: artifact-owned driver present — page left untouched');
-  process.exit(0);
-}
 
 // String-aware bracket scanner: returns the index just past the bracket matching s[start].
 function scanEnd(s, start) {
@@ -73,7 +69,7 @@ if (fresh.length) {
   done.push(`SRC +${fresh.length}`);
 }
 
-// 2) Driver object: insert into DRIVERS, or replace the JSON-style one already there
+// 2) Driver object: insert into DRIVERS, or replace the one already there
 const driverJson = JSON.stringify(data.driver);
 const dAt = html.indexOf('const DRIVERS=[');
 if (dAt < 0) { console.error('cyber: DRIVERS anchor not found'); process.exit(1); }
@@ -90,13 +86,15 @@ let cyberSpan = null;
     if (html[i] !== '{') break;
     const end = scanEnd(html, i);
     if (end < 0) { console.error('cyber: driver element scan failed'); process.exit(1); }
-    if (/"key"\s*:\s*"cyber"/.test(html.slice(i, end))) { cyberSpan = [i, end]; break; }
+    if (/[{,\s]"?key"?\s*:\s*"cyber"/.test(html.slice(i, end))) { cyberSpan = [i, end]; break; }
     i = end;
   }
 }
 if (cyberSpan) {
-  html = html.slice(0, cyberSpan[0]) + driverJson + html.slice(cyberSpan[1]);
-  done.push('driver refreshed');
+  if (html.slice(...cyberSpan) !== driverJson) {
+    html = html.slice(0, cyberSpan[0]) + driverJson + html.slice(cyberSpan[1]);
+    done.push('driver refreshed');
+  }
 } else {
   html = html.slice(0, arrEnd - 1) + ',' + driverJson + html.slice(arrEnd - 1);
   done.push('driver added');
@@ -135,8 +133,14 @@ if (!html.includes('cyber:`<svg')) {
 // 6) PANELS renderer
 if (!html.includes('cyber(b){')) {
   if (!html.includes('const PANELS={')) { console.error('cyber: PANELS anchor not found'); process.exit(1); }
-  html = html.replace('const PANELS={', 'const PANELS={\n' + panelCode + ',\n');
+  html = html.replace('const PANELS={', () => 'const PANELS={\n' + panelCode + ',\n');
   done.push('PANELS');
+} else if (!html.includes(panelCode)) {
+  const at = html.indexOf('cyber(b){', html.indexOf('const PANELS={'));
+  const end = at < 0 ? -1 : scanEnd(html, at + 'cyber(b)'.length);
+  if (end < 0) { console.error('cyber: PANELS renderer scan failed'); process.exit(1); }
+  html = html.slice(0, at) + panelCode + html.slice(end);
+  done.push('PANELS refreshed');
 }
 
 // 7) Copy touch-ups (guarded)

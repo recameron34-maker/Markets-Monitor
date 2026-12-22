@@ -105,7 +105,9 @@ const EDITS = [
     apply: (h) => {
       const block = headBlock(h);
       if ((h.match(HEAD_RE) || []).length) return h.replace(HEAD_RE, () => block);
-      return replaceOnce(h, /<\/title>/g, `</title>\n${block}`);
+      // The page's own title is the first one: the cyber map's drawings have <title>s too.
+      if (!/<title>[^<]*<\/title>/.test(h.slice(0, 8192))) throw new Error("no <title> near the top of the page");
+      return h.replace("</title>", () => `</title>\n${block}`);
     },
   },
 ];

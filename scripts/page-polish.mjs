@@ -129,7 +129,9 @@ export function polish(text, { panelOnly = false } = {}) {
   if (!panelOnly) {
     const block = new RegExp(`${escapeRe(CSS_START)}[\\s\\S]*?${escapeRe(CSS_END)}\\n?`, "g");
     const cleaned = out.replace(block, "");
-    const at = cleaned.indexOf("</style>");
+    // The page's own stylesheet, after its <title>: claude.ai wraps the page in a head and a
+    // small <style> of its own, and rebuilds those on publish.
+    const at = cleaned.indexOf("</style>", Math.max(0, cleaned.indexOf("</title>")));
     if (at < 0) notes.push("overview grid: no stylesheet found, left alone");
     else {
       const next = cleaned.slice(0, at) + CSS + "\n" + cleaned.slice(at);

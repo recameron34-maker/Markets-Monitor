@@ -31,7 +31,7 @@ To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `market
 
 The page changes in two ways.
 
-**Gap updates (Steve).** Commits titled "Gap update … from Steve" edit `public/index.html` on `main` directly, at about 11 am, 4:30 pm and 8 pm Central. They change only the data lines (`SRC`, `SERIES`, `DRIVERS`, `TAPE`, `TODAY` and the link-preview tags), never the page's code. The Cyber attacks tab is Steve's too: its data is kept in `scripts/cyber/cyber-brief.json`, its renderer in `scripts/cyber/cyber-panel.txt`, and `scripts/cyber/refresh-map.mjs` refreshes the activity map from open-source feeds. Cloudflare deploys each push to `main`.
+**Gap updates (Steve).** Commits titled "Gap update … from Steve" edit `public/index.html` on `main` directly, at about 11 am, 4:30 pm and 8 pm Central. They change only the data lines (`SRC`, `SERIES`, `DRIVERS`, `TAPE`, `TODAY` and the link-preview tags), never the page's code. The Cyber attacks tab is Steve's too: its data is kept in `scripts/cyber/cyber-brief.json`, its renderer in `scripts/cyber/cyber-panel.txt`, and `scripts/cyber/refresh-map.mjs` refreshes the activity map from open-source feeds. The claude.ai artifact carries a copy of the tab (added Dec 22, 2026). The files here stay the source: each sync replaces the artifact's copy with them, so the site never goes back to an older one. Cloudflare deploys each push to `main`.
 
 **Artifact briefs.** A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to the claude.ai artifact. A second task, "Markets Monitor site sync", runs at 7:52 am and 1:52 pm Central, and again an hour later in case a brief ran long. It saves the artifact's current page and runs:
 
@@ -43,7 +43,7 @@ scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <versio
 
 1. stops if the artifact's brief (the date and time in its `TODAY`) is not newer than the one on `main` (`scripts/brief-age.mjs`), so a stale artifact never replaces gap updates; `FORCE_PUBLISH=1` skips this,
 2. applies the hosting edits (`scripts/hosting-edits.mjs`),
-3. adds the Cyber attacks tab from `scripts/cyber/` (`add-cyber.mjs`),
+3. adds the Cyber attacks tab from `scripts/cyber/`, or refreshes the copy the artifact carries (`add-cyber.mjs`),
 4. applies the page fixes (`scripts/page-polish.mjs`),
 5. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present,
 6. stops if the page has not changed,

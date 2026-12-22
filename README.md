@@ -64,7 +64,8 @@ If a check fails it restores `public/index.html` and publishes nothing, so the s
 - the masthead says the page is updated through the day, and the freshness line says "Next update around …";
 - on the Overview, six driver cards sit in one row on wide screens and two rows of three on tablets, instead of five and a lone sixth;
 - a tab's top-stories section opens by default even when it is not the first section (Cyber attacks leads with its map);
-- the Cyber attacks map spans the full width, is cropped to the inhabited latitudes, pans sideways on phones starting from Europe, and has its country counts and campaign list side by side beneath it (the same change is in `scripts/cyber/cyber-panel.txt`).
+- the Cyber attacks map spans the full width, is cropped to the inhabited latitudes, pans sideways on phones starting from Europe, and has its country counts and campaign list side by side beneath it (the same change is in `scripts/cyber/cyber-panel.txt`);
+- Cyber attacks has its orange accent in the current design, its Overview figures wrap instead of running off the page, and a story or tile that arrives without an AI read or a detail line leaves that part out instead of printing "undefined".
 
 Both scripts are idempotent, so they are safe to run on a copy that already has the edits. Each page fix is guarded: if the artifact's code changes so that a fix no longer fits, it is skipped rather than forced.
 

@@ -20,6 +20,16 @@ const CSS =
   CSS_START +
   "@media (min-width:700px){.ov-art:has(>a:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}" +
   "@media (min-width:1100px){.ov-art:has(>a:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}}" +
+  // Cyber attacks: the page's own colour rules only name its five original tabs,
+  // so give the sixth its orange accent (lighter in dark mode).
+  ":root{--cyber-hi:#9a4207}" +
+  '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cyber-hi:#f0a35c}}' +
+  ':root[data-theme="dark"]{--cyber-hi:#f0a35c}' +
+  'body[data-drv="cyber"]{--accent:var(--cyber-hi)}' +
+  // Its Overview figures are often phrases; let them wrap instead of running off the page.
+  '.drow[href="#cyber-attacks"] .drf dd{white-space:normal;max-width:62%;line-height:1.2;overflow-wrap:break-word}' +
+  // The category icon sits in the AI-read box, so it goes when the box does.
+  'body[data-drv="cyber"] .rk-b:not(:has(.why)) .rk-art{display:none}' +
   CSS_END;
 
 export const FIXES = [
@@ -65,6 +75,28 @@ export const FIXES = [
     to:
       '<div class="grid2 even"><div class="card"><h3>Sightings by country in this sample</h3>${stats(M.origins.map(o=>({v:String(o[1]),l:o[0],s:""})))}</div><div class="card"><h3>State campaigns drawn as arcs</h3><ul class="bul">${M.campaigns.map(c=>`<li>${esc(c.l)}</li>`).join("")}</ul></div></div>`;mounts.push(()=>{const w=$("#cy-mapw");if(w&&w.scrollWidth>w.clientWidth)w.scrollLeft=w.scrollWidth*.555-w.clientWidth/2});',
     pair: "cyber map layout",
+  },
+  {
+    // Some cyber stories arrive without an AI read: leave the box out rather
+    // than print "undefined".
+    name: "cyber AI read only when written",
+    panel: true,
+    from: '<p>${esc(x.t)}</p><p class="why"><b>AI read:</b> ${esc(x.why)}</p>',
+    to: '<p>${esc(x.t)}</p>${x.why?`<p class="why"><b>AI read:</b> ${esc(x.why)}</p>`:""}',
+  },
+  {
+    // The earliest cyber briefs have tiles with only a label and a figure.
+    // Without a detail line or a section to open, show just those two.
+    name: "tiles without a detail line",
+    from: 'data-to="${t.to}"><span class="k">',
+    to: 'data-to="${t.to||""}"${t.to?"":" disabled"}><span class="k">',
+    pair: "tile detail line",
+  },
+  {
+    name: "tile detail line",
+    from: '<span class="sub">${esc(t.sub)}</span><span class="go">See detail →</span></button>`',
+    to: '${t.sub?`<span class="sub">${esc(t.sub)}</span>`:""}${t.to?`<span class="go">See detail →</span>`:""}</button>`',
+    pair: "tiles without a detail line",
   },
 ];
 

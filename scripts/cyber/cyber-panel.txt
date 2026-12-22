@@ -1,6 +1,6 @@
 cyber(b){
   const N=newSet(DRIVERS.find(d=>d.key==="cyber"),b);
-  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip ${x.cat==="Policy"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p><p class="why"><b>AI read:</b> ${esc(x.why)}</p>${x.sx?`<p class="why"><b>Sector / portfolio impact:</b> ${esc(x.sx)}</p>`:""}<span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
+  const rows=its=>`<ol class="rank">${its.map((x,i)=>`<li><span class="rk">${i+1}</span><div class="rk-b"><span class="rk-art">${catArt(x.cat)}</span><div class="rk-m">${newBadge(N,x,b)}<span class="chip ${x.cat==="Policy"?"c-official":"c-data"}">${esc(x.cat)}</span><span class="imp imp-${x.imp.toLowerCase()}">${esc(x.imp)} impact</span><span class="rk-d">${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.t)}</p>${x.why?`<p class="why"><b>AI read:</b> ${esc(x.why)}</p>`:""}${x.sx?`<p class="why"><b>Sector / portfolio impact:</b> ${esc(x.sx)}</p>`:""}<span class="src">${x.s.map(a).join(", ")}</span></div></li>`).join("")}</ol>`;
   const M=b.map;
   let mapSec="";
   if(M){

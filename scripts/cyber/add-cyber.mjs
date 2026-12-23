@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Adds (or refreshes) the Steve-maintained "Cyber attacks" section in a Markets Monitor page.
 //
-// Usage: node add-cyber.mjs <page.html>
+// Usage: node add-cyber.mjs <page.html> [--newest N]
+// --newest N carries only the N newest briefs and the sources they cite (for the
+// claude.ai artifact, which has to stay small; the site carries them all).
 // Data comes from cyber-brief.json beside this script (driver object + SRC entries).
 // Panel renderer comes from cyber-panel.txt beside this script.
 //
@@ -15,8 +17,14 @@ import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pagePath = process.argv[2];
-if (!pagePath) { console.error('usage: node add-cyber.mjs <page.html>'); process.exit(2); }
+const newest = process.argv[3] === '--newest' ? Number(process.argv[4]) : Infinity;
+if (!pagePath || !(newest >= 1)) { console.error('usage: node add-cyber.mjs <page.html> [--newest N]'); process.exit(2); }
 const data = JSON.parse(fs.readFileSync(join(here, 'cyber-brief.json'), 'utf8'));
+if (data.driver.briefs.length > newest) {
+  data.driver.briefs = data.driver.briefs.slice(0, newest);
+  const used = JSON.stringify(data.driver);
+  data.src = Object.fromEntries(Object.entries(data.src).filter(([k]) => used.includes(`"${k}"`)));
+}
 const panelCode = fs.readFileSync(join(here, 'cyber-panel.txt'), 'utf8').trim();
 let html = fs.readFileSync(pagePath, 'utf8');
 const orig = html;

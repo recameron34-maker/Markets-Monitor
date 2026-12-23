@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Publishes a saved copy of the Markets Monitor artifact to the site:
-# applies the hosting edits, the cyber section and the page fixes, checks the
-# page, commits it to main and deploys the Worker. Does nothing if the page has
+# applies the hosting edits, keeps the site's older briefs, applies the cyber
+# section and the page fixes, checks the page (in a browser too, where Playwright
+# is installed), commits it to main and deploys the Worker. Does nothing if the page has
 # not changed, or if its brief is not newer than the one already on main (gap
 # updates are committed to main directly, so main is often ahead of the
 # artifact). FORCE_PUBLISH=1 skips that age check.
@@ -33,13 +34,18 @@ if [ "${FORCE_PUBLISH:-0}" != 1 ]; then
   fi
 fi
 
+prev=$(mktemp --suffix=.html)
+cp public/index.html "$prev"
 restore() { git checkout -q -- public/index.html; echo "Not published: check failed, public/index.html restored." >&2; }
 trap restore ERR
 
 node scripts/hosting-edits.mjs "$src" public/index.html
 
-# Steve's Cyber attacks section is not in the artifact: re-apply it to the fresh
-# artifact page so syncs carry the section (and deploy it) instead of erasing it.
+# The artifact holds only the newest briefs of each tab: carry the site's older ones over.
+node scripts/keep-history.mjs public/index.html "$prev"
+
+# The artifact has only a short copy of Steve's Cyber attacks section: put the full,
+# current one from scripts/cyber/ on the page.
 # Guarded: a cyber failure must never fail the sync.
 if [ -f scripts/cyber/add-cyber.mjs ]; then
   node scripts/cyber/add-cyber.mjs public/index.html || echo "cyber section skipped" >&2
@@ -56,7 +62,13 @@ node scripts/extract-script.mjs public/index.html > "$tmp"
 node --check "$tmp"
 rm -f "$tmp"
 node scripts/hosting-edits.mjs --check public/index.html
+if node -e 'require("playwright")' 2>/dev/null; then
+  node scripts/render-check.cjs public/index.html
+else
+  echo "Playwright is not installed here: the page was not checked in a browser" >&2
+fi
 trap - ERR
+rm -f "$prev"
 
 if git diff --quiet -- public/index.html; then
   echo "No change since the last publish; nothing to do."

@@ -31,7 +31,7 @@ To roll back, open the Cloudflare dashboard, go to Workers & Pages, then `market
 
 The page changes in two ways.
 
-**Gap updates (Steve).** Commits titled "Gap update … from Steve" edit `public/index.html` on `main` directly, at about 11 am, 4:30 pm and 8 pm Central. They change only the data lines (`SRC`, `SERIES`, `DRIVERS`, `TAPE`, `TODAY` and the link-preview tags), never the page's code. The Cyber attacks tab is Steve's too: its data is kept in `scripts/cyber/cyber-brief.json`, its renderer in `scripts/cyber/cyber-panel.txt`, and `scripts/cyber/refresh-map.mjs` refreshes the activity map from open-source feeds. The claude.ai artifact carries a copy of the tab (added Dec 22, 2026). The files here stay the source: each sync replaces the artifact's copy with them, so the site never goes back to an older one. Cloudflare deploys each push to `main`.
+**Gap updates (Steve).** Commits titled "Gap update … from Steve" edit `public/index.html` on `main` directly, at about 11 am, 4:30 pm and 8 pm Central. They change only the data lines (`SRC`, `SERIES`, `DRIVERS`, `TAPE`, `TODAY` and the link-preview tags), never the page's code. The Cyber attacks tab is Steve's too: its data is kept in `scripts/cyber/cyber-brief.json`, its renderer in `scripts/cyber/cyber-panel.txt`, and `scripts/cyber/refresh-map.mjs` refreshes the activity map from open-source feeds. The claude.ai artifact carries a short copy of the tab, its two newest briefs (see "Back to claude.ai" below). The files here stay the source: each sync puts the full tab from them on the site, so the site never goes back to an older one. Cloudflare deploys each push to `main`.
 
 **Artifact briefs.** A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to the claude.ai artifact. A second task, "Markets Monitor site sync", runs at 7:52 am and 1:52 pm Central, and again an hour later in case a brief ran long. It saves the artifact's current page and runs:
 
@@ -43,13 +43,22 @@ scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <versio
 
 1. stops if the artifact's brief (the date and time in its `TODAY`) is not newer than the one on `main` (`scripts/brief-age.mjs`), so a stale artifact never replaces gap updates; `FORCE_PUBLISH=1` skips this,
 2. applies the hosting edits (`scripts/hosting-edits.mjs`),
-3. adds the Cyber attacks tab from `scripts/cyber/`, or refreshes the copy the artifact carries (`add-cyber.mjs`),
-4. applies the page fixes (`scripts/page-polish.mjs`),
-5. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present,
-6. stops if the page has not changed,
-7. otherwise commits `public/index.html` to `main`, pushes, and deploys the Worker.
+3. keeps the site's older briefs that the artifact no longer carries, up to 14 per tab, with their sources (`scripts/keep-history.mjs`),
+4. puts the full Cyber attacks tab from `scripts/cyber/` in place of the artifact's short copy (`add-cyber.mjs`),
+5. applies the page fixes (`scripts/page-polish.mjs`),
+6. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present, and, where Playwright is installed, every tab and brief renders on a phone and a desktop (`scripts/render-check.cjs`; text running off the side is only a warning),
+7. stops if the page has not changed,
+8. otherwise commits `public/index.html` to `main`, pushes, and deploys the Worker.
 
 If a check fails it restores `public/index.html` and publishes nothing, so the site keeps the last good page.
+
+**Back to claude.ai.** After that, the same site sync task brings the artifact up to date with:
+
+```bash
+node scripts/artifact-page.mjs path/to/saved-artifact.html path/to/new-artifact.html
+```
+
+It refreshes the artifact's Cyber attacks tab with Steve's two newest briefs, keeps the 8 newest briefs of each other tab, and drops sources nothing cites. claude.ai serves a page in one piece only up to about 1 MB, so the artifact stays short and the site keeps the history: an older brief is dropped from the artifact only if `public/index.html` has it. Exit 3 means there is nothing to publish. The brief task leaves the Cyber attacks tab alone.
 
 `scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai:
 
@@ -62,10 +71,11 @@ If a check fails it restores `public/index.html` and publishes nothing, so the s
 `scripts/page-polish.mjs` keeps a few fixes to the page's code that the artifact does not have:
 
 - the masthead says the page is updated through the day, and the freshness line says "Next update around …";
+- on the Overview, a figure that is a long phrase wraps instead of making a phone scroll sideways;
 - on the Overview, six driver cards sit in one row on wide screens and two rows of three on tablets, instead of five and a lone sixth;
 - a tab's top-stories section opens by default even when it is not the first section (Cyber attacks leads with its map);
 - the Cyber attacks map spans the full width, is cropped to the inhabited latitudes, pans sideways on phones starting from Europe, and has its country counts and campaign list side by side beneath it (the same change is in `scripts/cyber/cyber-panel.txt`);
-- Cyber attacks has its orange accent in the current design, its Overview figures wrap instead of running off the page, and a story or tile that arrives without an AI read or a detail line leaves that part out instead of printing "undefined".
+- Cyber attacks has its orange accent in the current design, and a story or tile that arrives without an AI read or a detail line leaves that part out instead of printing "undefined".
 
 Both scripts are idempotent, so they are safe to run on a copy that already has the edits. Each page fix is guarded: if the artifact's code changes so that a fix no longer fits, it is skipped rather than forced.
 
@@ -94,6 +104,10 @@ The PNG icons and `og.png` are built from `public/favicon.svg` and a card templa
 - `public/index.html`: the whole app
 - `scripts/hosting-edits.mjs`: applies or checks the off-Claude hosting edits
 - `scripts/page-polish.mjs`: applies or checks the hosted fixes to the page's code
+- `scripts/keep-history.mjs`: keeps the site's older briefs when the artifact drops them
+- `scripts/artifact-page.mjs`: builds the artifact's next version (Cyber attacks refreshed, older briefs trimmed)
+- `scripts/render-check.cjs`: opens a page in Chromium and checks that every tab and brief renders
+- `scripts/page-data.mjs`: reads briefs and sources out of a page, for the scripts above
 - `scripts/brief-age.mjs`: tells `publish.sh` whether the artifact's brief is newer than the page on `main`
 - `scripts/cyber/`: the Cyber attacks tab (data, renderer, map refresh, and the script that adds it to an artifact page)
 - `scripts/extract-script.mjs`: prints the inline script, for `node --check`

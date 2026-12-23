@@ -11,6 +11,7 @@
 // publish.sh uses it so that a stale artifact never replaces newer content on
 // main, such as the gap updates committed there directly.
 import { readFileSync } from "node:fs";
+import { timeKey } from "./page-data.mjs";
 
 function briefTime(file) {
   const html = readFileSync(file, "utf8");
@@ -21,14 +22,7 @@ function briefTime(file) {
   const date = /(?:\bdate|"date")\s*:\s*"(\d{4}-\d{2}-\d{2})"/.exec(obj)?.[1];
   const asOf = /(?:\basOf|"asOf")\s*:\s*"([^"]*)"/.exec(obj)?.[1] ?? "";
   if (!date) return null;
-  let mins = 0;
-  const t = /(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\b/i.exec(asOf);
-  if (t) mins = ((+t[1] % 12) + (/p/i.test(t[3]) ? 12 : 0)) * 60 + +(t[2] || 0);
-  else if (/morning/i.test(asOf)) mins = 7 * 60;
-  else if (/midday|noon/i.test(asOf)) mins = 12 * 60;
-  else if (/afternoon/i.test(asOf)) mins = 15 * 60;
-  else if (/evening|night/i.test(asOf)) mins = 19 * 60;
-  return { key: `${date} ${String(mins).padStart(4, "0")}`, label: `${date}, ${asOf || "no time"}` };
+  return { key: timeKey(date, asOf), label: `${date}, ${asOf || "no time"}` };
 }
 
 const [cand, live] = process.argv.slice(2);

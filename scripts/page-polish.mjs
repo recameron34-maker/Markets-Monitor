@@ -26,7 +26,9 @@ const CSS =
   '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cyber-hi:#f0a35c}}' +
   ':root[data-theme="dark"]{--cyber-hi:#f0a35c}' +
   'body[data-drv="cyber"]{--accent:var(--cyber-hi)}' +
-  // Its Overview figures are often phrases; let them wrap instead of running off the page.
+  // Overview figures are sometimes phrases, Cyber's often: let them wrap instead of
+  // running off the page.
+  '.drow .drf dd{white-space:normal;overflow-wrap:break-word;line-height:1.2}' +
   '.drow[href="#cyber-attacks"] .drf dd{white-space:normal;max-width:62%;line-height:1.2;overflow-wrap:break-word}' +
   // The category icon sits in the AI-read box, so it goes when the box does.
   'body[data-drv="cyber"] .rk-b:not(:has(.why)) .rk-art{display:none}' +
@@ -140,6 +142,13 @@ export function polish(text, { panelOnly = false } = {}) {
     }
   }
   return { out, notes };
+}
+
+// Brings a copy that already has the style block (the claude.ai artifact) up to date
+// with this one, and leaves any other page alone.
+export function refreshStyles(text) {
+  const block = new RegExp(`${escapeRe(CSS_START)}[\\s\\S]*?${escapeRe(CSS_END)}`);
+  return text.replace(block, () => CSS);
 }
 
 function escapeRe(s) {

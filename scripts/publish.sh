@@ -45,10 +45,11 @@ node scripts/hosting-edits.mjs "$src" public/index.html
 node scripts/keep-history.mjs public/index.html "$prev"
 
 # The artifact has only a short copy of Steve's Cyber attacks section: put the full,
-# current one from scripts/cyber/ on the page.
+# current one from scripts/cyber/ on the page. A source it cites but no longer lists
+# is kept from the site's last page.
 # Guarded: a cyber failure must never fail the sync.
 if [ -f scripts/cyber/add-cyber.mjs ]; then
-  node scripts/cyber/add-cyber.mjs public/index.html || echo "cyber section skipped" >&2
+  node scripts/cyber/add-cyber.mjs public/index.html --sources-from "$prev" || echo "cyber section skipped" >&2
 fi
 # Hosting-side fixes to the page's code (see the script); guarded like the cyber step.
 node scripts/page-polish.mjs public/index.html || echo "page fixes skipped" >&2

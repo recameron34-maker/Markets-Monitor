@@ -44,7 +44,7 @@ scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <versio
 1. stops if the artifact's brief (the date and time in its `TODAY`) is not newer than the one on `main` (`scripts/brief-age.mjs`), so a stale artifact never replaces gap updates; `FORCE_PUBLISH=1` skips this,
 2. applies the hosting edits (`scripts/hosting-edits.mjs`),
 3. keeps the site's older briefs that the artifact no longer carries, up to 14 per tab, with their sources (`scripts/keep-history.mjs`),
-4. puts the full Cyber attacks tab from `scripts/cyber/` in place of the artifact's short copy (`add-cyber.mjs`),
+4. puts the full Cyber attacks tab from `scripts/cyber/` in place of the artifact's short copy (`add-cyber.mjs`), keeping any source its briefs still cite from the site's last page if `cyber-brief.json` no longer lists it,
 5. applies the page fixes (`scripts/page-polish.mjs`),
 6. checks the page: at least 100 KB, its script parses (`node --check`), the hosting edits are present, and, where Playwright is installed, every tab and brief renders on a phone and a desktop (`scripts/render-check.cjs`; text running off the side is only a warning),
 7. stops if the page has not changed,
@@ -58,7 +58,7 @@ If a check fails it restores `public/index.html` and publishes nothing, so the s
 node scripts/artifact-page.mjs path/to/saved-artifact.html path/to/new-artifact.html
 ```
 
-It refreshes the artifact's Cyber attacks tab with Steve's two newest briefs, keeps the 8 newest briefs of each other tab, and drops sources nothing cites. claude.ai serves a page in one piece only up to about 1 MB, so the artifact stays short and the site keeps the history: an older brief is dropped from the artifact only if `public/index.html` has it. Exit 3 means there is nothing to publish. The brief task leaves the Cyber attacks tab alone.
+It refreshes the artifact's Cyber attacks tab with Steve's two newest briefs, keeps the 6 newest briefs of each other tab, and drops sources nothing cites. claude.ai serves a page in one piece only up to about 1 MB, so the artifact stays short and the site keeps the history: an older brief is dropped from the artifact only if `public/index.html` has it. Exit 3 means there is nothing to publish. The brief task leaves the Cyber attacks tab alone.
 
 `scripts/hosting-edits.mjs` re-applies the edits the page needs off claude.ai:
 

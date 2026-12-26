@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Adds (or refreshes) the Steve-maintained "Cyber attacks" section in a Markets Monitor page.
 //
-// Usage: node add-cyber.mjs <page.html> [--newest N]
+// Usage: node add-cyber.mjs <page.html> [--newest N] [--sources-from <older-page.html>]
 // --newest N carries only the N newest briefs and the sources they cite (for the
 // claude.ai artifact, which has to stay small; the site carries them all).
+// --sources-from fills in a source the briefs still cite but cyber-brief.json no longer
+// lists, from an older copy of the page (an update can rewrite that file without it).
 // Data comes from cyber-brief.json beside this script (driver object + SRC entries).
 // Panel renderer comes from cyber-panel.txt beside this script.
 //
@@ -14,11 +16,16 @@
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { sources } from '../page-data.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const pagePath = process.argv[2];
-const newest = process.argv[3] === '--newest' ? Number(process.argv[4]) : Infinity;
-if (!pagePath || !(newest >= 1)) { console.error('usage: node add-cyber.mjs <page.html> [--newest N]'); process.exit(2); }
+const { values: opt, positionals: [pagePath] } = parseArgs({
+  allowPositionals: true,
+  options: { newest: { type: 'string' }, 'sources-from': { type: 'string' } },
+});
+const newest = opt.newest === undefined ? Infinity : Number(opt.newest);
+if (!pagePath || !(newest >= 1)) { console.error('usage: node add-cyber.mjs <page.html> [--newest N] [--sources-from <older-page.html>]'); process.exit(2); }
 const data = JSON.parse(fs.readFileSync(join(here, 'cyber-brief.json'), 'utf8'));
 if (data.driver.briefs.length > newest) {
   data.driver.briefs = data.driver.briefs.slice(0, newest);
@@ -162,14 +169,27 @@ const copies = [
 for (const [a, b] of copies) if (html.includes(a)) { html = html.split(a).join(b); done.push('copy'); }
 
 // 8) Every source a cyber story cites needs an entry in the page's SRC: the page
-// leaves out a link it cannot resolve, so say so here. Entries belong in
-// cyber-brief.json's "src"; ones added only to the page are lost at the next sync.
+// leaves out a link it cannot resolve. Entries belong in cyber-brief.json's "src";
+// one missing there is carried over from the older page, and if that has not got it
+// either, say so here.
 const cited = new Set();
 (function walk(v, k) {
   if (Array.isArray(v)) v.forEach((x) => (typeof x === 'string' ? (k === 's' || k === 'src') && cited.add(x) : walk(x, k)));
   else if (v && typeof v === 'object') for (const q in v) walk(v[q], q);
 })(data.driver.briefs);
-const lost = [...cited].filter((k) => !new RegExp(`[{,\\s]"?${k}"?\\s*:\\s*\\{`).test(html));
+const have = sources(html);
+let lost = [...cited].filter((k) => !have.entries.has(k));
+if (lost.length && opt['sources-from']) {
+  const older = fs.readFileSync(opt['sources-from'], 'utf8');
+  const from = sources(older).entries;
+  const found = lost.filter((k) => from.has(k));
+  if (found.length) {
+    const ins = found.map((k) => older.slice(...from.get(k).at)).join(',') + ',';
+    html = html.slice(0, have.start + 1) + ins + html.slice(have.start + 1);
+    lost = lost.filter((k) => !from.has(k));
+    done.push(`SRC +${found.length} from the older page`);
+  }
+}
 if (lost.length) console.warn(`cyber: WARNING, ${lost.length} cited source(s) have no entry: ${lost.join(', ')}`);
 
 if (html !== orig) fs.writeFileSync(pagePath, html);

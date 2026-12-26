@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 import { cites, sources, tabs } from "./page-data.mjs";
 import { refreshStyles } from "./page-polish.mjs";
 
-const KEEP = 8;
+const KEEP = 6;
 const CYBER = 2;
 const LIMIT = 1_000_000; // claude.ai serves a page whole up to about 1 MiB
 const here = dirname(fileURLToPath(import.meta.url));
@@ -39,7 +39,8 @@ const was = tabs(before);
 if (!was.some((t) => t.key === "cyber")) fail("the artifact has no Cyber attacks tab, so it was left alone");
 
 copyFileSync(src, out);
-const log = execFileSync(process.execPath, [join(here, "cyber/add-cyber.mjs"), out, "--newest", String(CYBER)], { encoding: "utf8" });
+const sitePage = join(here, "../public/index.html");
+const log = execFileSync(process.execPath, [join(here, "cyber/add-cyber.mjs"), out, "--newest", String(CYBER), "--sources-from", sitePage], { encoding: "utf8" });
 let html = readFileSync(out, "utf8");
 const done = html === before ? [] : [log.trim().replace(/ \(\d+ bytes\)$/, "")];
 
@@ -49,7 +50,7 @@ if (styled !== html) {
   done.push("page-fix styles refreshed");
 }
 
-const site = new Map(tabs(readFileSync(join(here, "../public/index.html"), "utf8")).map((t) => [t.key, new Set(t.briefs.items.map((b) => b.time))]));
+const site = new Map(tabs(readFileSync(sitePage, "utf8")).map((t) => [t.key, new Set(t.briefs.items.map((b) => b.time))]));
 for (const t of tabs(html).reverse()) {
   const list = t.briefs.items;
   if (t.key === "cyber" || list.length <= KEEP) continue;

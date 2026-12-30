@@ -33,7 +33,7 @@ The page changes in two ways.
 
 **Gap updates (Steve).** Commits titled "Gap update … from Steve" edit `public/index.html` on `main` directly, at about 11 am, 4:30 pm and 8 pm Central. They change only the data lines (`SRC`, `SERIES`, `DRIVERS`, `TAPE`, `TODAY` and the link-preview tags), never the page's code. The Cyber attacks tab is Steve's too: its data is kept in `scripts/cyber/cyber-brief.json`, its renderer in `scripts/cyber/cyber-panel.txt`, and `scripts/cyber/refresh-map.mjs` refreshes the activity map from open-source feeds. The claude.ai artifact carries a short copy of the tab, its two newest briefs (see "Back to claude.ai" below). The files here stay the source: each sync puts the full tab from them on the site, so the site never goes back to an older one. Cloudflare deploys each push to `main`.
 
-**Artifact briefs.** A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to the claude.ai artifact. A second task, "Markets Monitor site sync", runs at 7:52 am and 1:52 pm Central, and again an hour later in case a brief ran long. It saves the artifact's current page and runs:
+**Artifact briefs.** A Claude scheduled task, "Markets Monitor brief (morning + midday)", researches the news at 6:47 am and 12:47 pm Central and publishes the refreshed page to the claude.ai artifact. A second task, "Markets Monitor site sync", runs at 7:52 am and 1:52 pm Central; a brief that finishes later than that waits for the next run. It saves the artifact's current page and runs:
 
 ```bash
 scripts/publish.sh path/to/saved-artifact.html "Sync brief from artifact <version>"
